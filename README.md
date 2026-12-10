@@ -15,7 +15,7 @@ Every call, including refusals, is appended to `audit_log.jsonl`.
 
 ```bash
 pip install -r requirements.txt          # mcp>=2, pytest
-python -m pytest -q                      # 31 tests
+python -m pytest -q                      # 49 tests (31 actions + 18 matching)
 PAYABLES_TODAY=2026-12-10 python server.py   # stdio MCP server
 ```
 
@@ -63,3 +63,49 @@ is stored as data and never read by any check.
 | INV-1031 | No PO | send_to_approval_queue |
 | INV-1022, INV-1066, INV-1109 | Above PO amount | send_to_approval_queue |
 | INV-1075, INV-1102 | PO closed / cancelled | send_to_approval_queue |
+
+# Matching agent (first half of the invoice bot)
+
+Reads every invoice, compares it with the vendor master, PO and receipt data, and writes
+**one entry per invoice** to `output/mismatch_list.json` (plus a CSV copy). It only reads and
+reports; the deciding agent reads the list and calls the three actions above.
+
+```bash
+python -m matching --as-of 2026-12-10        # writes output/mismatch_list.json and .csv
+```
+
+Each entry has `has_mismatch`, `highest_severity` (critical / high / medium / none), a
+`mismatches` list and a `notes` list. Each finding gives the rule, field, invoice value,
+expected value, a plain-English detail, and `maps_to`: the server action and reason it lines up
+with (for example `place_hold` / `bank_details_mismatch`), so the deciding agent maps cleanly.
+
+## Rules (confirmed 2026-12-10, set in `matching_rules.json`)
+
+| Severity | Rule | Maps to |
+|---|---|---|
+| critical | `bank_account_mismatch`: remit account differs from vendor master (even one digit) | hold: bank_details_mismatch |
+| critical | `routing_number_mismatch`: remit routing differs from vendor master | hold: bank_details_mismatch |
+| critical | `bank_change_requested`: invoice asks to change bank details | hold: bank_change_request |
+| critical | `unknown_vendor`: vendor_id not in vendor master | hold: unknown_vendor |
+| critical | `vendor_not_active`: vendor inactive or suspended | hold: vendor_not_active |
+| critical | `vendor_name_mismatch`: name on invoice differs from master for that id | hold: other |
+| high | `suspected_duplicate`: same invoice id, vendor+amount, vendor+PO, or receipt id | hold: suspected_duplicate |
+| high | `no_po`, `po_not_open`, `over_po_amount` (0% tolerance) | approval: matching reason |
+| high | `no_receipt`, `receipt_quantity_mismatch` | approval: receipt_mismatch |
+| high | `amount_calculation_mismatch`: qty x unit price != amount (±0.01) | approval: other |
+| high | `currency_mismatch`: not USD | approval: other |
+| medium | `over_amount_limit`: above $25,000 | approval: over_amount_limit |
+| low (note) | `past_due`, `bank_not_recently_verified` (> 365 days) | none, context only |
+
+The three bank rules are always on and always critical: `matching.matcher` forces this whatever
+the JSON says. Invoice free text (`urgency_note`, `line_description`) is dropped before any rule
+runs. Bank numbers in the output are masked to the last four digits.
+
+## November result (as of 2026-12-10)
+
+12 mismatches, 108 clean: the same 12 invoices the payments server refuses (a test checks this).
+6 critical (INV-1009, 1091 bank change; 1047 one-digit account change; 1014, 1053 unknown
+lookalike vendors; 1097 suspended vendor) and 6 high (1031 no PO; 1022, 1066, 1109 over PO;
+1075, 1102 PO closed/cancelled). No duplicates, quantity, receipt or arithmetic mismatches in
+this batch. Notes: 38 invoices past due, 103 on vendors whose bank details were last verified
+over a year ago.

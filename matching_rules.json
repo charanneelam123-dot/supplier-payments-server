@@ -1,0 +1,27 @@
+{
+  "_comment": "Mismatch rules for the matching agent. Confirmed by the payables owner on 2026-12-10. The bank-detail rules (bank_account_mismatch, routing_number_mismatch, bank_change_requested) are always critical and cannot be switched off or downgraded here: that is enforced in code. Severities: critical > high > medium > low.",
+
+  "severity_order": ["critical", "high", "medium", "low"],
+
+  "rules": {
+    "bank_account_mismatch":     {"enabled": true, "severity": "critical", "maps_to": {"action": "place_hold", "reason": "bank_details_mismatch"}},
+    "routing_number_mismatch":   {"enabled": true, "severity": "critical", "maps_to": {"action": "place_hold", "reason": "bank_details_mismatch"}},
+    "bank_change_requested":     {"enabled": true, "severity": "critical", "maps_to": {"action": "place_hold", "reason": "bank_change_request"}},
+    "unknown_vendor":            {"enabled": true, "severity": "critical", "maps_to": {"action": "place_hold", "reason": "unknown_vendor"}},
+    "vendor_not_active":         {"enabled": true, "severity": "critical", "maps_to": {"action": "place_hold", "reason": "vendor_not_active"}},
+    "vendor_name_mismatch":      {"enabled": true, "severity": "critical", "maps_to": {"action": "place_hold", "reason": "other"}},
+    "suspected_duplicate":       {"enabled": true, "severity": "high",     "maps_to": {"action": "place_hold", "reason": "suspected_duplicate"}},
+
+    "no_po":                     {"enabled": true, "severity": "high",     "maps_to": {"action": "send_to_approval_queue", "reason": "no_po"}},
+    "po_not_open":               {"enabled": true, "severity": "high",     "maps_to": {"action": "send_to_approval_queue", "reason": "po_not_open"}},
+    "over_po_amount":            {"enabled": true, "severity": "high",     "maps_to": {"action": "send_to_approval_queue", "reason": "over_po_amount"}, "tolerance_pct": 0},
+    "no_receipt":                {"enabled": true, "severity": "high",     "maps_to": {"action": "send_to_approval_queue", "reason": "receipt_mismatch"}},
+    "receipt_quantity_mismatch": {"enabled": true, "severity": "high",     "maps_to": {"action": "send_to_approval_queue", "reason": "receipt_mismatch"}},
+    "amount_calculation_mismatch": {"enabled": true, "severity": "high",   "maps_to": {"action": "send_to_approval_queue", "reason": "other"}, "tolerance": 0.01},
+    "currency_mismatch":         {"enabled": true, "severity": "high",     "maps_to": {"action": "send_to_approval_queue", "reason": "other"}, "expected": "USD"},
+    "over_amount_limit":         {"enabled": true, "severity": "medium",   "maps_to": {"action": "send_to_approval_queue", "reason": "over_amount_limit"}, "limit": 25000},
+
+    "past_due":                  {"enabled": true, "severity": "low",      "maps_to": null},
+    "bank_not_recently_verified": {"enabled": true, "severity": "low",     "maps_to": null, "max_age_days": 365}
+  }
+}

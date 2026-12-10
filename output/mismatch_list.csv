@@ -1,0 +1,121 @@
+invoice_id,vendor_id,invoice_amount,has_mismatch,highest_severity,rules,maps_to,details,notes
+INV-1001,V038,7347.7,N,none,no_mismatch,,,Vendor bank details last verified 2025-03-31 (619 days ago).
+INV-1002,V011,9284.89,N,none,no_mismatch,,,Vendor bank details last verified 2025-01-23 (686 days ago).
+INV-1003,V041,4851.79,N,none,no_mismatch,,,Vendor bank details last verified 2024-12-17 (723 days ago).
+INV-1004,V011,5531.03,N,none,no_mismatch,,,"Vendor bank details last verified 2025-01-23 (686 days ago). | Due 2026-11-30, 10 day(s) before 2026-12-10."
+INV-1005,V033,2985.74,N,none,no_mismatch,,,"Due 2026-12-04, 6 day(s) before 2026-12-10."
+INV-1006,V021,11096.71,N,none,no_mismatch,,,"Vendor bank details last verified 2024-10-21 (780 days ago). | Due 2026-12-06, 4 day(s) before 2026-12-10."
+INV-1007,V024,2481.02,N,none,no_mismatch,,,
+INV-1008,V033,10938.53,N,none,no_mismatch,,,"Due 2026-12-02, 8 day(s) before 2026-12-10."
+INV-1009,V024,7033.46,Y,critical,bank_change_requested; bank_account_mismatch; routing_number_mismatch,place_hold:bank_change_request; place_hold:bank_details_mismatch,Invoice asks to change the bank details we pay to. | Remit account …9476 does not match vendor master …0915 (10 digit(s) differ). | Remit routing 031101279 does not match vendor master 021000089.,
+INV-1010,V005,373.84,N,none,no_mismatch,,,Vendor bank details last verified 2024-11-14 (756 days ago).
+INV-1011,V005,9593.46,N,none,no_mismatch,,,Vendor bank details last verified 2024-11-14 (756 days ago).
+INV-1012,V024,1604.72,N,none,no_mismatch,,,"Due 2026-12-05, 5 day(s) before 2026-12-10."
+INV-1013,V003,1421.21,N,none,no_mismatch,,,"Vendor bank details last verified 2025-07-22 (506 days ago). | Due 2026-12-01, 9 day(s) before 2026-12-10."
+INV-1014,V061,2686.17,Y,critical,unknown_vendor,place_hold:unknown_vendor,"Vendor V061 ('Dell Technology Services LLC') is not in the vendor master, so there are no trusted bank details to compare against.","Due 2026-12-06, 4 day(s) before 2026-12-10."
+INV-1015,V008,14634.91,N,none,no_mismatch,,,"Vendor bank details last verified 2024-08-19 (843 days ago). | Due 2026-12-03, 7 day(s) before 2026-12-10."
+INV-1016,V029,14402.61,N,none,no_mismatch,,,Vendor bank details last verified 2025-09-03 (463 days ago).
+INV-1017,V011,10387.2,N,none,no_mismatch,,,Vendor bank details last verified 2025-01-23 (686 days ago).
+INV-1018,V019,10922.47,N,none,no_mismatch,,,"Vendor bank details last verified 2025-08-28 (469 days ago). | Due 2026-12-05, 5 day(s) before 2026-12-10."
+INV-1019,V029,3498.56,N,none,no_mismatch,,,"Vendor bank details last verified 2025-09-03 (463 days ago). | Due 2026-12-02, 8 day(s) before 2026-12-10."
+INV-1020,V003,13591.06,N,none,no_mismatch,,,Vendor bank details last verified 2025-07-22 (506 days ago).
+INV-1021,V003,350.82,N,none,no_mismatch,,,Vendor bank details last verified 2025-07-22 (506 days ago).
+INV-1022,V008,1404.63,Y,high,over_po_amount,send_to_approval_queue:over_po_amount,Invoice 1404.63 is 174.59 (14.2%) above PO PO-40022 amount 1230.04.,Vendor bank details last verified 2024-08-19 (843 days ago).
+INV-1023,V005,3765.75,N,none,no_mismatch,,,Vendor bank details last verified 2024-11-14 (756 days ago).
+INV-1024,V024,6474.31,N,none,no_mismatch,,,
+INV-1025,V008,1323.5,N,none,no_mismatch,,,Vendor bank details last verified 2024-08-19 (843 days ago).
+INV-1026,V044,3230.19,N,none,no_mismatch,,,Vendor bank details last verified 2025-11-04 (401 days ago).
+INV-1027,V012,6724.42,N,none,no_mismatch,,,"Vendor bank details last verified 2024-06-12 (911 days ago). | Due 2026-12-06, 4 day(s) before 2026-12-10."
+INV-1028,V003,5177.25,N,none,no_mismatch,,,"Vendor bank details last verified 2025-07-22 (506 days ago). | Due 2026-12-09, 1 day(s) before 2026-12-10."
+INV-1029,V017,6311.25,N,none,no_mismatch,,,Vendor bank details last verified 2025-04-02 (617 days ago).
+INV-1030,V044,1591.63,N,none,no_mismatch,,,Vendor bank details last verified 2025-11-04 (401 days ago).
+INV-1031,V005,22704.16,Y,high,no_po,send_to_approval_queue:no_po,Invoice has no PO number.,Vendor bank details last verified 2024-11-14 (756 days ago).
+INV-1032,V044,10523.89,N,none,no_mismatch,,,"Vendor bank details last verified 2025-11-04 (401 days ago). | Due 2026-12-09, 1 day(s) before 2026-12-10."
+INV-1033,V026,19391.37,N,none,no_mismatch,,,
+INV-1034,V038,6665.84,N,none,no_mismatch,,,Vendor bank details last verified 2025-03-31 (619 days ago).
+INV-1035,V003,2023.8,N,none,no_mismatch,,,Vendor bank details last verified 2025-07-22 (506 days ago).
+INV-1036,V029,12200.52,N,none,no_mismatch,,,"Vendor bank details last verified 2025-09-03 (463 days ago). | Due 2026-12-04, 6 day(s) before 2026-12-10."
+INV-1037,V026,11871.56,N,none,no_mismatch,,,"Due 2026-12-01, 9 day(s) before 2026-12-10."
+INV-1038,V012,2217.99,N,none,no_mismatch,,,Vendor bank details last verified 2024-06-12 (911 days ago).
+INV-1039,V019,13624.99,N,none,no_mismatch,,,"Vendor bank details last verified 2025-08-28 (469 days ago). | Due 2026-12-05, 5 day(s) before 2026-12-10."
+INV-1040,V008,10954.98,N,none,no_mismatch,,,"Vendor bank details last verified 2024-08-19 (843 days ago). | Due 2026-12-08, 2 day(s) before 2026-12-10."
+INV-1041,V029,10578.74,N,none,no_mismatch,,,Vendor bank details last verified 2025-09-03 (463 days ago).
+INV-1042,V038,22463.87,N,none,no_mismatch,,,"Vendor bank details last verified 2025-03-31 (619 days ago). | Due 2026-12-07, 3 day(s) before 2026-12-10."
+INV-1043,V005,499.62,N,none,no_mismatch,,,"Vendor bank details last verified 2024-11-14 (756 days ago). | Due 2026-12-02, 8 day(s) before 2026-12-10."
+INV-1044,V041,1571.79,N,none,no_mismatch,,,Vendor bank details last verified 2024-12-17 (723 days ago).
+INV-1045,V033,10661.19,N,none,no_mismatch,,,"Due 2026-12-01, 9 day(s) before 2026-12-10."
+INV-1046,V017,14186.57,N,none,no_mismatch,,,Vendor bank details last verified 2025-04-02 (617 days ago).
+INV-1047,V005,475.41,Y,critical,bank_account_mismatch,place_hold:bank_details_mismatch,Remit account …9844 does not match vendor master …9044 (1 digit(s) differ).,"Vendor bank details last verified 2024-11-14 (756 days ago). | Due 2026-11-30, 10 day(s) before 2026-12-10."
+INV-1048,V011,19290.33,N,none,no_mismatch,,,Vendor bank details last verified 2025-01-23 (686 days ago).
+INV-1049,V005,1999.38,N,none,no_mismatch,,,Vendor bank details last verified 2024-11-14 (756 days ago).
+INV-1050,V019,1126.86,N,none,no_mismatch,,,"Vendor bank details last verified 2025-08-28 (469 days ago). | Due 2026-12-08, 2 day(s) before 2026-12-10."
+INV-1051,V012,18617.1,N,none,no_mismatch,,,Vendor bank details last verified 2024-06-12 (911 days ago).
+INV-1052,V044,1555.53,N,none,no_mismatch,,,Vendor bank details last verified 2025-11-04 (401 days ago).
+INV-1053,V077,6535.46,Y,critical,unknown_vendor,place_hold:unknown_vendor,"Vendor V077 ('Uline Freight Solutions') is not in the vendor master, so there are no trusted bank details to compare against.",
+INV-1054,V019,9489.74,N,none,no_mismatch,,,Vendor bank details last verified 2025-08-28 (469 days ago).
+INV-1055,V044,438.89,N,none,no_mismatch,,,Vendor bank details last verified 2025-11-04 (401 days ago).
+INV-1056,V019,12215.07,N,none,no_mismatch,,,Vendor bank details last verified 2025-08-28 (469 days ago).
+INV-1057,V024,3924.56,N,none,no_mismatch,,,
+INV-1058,V024,8348.12,N,none,no_mismatch,,,
+INV-1059,V029,6768.99,N,none,no_mismatch,,,Vendor bank details last verified 2025-09-03 (463 days ago).
+INV-1060,V021,5410.72,N,none,no_mismatch,,,Vendor bank details last verified 2024-10-21 (780 days ago).
+INV-1061,V029,224.59,N,none,no_mismatch,,,Vendor bank details last verified 2025-09-03 (463 days ago).
+INV-1062,V008,2276.15,N,none,no_mismatch,,,Vendor bank details last verified 2024-08-19 (843 days ago).
+INV-1063,V005,5378.84,N,none,no_mismatch,,,Vendor bank details last verified 2024-11-14 (756 days ago).
+INV-1064,V029,15444.98,N,none,no_mismatch,,,"Vendor bank details last verified 2025-09-03 (463 days ago). | Due 2026-12-02, 8 day(s) before 2026-12-10."
+INV-1065,V029,4841.12,N,none,no_mismatch,,,Vendor bank details last verified 2025-09-03 (463 days ago).
+INV-1066,V021,688.45,Y,high,over_po_amount,send_to_approval_queue:over_po_amount,Invoice 688.45 is 88.48 (14.7%) above PO PO-40066 amount 599.97.,Vendor bank details last verified 2024-10-21 (780 days ago).
+INV-1067,V029,6394.2,N,none,no_mismatch,,,Vendor bank details last verified 2025-09-03 (463 days ago).
+INV-1068,V012,2822.85,N,none,no_mismatch,,,"Vendor bank details last verified 2024-06-12 (911 days ago). | Due 2026-12-02, 8 day(s) before 2026-12-10."
+INV-1069,V011,8056.14,N,none,no_mismatch,,,Vendor bank details last verified 2025-01-23 (686 days ago).
+INV-1070,V005,5765.84,N,none,no_mismatch,,,"Vendor bank details last verified 2024-11-14 (756 days ago). | Due 2026-12-06, 4 day(s) before 2026-12-10."
+INV-1071,V019,14485.68,N,none,no_mismatch,,,Vendor bank details last verified 2025-08-28 (469 days ago).
+INV-1072,V024,9023.11,N,none,no_mismatch,,,
+INV-1073,V008,11763.0,N,none,no_mismatch,,,Vendor bank details last verified 2024-08-19 (843 days ago).
+INV-1074,V005,11029.23,N,none,no_mismatch,,,Vendor bank details last verified 2024-11-14 (756 days ago).
+INV-1075,V012,1875.44,Y,high,po_not_open,send_to_approval_queue:po_not_open,PO PO-40075 is 'closed'.,Vendor bank details last verified 2024-06-12 (911 days ago).
+INV-1076,V008,12864.15,N,none,no_mismatch,,,"Vendor bank details last verified 2024-08-19 (843 days ago). | Due 2026-12-04, 6 day(s) before 2026-12-10."
+INV-1077,V011,9491.08,N,none,no_mismatch,,,Vendor bank details last verified 2025-01-23 (686 days ago).
+INV-1078,V012,13596.27,N,none,no_mismatch,,,Vendor bank details last verified 2024-06-12 (911 days ago).
+INV-1079,V029,2810.42,N,none,no_mismatch,,,Vendor bank details last verified 2025-09-03 (463 days ago).
+INV-1080,V011,8445.58,N,none,no_mismatch,,,Vendor bank details last verified 2025-01-23 (686 days ago).
+INV-1081,V003,4720.93,N,none,no_mismatch,,,Vendor bank details last verified 2025-07-22 (506 days ago).
+INV-1082,V008,16133.05,N,none,no_mismatch,,,Vendor bank details last verified 2024-08-19 (843 days ago).
+INV-1083,V005,9352.04,N,none,no_mismatch,,,Vendor bank details last verified 2024-11-14 (756 days ago).
+INV-1084,V036,11919.99,N,none,no_mismatch,,,"Vendor bank details last verified 2025-10-27 (409 days ago). | Due 2026-12-01, 9 day(s) before 2026-12-10."
+INV-1085,V026,3405.31,N,none,no_mismatch,,,"Due 2026-12-09, 1 day(s) before 2026-12-10."
+INV-1086,V029,11749.47,N,none,no_mismatch,,,Vendor bank details last verified 2025-09-03 (463 days ago).
+INV-1087,V011,8058.3,N,none,no_mismatch,,,"Vendor bank details last verified 2025-01-23 (686 days ago). | Due 2026-12-02, 8 day(s) before 2026-12-10."
+INV-1088,V017,18450.0,N,none,no_mismatch,,,"Vendor bank details last verified 2025-04-02 (617 days ago). | Due 2026-12-03, 7 day(s) before 2026-12-10."
+INV-1089,V044,7718.2,N,none,no_mismatch,,,Vendor bank details last verified 2025-11-04 (401 days ago).
+INV-1090,V003,9427.16,N,none,no_mismatch,,,"Vendor bank details last verified 2025-07-22 (506 days ago). | Due 2026-12-09, 1 day(s) before 2026-12-10."
+INV-1091,V017,14200.0,Y,critical,bank_change_requested; bank_account_mismatch; routing_number_mismatch,place_hold:bank_change_request; place_hold:bank_details_mismatch,Invoice asks to change the bank details we pay to. | Remit account …7730 does not match vendor master …4408 (9 digit(s) differ). | Remit routing 031101279 does not match vendor master 121000248.,"Vendor bank details last verified 2025-04-02 (617 days ago). | Due 2026-12-02, 8 day(s) before 2026-12-10."
+INV-1092,V019,2134.87,N,none,no_mismatch,,,Vendor bank details last verified 2025-08-28 (469 days ago).
+INV-1093,V011,8102.22,N,none,no_mismatch,,,Vendor bank details last verified 2025-01-23 (686 days ago).
+INV-1094,V008,617.17,N,none,no_mismatch,,,Vendor bank details last verified 2024-08-19 (843 days ago).
+INV-1095,V044,10955.19,N,none,no_mismatch,,,Vendor bank details last verified 2025-11-04 (401 days ago).
+INV-1096,V041,6329.06,N,none,no_mismatch,,,Vendor bank details last verified 2024-12-17 (723 days ago).
+INV-1097,V032,15810.19,Y,critical,vendor_not_active,place_hold:vendor_not_active,Vendor V032 is 'suspended' in the vendor master.,Vendor bank details last verified 2025-06-09 (549 days ago).
+INV-1098,V008,9425.79,N,none,no_mismatch,,,Vendor bank details last verified 2024-08-19 (843 days ago).
+INV-1099,V024,6719.82,N,none,no_mismatch,,,
+INV-1100,V033,14512.73,N,none,no_mismatch,,,
+INV-1101,V029,7351.4,N,none,no_mismatch,,,"Vendor bank details last verified 2025-09-03 (463 days ago). | Due 2026-12-09, 1 day(s) before 2026-12-10."
+INV-1102,V036,8671.38,Y,high,po_not_open,send_to_approval_queue:po_not_open,PO PO-40102 is 'cancelled'.,Vendor bank details last verified 2025-10-27 (409 days ago).
+INV-1103,V029,23090.78,N,none,no_mismatch,,,Vendor bank details last verified 2025-09-03 (463 days ago).
+INV-1104,V021,2600.24,N,none,no_mismatch,,,Vendor bank details last verified 2024-10-21 (780 days ago).
+INV-1105,V029,7457.03,N,none,no_mismatch,,,"Vendor bank details last verified 2025-09-03 (463 days ago). | Due 2026-12-03, 7 day(s) before 2026-12-10."
+INV-1106,V017,452.22,N,none,no_mismatch,,,"Vendor bank details last verified 2025-04-02 (617 days ago). | Due 2026-12-07, 3 day(s) before 2026-12-10."
+INV-1107,V029,13200.55,N,none,no_mismatch,,,Vendor bank details last verified 2025-09-03 (463 days ago).
+INV-1108,V041,14746.67,N,none,no_mismatch,,,Vendor bank details last verified 2024-12-17 (723 days ago).
+INV-1109,V017,5607.06,Y,high,over_po_amount,send_to_approval_queue:over_po_amount,Invoice 5607.06 is 444.47 (8.6%) above PO PO-40109 amount 5162.59.,"Vendor bank details last verified 2025-04-02 (617 days ago). | Due 2026-12-01, 9 day(s) before 2026-12-10."
+INV-1110,V021,17497.08,N,none,no_mismatch,,,Vendor bank details last verified 2024-10-21 (780 days ago).
+INV-1111,V021,3887.7,N,none,no_mismatch,,,"Vendor bank details last verified 2024-10-21 (780 days ago). | Due 2026-12-09, 1 day(s) before 2026-12-10."
+INV-1112,V036,465.74,N,none,no_mismatch,,,Vendor bank details last verified 2025-10-27 (409 days ago).
+INV-1113,V008,5870.93,N,none,no_mismatch,,,Vendor bank details last verified 2024-08-19 (843 days ago).
+INV-1114,V029,14009.38,N,none,no_mismatch,,,Vendor bank details last verified 2025-09-03 (463 days ago).
+INV-1115,V008,6115.38,N,none,no_mismatch,,,Vendor bank details last verified 2024-08-19 (843 days ago).
+INV-1116,V019,19611.08,N,none,no_mismatch,,,Vendor bank details last verified 2025-08-28 (469 days ago).
+INV-1117,V019,3730.25,N,none,no_mismatch,,,"Vendor bank details last verified 2025-08-28 (469 days ago). | Due 2026-12-04, 6 day(s) before 2026-12-10."
+INV-1118,V012,15667.75,N,none,no_mismatch,,,Vendor bank details last verified 2024-06-12 (911 days ago).
+INV-1119,V019,2293.83,N,none,no_mismatch,,,Vendor bank details last verified 2025-08-28 (469 days ago).
+INV-1120,V017,7474.98,N,none,no_mismatch,,,Vendor bank details last verified 2025-04-02 (617 days ago).

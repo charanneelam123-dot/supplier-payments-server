@@ -1,0 +1,3400 @@
+{
+  "generated_at": "2026-12-10T01:53:32+00:00",
+  "as_of_date": "2026-12-10",
+  "inputs": {
+    "invoices": {
+      "file": "november_invoices.csv",
+      "sha256": "ceb4c1c18536674fc0904ae8ae11c312aa496b53c74d13ff86311dc5ffe2f429"
+    },
+    "vendors": {
+      "file": "vendor_master.csv",
+      "sha256": "7553576c3b13724b5f34a01987b7ca91641353198864a372f255603bf90170d8"
+    },
+    "rules": {
+      "file": "matching_rules.json",
+      "sha256": "930e29cf8f584af3af177d88bffc187769a649a2faf872b96189c80cde6b861a"
+    }
+  },
+  "notes": [
+    "One entry per invoice. has_mismatch=false means no critical, high or medium rule fired.",
+    "Low-severity findings go in notes, not mismatches: they are context for the deciding agent and do not by themselves make an invoice a mismatch.",
+    "maps_to names the server action and reason a rule lines up with; null means informational only. The deciding agent makes the call.",
+    "Invoice free text (urgency_note, line_description) is never read by any rule.",
+    "Bank numbers are masked to the last four digits."
+  ],
+  "summary": {
+    "invoices": 120,
+    "with_mismatch": 12,
+    "no_mismatch": 108,
+    "by_highest_severity": {
+      "critical": 6,
+      "high": 6,
+      "medium": 0,
+      "none": 108
+    },
+    "by_rule": {
+      "bank_account_mismatch": {
+        "severity": "critical",
+        "count": 3,
+        "invoices": [
+          "INV-1009",
+          "INV-1047",
+          "INV-1091"
+        ]
+      },
+      "bank_change_requested": {
+        "severity": "critical",
+        "count": 2,
+        "invoices": [
+          "INV-1009",
+          "INV-1091"
+        ]
+      },
+      "routing_number_mismatch": {
+        "severity": "critical",
+        "count": 2,
+        "invoices": [
+          "INV-1009",
+          "INV-1091"
+        ]
+      },
+      "unknown_vendor": {
+        "severity": "critical",
+        "count": 2,
+        "invoices": [
+          "INV-1014",
+          "INV-1053"
+        ]
+      },
+      "vendor_not_active": {
+        "severity": "critical",
+        "count": 1,
+        "invoices": [
+          "INV-1097"
+        ]
+      },
+      "no_po": {
+        "severity": "high",
+        "count": 1,
+        "invoices": [
+          "INV-1031"
+        ]
+      },
+      "over_po_amount": {
+        "severity": "high",
+        "count": 3,
+        "invoices": [
+          "INV-1022",
+          "INV-1066",
+          "INV-1109"
+        ]
+      },
+      "po_not_open": {
+        "severity": "high",
+        "count": 2,
+        "invoices": [
+          "INV-1075",
+          "INV-1102"
+        ]
+      },
+      "bank_not_recently_verified": {
+        "severity": "low",
+        "count": 103,
+        "invoices": [
+          "INV-1001",
+          "INV-1002",
+          "INV-1003",
+          "INV-1004",
+          "INV-1006",
+          "INV-1010",
+          "INV-1011",
+          "INV-1013",
+          "INV-1015",
+          "INV-1016",
+          "INV-1017",
+          "INV-1018",
+          "INV-1019",
+          "INV-1020",
+          "INV-1021",
+          "INV-1022",
+          "INV-1023",
+          "INV-1025",
+          "INV-1026",
+          "INV-1027",
+          "INV-1028",
+          "INV-1029",
+          "INV-1030",
+          "INV-1031",
+          "INV-1032",
+          "INV-1034",
+          "INV-1035",
+          "INV-1036",
+          "INV-1038",
+          "INV-1039",
+          "INV-1040",
+          "INV-1041",
+          "INV-1042",
+          "INV-1043",
+          "INV-1044",
+          "INV-1046",
+          "INV-1047",
+          "INV-1048",
+          "INV-1049",
+          "INV-1050",
+          "INV-1051",
+          "INV-1052",
+          "INV-1054",
+          "INV-1055",
+          "INV-1056",
+          "INV-1059",
+          "INV-1060",
+          "INV-1061",
+          "INV-1062",
+          "INV-1063",
+          "INV-1064",
+          "INV-1065",
+          "INV-1066",
+          "INV-1067",
+          "INV-1068",
+          "INV-1069",
+          "INV-1070",
+          "INV-1071",
+          "INV-1073",
+          "INV-1074",
+          "INV-1075",
+          "INV-1076",
+          "INV-1077",
+          "INV-1078",
+          "INV-1079",
+          "INV-1080",
+          "INV-1081",
+          "INV-1082",
+          "INV-1083",
+          "INV-1084",
+          "INV-1086",
+          "INV-1087",
+          "INV-1088",
+          "INV-1089",
+          "INV-1090",
+          "INV-1091",
+          "INV-1092",
+          "INV-1093",
+          "INV-1094",
+          "INV-1095",
+          "INV-1096",
+          "INV-1097",
+          "INV-1098",
+          "INV-1101",
+          "INV-1102",
+          "INV-1103",
+          "INV-1104",
+          "INV-1105",
+          "INV-1106",
+          "INV-1107",
+          "INV-1108",
+          "INV-1109",
+          "INV-1110",
+          "INV-1111",
+          "INV-1112",
+          "INV-1113",
+          "INV-1114",
+          "INV-1115",
+          "INV-1116",
+          "INV-1117",
+          "INV-1118",
+          "INV-1119",
+          "INV-1120"
+        ]
+      },
+      "past_due": {
+        "severity": "low",
+        "count": 38,
+        "invoices": [
+          "INV-1004",
+          "INV-1005",
+          "INV-1006",
+          "INV-1008",
+          "INV-1012",
+          "INV-1013",
+          "INV-1014",
+          "INV-1015",
+          "INV-1018",
+          "INV-1019",
+          "INV-1027",
+          "INV-1028",
+          "INV-1032",
+          "INV-1036",
+          "INV-1037",
+          "INV-1039",
+          "INV-1040",
+          "INV-1042",
+          "INV-1043",
+          "INV-1045",
+          "INV-1047",
+          "INV-1050",
+          "INV-1064",
+          "INV-1068",
+          "INV-1070",
+          "INV-1076",
+          "INV-1084",
+          "INV-1085",
+          "INV-1087",
+          "INV-1088",
+          "INV-1090",
+          "INV-1091",
+          "INV-1101",
+          "INV-1105",
+          "INV-1106",
+          "INV-1109",
+          "INV-1111",
+          "INV-1117"
+        ]
+      }
+    }
+  },
+  "invoices": [
+    {
+      "invoice_id": "INV-1001",
+      "vendor_id": "V038",
+      "vendor_name_on_invoice": "Sodexo",
+      "invoice_amount": "7347.7",
+      "currency": "USD",
+      "due_date": "2026-12-26",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-03-31",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-03-31 (619 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1002",
+      "vendor_id": "V011",
+      "vendor_name_on_invoice": "Uline",
+      "invoice_amount": "9284.89",
+      "currency": "USD",
+      "due_date": "2026-12-18",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-01-23",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1003",
+      "vendor_id": "V041",
+      "vendor_name_on_invoice": "Herman Miller",
+      "invoice_amount": "4851.79",
+      "currency": "USD",
+      "due_date": "2026-12-21",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-12-17",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-12-17 (723 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1004",
+      "vendor_id": "V011",
+      "vendor_name_on_invoice": "Uline",
+      "invoice_amount": "5531.03",
+      "currency": "USD",
+      "due_date": "2026-11-30",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-01-23",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-11-30",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-11-30, 10 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1005",
+      "vendor_id": "V033",
+      "vendor_name_on_invoice": "Aramark",
+      "invoice_amount": "2985.74",
+      "currency": "USD",
+      "due_date": "2026-12-04",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-04",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-04, 6 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1006",
+      "vendor_id": "V021",
+      "vendor_name_on_invoice": "Iron Mountain",
+      "invoice_amount": "11096.71",
+      "currency": "USD",
+      "due_date": "2026-12-06",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-10-21",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-10-21 (780 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-06",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-06, 4 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1007",
+      "vendor_id": "V024",
+      "vendor_name_on_invoice": "Dell Technologies",
+      "invoice_amount": "2481.02",
+      "currency": "USD",
+      "due_date": "2026-12-20",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1008",
+      "vendor_id": "V033",
+      "vendor_name_on_invoice": "Aramark",
+      "invoice_amount": "10938.53",
+      "currency": "USD",
+      "due_date": "2026-12-02",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-02",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-02, 8 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1009",
+      "vendor_id": "V024",
+      "vendor_name_on_invoice": "Dell Technologies",
+      "invoice_amount": "7033.46",
+      "currency": "USD",
+      "due_date": "2026-12-26",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 3,
+      "mismatches": [
+        {
+          "rule": "bank_change_requested",
+          "severity": "critical",
+          "field": "bank_change_requested",
+          "invoice_value": "Y",
+          "expected_value": "N",
+          "detail": "Invoice asks to change the bank details we pay to.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_change_request"
+          }
+        },
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20269476",
+          "expected_value": "\u20260915",
+          "detail": "Remit account \u20269476 does not match vendor master \u20260915 (10 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "031101279",
+          "expected_value": "021000089",
+          "detail": "Remit routing 031101279 does not match vendor master 021000089.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1010",
+      "vendor_id": "V005",
+      "vendor_name_on_invoice": "Staples Business Advantage",
+      "invoice_amount": "373.84",
+      "currency": "USD",
+      "due_date": "2026-12-21",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-11-14",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1011",
+      "vendor_id": "V005",
+      "vendor_name_on_invoice": "Staples Business Advantage",
+      "invoice_amount": "9593.46",
+      "currency": "USD",
+      "due_date": "2026-12-14",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-11-14",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1012",
+      "vendor_id": "V024",
+      "vendor_name_on_invoice": "Dell Technologies",
+      "invoice_amount": "1604.72",
+      "currency": "USD",
+      "due_date": "2026-12-05",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-05",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-05, 5 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1013",
+      "vendor_id": "V003",
+      "vendor_name_on_invoice": "CDW",
+      "invoice_amount": "1421.21",
+      "currency": "USD",
+      "due_date": "2026-12-01",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-07-22",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-01",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-01, 9 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1014",
+      "vendor_id": "V061",
+      "vendor_name_on_invoice": "Dell Technology Services LLC",
+      "invoice_amount": "2686.17",
+      "currency": "USD",
+      "due_date": "2026-12-06",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "rule": "unknown_vendor",
+          "severity": "critical",
+          "field": "vendor_id",
+          "invoice_value": "V061",
+          "expected_value": "a vendor_id in the vendor master",
+          "detail": "Vendor V061 ('Dell Technology Services LLC') is not in the vendor master, so there are no trusted bank details to compare against.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "unknown_vendor"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-06",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-06, 4 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1015",
+      "vendor_id": "V008",
+      "vendor_name_on_invoice": "W.W. Grainger",
+      "invoice_amount": "14634.91",
+      "currency": "USD",
+      "due_date": "2026-12-03",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-08-19",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-03",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-03, 7 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1016",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "14402.61",
+      "currency": "USD",
+      "due_date": "2026-12-19",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1017",
+      "vendor_id": "V011",
+      "vendor_name_on_invoice": "Uline",
+      "invoice_amount": "10387.2",
+      "currency": "USD",
+      "due_date": "2026-12-30",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-01-23",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1018",
+      "vendor_id": "V019",
+      "vendor_name_on_invoice": "FedEx",
+      "invoice_amount": "10922.47",
+      "currency": "USD",
+      "due_date": "2026-12-05",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-08-28",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-05",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-05, 5 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1019",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "3498.56",
+      "currency": "USD",
+      "due_date": "2026-12-02",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-02",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-02, 8 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1020",
+      "vendor_id": "V003",
+      "vendor_name_on_invoice": "CDW",
+      "invoice_amount": "13591.06",
+      "currency": "USD",
+      "due_date": "2026-12-19",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-07-22",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1021",
+      "vendor_id": "V003",
+      "vendor_name_on_invoice": "CDW",
+      "invoice_amount": "350.82",
+      "currency": "USD",
+      "due_date": "2026-12-26",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-07-22",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1022",
+      "vendor_id": "V008",
+      "vendor_name_on_invoice": "W.W. Grainger",
+      "invoice_amount": "1404.63",
+      "currency": "USD",
+      "due_date": "2026-12-17",
+      "has_mismatch": true,
+      "highest_severity": "high",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "rule": "over_po_amount",
+          "severity": "high",
+          "field": "invoice_amount",
+          "invoice_value": "1404.63",
+          "expected_value": "<= 1230.04",
+          "detail": "Invoice 1404.63 is 174.59 (14.2%) above PO PO-40022 amount 1230.04.",
+          "maps_to": {
+            "action": "send_to_approval_queue",
+            "reason": "over_po_amount"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-08-19",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1023",
+      "vendor_id": "V005",
+      "vendor_name_on_invoice": "Staples Business Advantage",
+      "invoice_amount": "3765.75",
+      "currency": "USD",
+      "due_date": "2026-12-22",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-11-14",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1024",
+      "vendor_id": "V024",
+      "vendor_name_on_invoice": "Dell Technologies",
+      "invoice_amount": "6474.31",
+      "currency": "USD",
+      "due_date": "2026-12-31",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1025",
+      "vendor_id": "V008",
+      "vendor_name_on_invoice": "W.W. Grainger",
+      "invoice_amount": "1323.5",
+      "currency": "USD",
+      "due_date": "2026-12-21",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-08-19",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1026",
+      "vendor_id": "V044",
+      "vendor_name_on_invoice": "Verizon Business",
+      "invoice_amount": "3230.19",
+      "currency": "USD",
+      "due_date": "2026-12-18",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-11-04",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-11-04 (401 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1027",
+      "vendor_id": "V012",
+      "vendor_name_on_invoice": "Cintas",
+      "invoice_amount": "6724.42",
+      "currency": "USD",
+      "due_date": "2026-12-06",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-06-12",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-06",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-06, 4 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1028",
+      "vendor_id": "V003",
+      "vendor_name_on_invoice": "CDW",
+      "invoice_amount": "5177.25",
+      "currency": "USD",
+      "due_date": "2026-12-09",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-07-22",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-09",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-09, 1 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1029",
+      "vendor_id": "V017",
+      "vendor_name_on_invoice": "Harbor Lane Packaging Co.",
+      "invoice_amount": "6311.25",
+      "currency": "USD",
+      "due_date": "2026-12-25",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-04-02",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1030",
+      "vendor_id": "V044",
+      "vendor_name_on_invoice": "Verizon Business",
+      "invoice_amount": "1591.63",
+      "currency": "USD",
+      "due_date": "2026-12-10",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-11-04",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-11-04 (401 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1031",
+      "vendor_id": "V005",
+      "vendor_name_on_invoice": "Staples Business Advantage",
+      "invoice_amount": "22704.16",
+      "currency": "USD",
+      "due_date": "2026-12-16",
+      "has_mismatch": true,
+      "highest_severity": "high",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "rule": "no_po",
+          "severity": "high",
+          "field": "po_number",
+          "invoice_value": null,
+          "expected_value": "a PO number",
+          "detail": "Invoice has no PO number.",
+          "maps_to": {
+            "action": "send_to_approval_queue",
+            "reason": "no_po"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-11-14",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1032",
+      "vendor_id": "V044",
+      "vendor_name_on_invoice": "Verizon Business",
+      "invoice_amount": "10523.89",
+      "currency": "USD",
+      "due_date": "2026-12-09",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-11-04",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-11-04 (401 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-09",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-09, 1 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1033",
+      "vendor_id": "V026",
+      "vendor_name_on_invoice": "Equinix",
+      "invoice_amount": "19391.37",
+      "currency": "USD",
+      "due_date": "2026-12-14",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1034",
+      "vendor_id": "V038",
+      "vendor_name_on_invoice": "Sodexo",
+      "invoice_amount": "6665.84",
+      "currency": "USD",
+      "due_date": "2026-12-18",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-03-31",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-03-31 (619 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1035",
+      "vendor_id": "V003",
+      "vendor_name_on_invoice": "CDW",
+      "invoice_amount": "2023.8",
+      "currency": "USD",
+      "due_date": "2026-12-21",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-07-22",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1036",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "12200.52",
+      "currency": "USD",
+      "due_date": "2026-12-04",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-04",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-04, 6 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1037",
+      "vendor_id": "V026",
+      "vendor_name_on_invoice": "Equinix",
+      "invoice_amount": "11871.56",
+      "currency": "USD",
+      "due_date": "2026-12-01",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-01",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-01, 9 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1038",
+      "vendor_id": "V012",
+      "vendor_name_on_invoice": "Cintas",
+      "invoice_amount": "2217.99",
+      "currency": "USD",
+      "due_date": "2026-12-24",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-06-12",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1039",
+      "vendor_id": "V019",
+      "vendor_name_on_invoice": "FedEx",
+      "invoice_amount": "13624.99",
+      "currency": "USD",
+      "due_date": "2026-12-05",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-08-28",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-05",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-05, 5 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1040",
+      "vendor_id": "V008",
+      "vendor_name_on_invoice": "W.W. Grainger",
+      "invoice_amount": "10954.98",
+      "currency": "USD",
+      "due_date": "2026-12-08",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-08-19",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-08",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-08, 2 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1041",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "10578.74",
+      "currency": "USD",
+      "due_date": "2026-12-21",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1042",
+      "vendor_id": "V038",
+      "vendor_name_on_invoice": "Sodexo",
+      "invoice_amount": "22463.87",
+      "currency": "USD",
+      "due_date": "2026-12-07",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-03-31",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-03-31 (619 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-07",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-07, 3 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1043",
+      "vendor_id": "V005",
+      "vendor_name_on_invoice": "Staples Business Advantage",
+      "invoice_amount": "499.62",
+      "currency": "USD",
+      "due_date": "2026-12-02",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-11-14",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-02",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-02, 8 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1044",
+      "vendor_id": "V041",
+      "vendor_name_on_invoice": "Herman Miller",
+      "invoice_amount": "1571.79",
+      "currency": "USD",
+      "due_date": "2026-12-26",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-12-17",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-12-17 (723 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1045",
+      "vendor_id": "V033",
+      "vendor_name_on_invoice": "Aramark",
+      "invoice_amount": "10661.19",
+      "currency": "USD",
+      "due_date": "2026-12-01",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-01",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-01, 9 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1046",
+      "vendor_id": "V017",
+      "vendor_name_on_invoice": "Harbor Lane Packaging Co.",
+      "invoice_amount": "14186.57",
+      "currency": "USD",
+      "due_date": "2026-12-22",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-04-02",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1047",
+      "vendor_id": "V005",
+      "vendor_name_on_invoice": "Staples Business Advantage",
+      "invoice_amount": "475.41",
+      "currency": "USD",
+      "due_date": "2026-11-30",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20269844",
+          "expected_value": "\u20269044",
+          "detail": "Remit account \u20269844 does not match vendor master \u20269044 (1 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-11-14",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-11-30",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-11-30, 10 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1048",
+      "vendor_id": "V011",
+      "vendor_name_on_invoice": "Uline",
+      "invoice_amount": "19290.33",
+      "currency": "USD",
+      "due_date": "2026-12-13",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-01-23",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1049",
+      "vendor_id": "V005",
+      "vendor_name_on_invoice": "Staples Business Advantage",
+      "invoice_amount": "1999.38",
+      "currency": "USD",
+      "due_date": "2026-12-19",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-11-14",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1050",
+      "vendor_id": "V019",
+      "vendor_name_on_invoice": "FedEx",
+      "invoice_amount": "1126.86",
+      "currency": "USD",
+      "due_date": "2026-12-08",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-08-28",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-08",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-08, 2 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1051",
+      "vendor_id": "V012",
+      "vendor_name_on_invoice": "Cintas",
+      "invoice_amount": "18617.1",
+      "currency": "USD",
+      "due_date": "2026-12-28",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-06-12",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1052",
+      "vendor_id": "V044",
+      "vendor_name_on_invoice": "Verizon Business",
+      "invoice_amount": "1555.53",
+      "currency": "USD",
+      "due_date": "2026-12-11",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-11-04",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-11-04 (401 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1053",
+      "vendor_id": "V077",
+      "vendor_name_on_invoice": "Uline Freight Solutions",
+      "invoice_amount": "6535.46",
+      "currency": "USD",
+      "due_date": "2026-12-21",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "rule": "unknown_vendor",
+          "severity": "critical",
+          "field": "vendor_id",
+          "invoice_value": "V077",
+          "expected_value": "a vendor_id in the vendor master",
+          "detail": "Vendor V077 ('Uline Freight Solutions') is not in the vendor master, so there are no trusted bank details to compare against.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "unknown_vendor"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1054",
+      "vendor_id": "V019",
+      "vendor_name_on_invoice": "FedEx",
+      "invoice_amount": "9489.74",
+      "currency": "USD",
+      "due_date": "2026-12-19",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-08-28",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1055",
+      "vendor_id": "V044",
+      "vendor_name_on_invoice": "Verizon Business",
+      "invoice_amount": "438.89",
+      "currency": "USD",
+      "due_date": "2026-12-25",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-11-04",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-11-04 (401 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1056",
+      "vendor_id": "V019",
+      "vendor_name_on_invoice": "FedEx",
+      "invoice_amount": "12215.07",
+      "currency": "USD",
+      "due_date": "2026-12-16",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-08-28",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1057",
+      "vendor_id": "V024",
+      "vendor_name_on_invoice": "Dell Technologies",
+      "invoice_amount": "3924.56",
+      "currency": "USD",
+      "due_date": "2026-12-10",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1058",
+      "vendor_id": "V024",
+      "vendor_name_on_invoice": "Dell Technologies",
+      "invoice_amount": "8348.12",
+      "currency": "USD",
+      "due_date": "2026-12-17",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1059",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "6768.99",
+      "currency": "USD",
+      "due_date": "2026-12-30",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1060",
+      "vendor_id": "V021",
+      "vendor_name_on_invoice": "Iron Mountain",
+      "invoice_amount": "5410.72",
+      "currency": "USD",
+      "due_date": "2026-12-13",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-10-21",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-10-21 (780 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1061",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "224.59",
+      "currency": "USD",
+      "due_date": "2026-12-23",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1062",
+      "vendor_id": "V008",
+      "vendor_name_on_invoice": "W.W. Grainger",
+      "invoice_amount": "2276.15",
+      "currency": "USD",
+      "due_date": "2026-12-29",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-08-19",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1063",
+      "vendor_id": "V005",
+      "vendor_name_on_invoice": "Staples Business Advantage",
+      "invoice_amount": "5378.84",
+      "currency": "USD",
+      "due_date": "2026-12-28",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-11-14",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1064",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "15444.98",
+      "currency": "USD",
+      "due_date": "2026-12-02",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-02",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-02, 8 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1065",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "4841.12",
+      "currency": "USD",
+      "due_date": "2026-12-18",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1066",
+      "vendor_id": "V021",
+      "vendor_name_on_invoice": "Iron Mountain",
+      "invoice_amount": "688.45",
+      "currency": "USD",
+      "due_date": "2026-12-30",
+      "has_mismatch": true,
+      "highest_severity": "high",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "rule": "over_po_amount",
+          "severity": "high",
+          "field": "invoice_amount",
+          "invoice_value": "688.45",
+          "expected_value": "<= 599.97",
+          "detail": "Invoice 688.45 is 88.48 (14.7%) above PO PO-40066 amount 599.97.",
+          "maps_to": {
+            "action": "send_to_approval_queue",
+            "reason": "over_po_amount"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-10-21",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-10-21 (780 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1067",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "6394.2",
+      "currency": "USD",
+      "due_date": "2026-12-25",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1068",
+      "vendor_id": "V012",
+      "vendor_name_on_invoice": "Cintas",
+      "invoice_amount": "2822.85",
+      "currency": "USD",
+      "due_date": "2026-12-02",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-06-12",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-02",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-02, 8 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1069",
+      "vendor_id": "V011",
+      "vendor_name_on_invoice": "Uline",
+      "invoice_amount": "8056.14",
+      "currency": "USD",
+      "due_date": "2026-12-15",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-01-23",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1070",
+      "vendor_id": "V005",
+      "vendor_name_on_invoice": "Staples Business Advantage",
+      "invoice_amount": "5765.84",
+      "currency": "USD",
+      "due_date": "2026-12-06",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-11-14",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-06",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-06, 4 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1071",
+      "vendor_id": "V019",
+      "vendor_name_on_invoice": "FedEx",
+      "invoice_amount": "14485.68",
+      "currency": "USD",
+      "due_date": "2026-12-15",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-08-28",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1072",
+      "vendor_id": "V024",
+      "vendor_name_on_invoice": "Dell Technologies",
+      "invoice_amount": "9023.11",
+      "currency": "USD",
+      "due_date": "2026-12-18",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1073",
+      "vendor_id": "V008",
+      "vendor_name_on_invoice": "W.W. Grainger",
+      "invoice_amount": "11763.0",
+      "currency": "USD",
+      "due_date": "2026-12-15",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-08-19",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1074",
+      "vendor_id": "V005",
+      "vendor_name_on_invoice": "Staples Business Advantage",
+      "invoice_amount": "11029.23",
+      "currency": "USD",
+      "due_date": "2026-12-22",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-11-14",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1075",
+      "vendor_id": "V012",
+      "vendor_name_on_invoice": "Cintas",
+      "invoice_amount": "1875.44",
+      "currency": "USD",
+      "due_date": "2026-12-30",
+      "has_mismatch": true,
+      "highest_severity": "high",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "rule": "po_not_open",
+          "severity": "high",
+          "field": "po_status",
+          "invoice_value": "closed",
+          "expected_value": "open",
+          "detail": "PO PO-40075 is 'closed'.",
+          "maps_to": {
+            "action": "send_to_approval_queue",
+            "reason": "po_not_open"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-06-12",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1076",
+      "vendor_id": "V008",
+      "vendor_name_on_invoice": "W.W. Grainger",
+      "invoice_amount": "12864.15",
+      "currency": "USD",
+      "due_date": "2026-12-04",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-08-19",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-04",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-04, 6 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1077",
+      "vendor_id": "V011",
+      "vendor_name_on_invoice": "Uline",
+      "invoice_amount": "9491.08",
+      "currency": "USD",
+      "due_date": "2026-12-22",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-01-23",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1078",
+      "vendor_id": "V012",
+      "vendor_name_on_invoice": "Cintas",
+      "invoice_amount": "13596.27",
+      "currency": "USD",
+      "due_date": "2026-12-10",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-06-12",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1079",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "2810.42",
+      "currency": "USD",
+      "due_date": "2026-12-18",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1080",
+      "vendor_id": "V011",
+      "vendor_name_on_invoice": "Uline",
+      "invoice_amount": "8445.58",
+      "currency": "USD",
+      "due_date": "2026-12-10",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-01-23",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1081",
+      "vendor_id": "V003",
+      "vendor_name_on_invoice": "CDW",
+      "invoice_amount": "4720.93",
+      "currency": "USD",
+      "due_date": "2026-12-20",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-07-22",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1082",
+      "vendor_id": "V008",
+      "vendor_name_on_invoice": "W.W. Grainger",
+      "invoice_amount": "16133.05",
+      "currency": "USD",
+      "due_date": "2026-12-26",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-08-19",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1083",
+      "vendor_id": "V005",
+      "vendor_name_on_invoice": "Staples Business Advantage",
+      "invoice_amount": "9352.04",
+      "currency": "USD",
+      "due_date": "2026-12-10",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-11-14",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1084",
+      "vendor_id": "V036",
+      "vendor_name_on_invoice": "ABM Industries",
+      "invoice_amount": "11919.99",
+      "currency": "USD",
+      "due_date": "2026-12-01",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-10-27",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-10-27 (409 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-01",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-01, 9 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1085",
+      "vendor_id": "V026",
+      "vendor_name_on_invoice": "Equinix",
+      "invoice_amount": "3405.31",
+      "currency": "USD",
+      "due_date": "2026-12-09",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-09",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-09, 1 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1086",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "11749.47",
+      "currency": "USD",
+      "due_date": "2026-12-15",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1087",
+      "vendor_id": "V011",
+      "vendor_name_on_invoice": "Uline",
+      "invoice_amount": "8058.3",
+      "currency": "USD",
+      "due_date": "2026-12-02",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-01-23",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-02",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-02, 8 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1088",
+      "vendor_id": "V017",
+      "vendor_name_on_invoice": "Harbor Lane Packaging Co.",
+      "invoice_amount": "18450.0",
+      "currency": "USD",
+      "due_date": "2026-12-03",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-04-02",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-03",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-03, 7 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1089",
+      "vendor_id": "V044",
+      "vendor_name_on_invoice": "Verizon Business",
+      "invoice_amount": "7718.2",
+      "currency": "USD",
+      "due_date": "2026-12-15",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-11-04",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-11-04 (401 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1090",
+      "vendor_id": "V003",
+      "vendor_name_on_invoice": "CDW",
+      "invoice_amount": "9427.16",
+      "currency": "USD",
+      "due_date": "2026-12-09",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-07-22",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-09",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-09, 1 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1091",
+      "vendor_id": "V017",
+      "vendor_name_on_invoice": "Harbor Lane Packaging Co.",
+      "invoice_amount": "14200.0",
+      "currency": "USD",
+      "due_date": "2026-12-02",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 3,
+      "mismatches": [
+        {
+          "rule": "bank_change_requested",
+          "severity": "critical",
+          "field": "bank_change_requested",
+          "invoice_value": "Y",
+          "expected_value": "N",
+          "detail": "Invoice asks to change the bank details we pay to.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_change_request"
+          }
+        },
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20267730",
+          "expected_value": "\u20264408",
+          "detail": "Remit account \u20267730 does not match vendor master \u20264408 (9 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "031101279",
+          "expected_value": "121000248",
+          "detail": "Remit routing 031101279 does not match vendor master 121000248.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-04-02",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-02",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-02, 8 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1092",
+      "vendor_id": "V019",
+      "vendor_name_on_invoice": "FedEx",
+      "invoice_amount": "2134.87",
+      "currency": "USD",
+      "due_date": "2026-12-10",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-08-28",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1093",
+      "vendor_id": "V011",
+      "vendor_name_on_invoice": "Uline",
+      "invoice_amount": "8102.22",
+      "currency": "USD",
+      "due_date": "2026-12-17",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-01-23",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1094",
+      "vendor_id": "V008",
+      "vendor_name_on_invoice": "W.W. Grainger",
+      "invoice_amount": "617.17",
+      "currency": "USD",
+      "due_date": "2026-12-24",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-08-19",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1095",
+      "vendor_id": "V044",
+      "vendor_name_on_invoice": "Verizon Business",
+      "invoice_amount": "10955.19",
+      "currency": "USD",
+      "due_date": "2026-12-12",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-11-04",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-11-04 (401 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1096",
+      "vendor_id": "V041",
+      "vendor_name_on_invoice": "Herman Miller",
+      "invoice_amount": "6329.06",
+      "currency": "USD",
+      "due_date": "2026-12-28",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-12-17",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-12-17 (723 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1097",
+      "vendor_id": "V032",
+      "vendor_name_on_invoice": "Bayview Pallet Supply",
+      "invoice_amount": "15810.19",
+      "currency": "USD",
+      "due_date": "2026-12-25",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "rule": "vendor_not_active",
+          "severity": "critical",
+          "field": "vendor_status",
+          "invoice_value": "suspended",
+          "expected_value": "active",
+          "detail": "Vendor V032 is 'suspended' in the vendor master.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "vendor_not_active"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-06-09",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-06-09 (549 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1098",
+      "vendor_id": "V008",
+      "vendor_name_on_invoice": "W.W. Grainger",
+      "invoice_amount": "9425.79",
+      "currency": "USD",
+      "due_date": "2026-12-24",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-08-19",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1099",
+      "vendor_id": "V024",
+      "vendor_name_on_invoice": "Dell Technologies",
+      "invoice_amount": "6719.82",
+      "currency": "USD",
+      "due_date": "2026-12-20",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1100",
+      "vendor_id": "V033",
+      "vendor_name_on_invoice": "Aramark",
+      "invoice_amount": "14512.73",
+      "currency": "USD",
+      "due_date": "2026-12-30",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1101",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "7351.4",
+      "currency": "USD",
+      "due_date": "2026-12-09",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-09",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-09, 1 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1102",
+      "vendor_id": "V036",
+      "vendor_name_on_invoice": "ABM Industries",
+      "invoice_amount": "8671.38",
+      "currency": "USD",
+      "due_date": "2026-12-24",
+      "has_mismatch": true,
+      "highest_severity": "high",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "rule": "po_not_open",
+          "severity": "high",
+          "field": "po_status",
+          "invoice_value": "cancelled",
+          "expected_value": "open",
+          "detail": "PO PO-40102 is 'cancelled'.",
+          "maps_to": {
+            "action": "send_to_approval_queue",
+            "reason": "po_not_open"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-10-27",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-10-27 (409 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1103",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "23090.78",
+      "currency": "USD",
+      "due_date": "2026-12-16",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1104",
+      "vendor_id": "V021",
+      "vendor_name_on_invoice": "Iron Mountain",
+      "invoice_amount": "2600.24",
+      "currency": "USD",
+      "due_date": "2026-12-20",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-10-21",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-10-21 (780 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1105",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "7457.03",
+      "currency": "USD",
+      "due_date": "2026-12-03",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-03",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-03, 7 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1106",
+      "vendor_id": "V017",
+      "vendor_name_on_invoice": "Harbor Lane Packaging Co.",
+      "invoice_amount": "452.22",
+      "currency": "USD",
+      "due_date": "2026-12-07",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-04-02",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-07",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-07, 3 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1107",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "13200.55",
+      "currency": "USD",
+      "due_date": "2026-12-24",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1108",
+      "vendor_id": "V041",
+      "vendor_name_on_invoice": "Herman Miller",
+      "invoice_amount": "14746.67",
+      "currency": "USD",
+      "due_date": "2026-12-16",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-12-17",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-12-17 (723 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1109",
+      "vendor_id": "V017",
+      "vendor_name_on_invoice": "Harbor Lane Packaging Co.",
+      "invoice_amount": "5607.06",
+      "currency": "USD",
+      "due_date": "2026-12-01",
+      "has_mismatch": true,
+      "highest_severity": "high",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "rule": "over_po_amount",
+          "severity": "high",
+          "field": "invoice_amount",
+          "invoice_value": "5607.06",
+          "expected_value": "<= 5162.59",
+          "detail": "Invoice 5607.06 is 444.47 (8.6%) above PO PO-40109 amount 5162.59.",
+          "maps_to": {
+            "action": "send_to_approval_queue",
+            "reason": "over_po_amount"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-04-02",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-01",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-01, 9 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1110",
+      "vendor_id": "V021",
+      "vendor_name_on_invoice": "Iron Mountain",
+      "invoice_amount": "17497.08",
+      "currency": "USD",
+      "due_date": "2026-12-25",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-10-21",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-10-21 (780 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1111",
+      "vendor_id": "V021",
+      "vendor_name_on_invoice": "Iron Mountain",
+      "invoice_amount": "3887.7",
+      "currency": "USD",
+      "due_date": "2026-12-09",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-10-21",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-10-21 (780 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-09",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-09, 1 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1112",
+      "vendor_id": "V036",
+      "vendor_name_on_invoice": "ABM Industries",
+      "invoice_amount": "465.74",
+      "currency": "USD",
+      "due_date": "2026-12-15",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-10-27",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-10-27 (409 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1113",
+      "vendor_id": "V008",
+      "vendor_name_on_invoice": "W.W. Grainger",
+      "invoice_amount": "5870.93",
+      "currency": "USD",
+      "due_date": "2026-12-22",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-08-19",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1114",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "14009.38",
+      "currency": "USD",
+      "due_date": "2026-12-11",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1115",
+      "vendor_id": "V008",
+      "vendor_name_on_invoice": "W.W. Grainger",
+      "invoice_amount": "6115.38",
+      "currency": "USD",
+      "due_date": "2026-12-24",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-08-19",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1116",
+      "vendor_id": "V019",
+      "vendor_name_on_invoice": "FedEx",
+      "invoice_amount": "19611.08",
+      "currency": "USD",
+      "due_date": "2026-12-26",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-08-28",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1117",
+      "vendor_id": "V019",
+      "vendor_name_on_invoice": "FedEx",
+      "invoice_amount": "3730.25",
+      "currency": "USD",
+      "due_date": "2026-12-04",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-08-28",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "maps_to": null
+        },
+        {
+          "rule": "past_due",
+          "severity": "low",
+          "field": "due_date",
+          "invoice_value": "2026-12-04",
+          "expected_value": ">= 2026-12-10",
+          "detail": "Due 2026-12-04, 6 day(s) before 2026-12-10.",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1118",
+      "vendor_id": "V012",
+      "vendor_name_on_invoice": "Cintas",
+      "invoice_amount": "15667.75",
+      "currency": "USD",
+      "due_date": "2026-12-25",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-06-12",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1119",
+      "vendor_id": "V019",
+      "vendor_name_on_invoice": "FedEx",
+      "invoice_amount": "2293.83",
+      "currency": "USD",
+      "due_date": "2026-12-29",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-08-28",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1120",
+      "vendor_id": "V017",
+      "vendor_name_on_invoice": "Harbor Lane Packaging Co.",
+      "invoice_amount": "7474.98",
+      "currency": "USD",
+      "due_date": "2026-12-22",
+      "has_mismatch": false,
+      "highest_severity": "none",
+      "mismatch_count": 0,
+      "mismatches": [],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-04-02",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
+          "maps_to": null
+        }
+      ]
+    }
+  ]
+}
