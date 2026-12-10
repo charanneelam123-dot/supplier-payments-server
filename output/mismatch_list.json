@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10T01:53:32+00:00",
-  "as_of_date": "2026-12-10",
+  "generated_at": "2026-12-10T02:10:39+00:00",
+  "as_of_date": "2026-11-30",
   "inputs": {
     "invoices": {
       "file": "november_invoices.csv",
@@ -12,7 +12,7 @@
     },
     "rules": {
       "file": "matching_rules.json",
-      "sha256": "930e29cf8f584af3af177d88bffc187769a649a2faf872b96189c80cde6b861a"
+      "sha256": "5fb84b3071cc720479b2330559509a665d798b3e888524e7dfe2e13181b0a3ef"
     }
   },
   "notes": [
@@ -205,50 +205,6 @@
           "INV-1119",
           "INV-1120"
         ]
-      },
-      "past_due": {
-        "severity": "low",
-        "count": 38,
-        "invoices": [
-          "INV-1004",
-          "INV-1005",
-          "INV-1006",
-          "INV-1008",
-          "INV-1012",
-          "INV-1013",
-          "INV-1014",
-          "INV-1015",
-          "INV-1018",
-          "INV-1019",
-          "INV-1027",
-          "INV-1028",
-          "INV-1032",
-          "INV-1036",
-          "INV-1037",
-          "INV-1039",
-          "INV-1040",
-          "INV-1042",
-          "INV-1043",
-          "INV-1045",
-          "INV-1047",
-          "INV-1050",
-          "INV-1064",
-          "INV-1068",
-          "INV-1070",
-          "INV-1076",
-          "INV-1084",
-          "INV-1085",
-          "INV-1087",
-          "INV-1088",
-          "INV-1090",
-          "INV-1091",
-          "INV-1101",
-          "INV-1105",
-          "INV-1106",
-          "INV-1109",
-          "INV-1111",
-          "INV-1117"
-        ]
       }
     }
   },
@@ -271,7 +227,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-03-31",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-03-31 (619 days ago).",
+          "detail": "Vendor bank details last verified 2025-03-31 (609 days ago).",
           "maps_to": null
         }
       ]
@@ -294,7 +250,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-01-23",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "detail": "Vendor bank details last verified 2025-01-23 (676 days ago).",
           "maps_to": null
         }
       ]
@@ -317,7 +273,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-12-17",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-12-17 (723 days ago).",
+          "detail": "Vendor bank details last verified 2024-12-17 (713 days ago).",
           "maps_to": null
         }
       ]
@@ -340,16 +296,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-01-23",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-11-30",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-11-30, 10 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-01-23 (676 days ago).",
           "maps_to": null
         }
       ]
@@ -365,17 +312,7 @@
       "highest_severity": "none",
       "mismatch_count": 0,
       "mismatches": [],
-      "notes": [
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-04",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-04, 6 day(s) before 2026-12-10.",
-          "maps_to": null
-        }
-      ]
+      "notes": []
     },
     {
       "invoice_id": "INV-1006",
@@ -395,16 +332,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-10-21",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-10-21 (780 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-06",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-06, 4 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2024-10-21 (770 days ago).",
           "maps_to": null
         }
       ]
@@ -433,17 +361,7 @@
       "highest_severity": "none",
       "mismatch_count": 0,
       "mismatches": [],
-      "notes": [
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-02",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-02, 8 day(s) before 2026-12-10.",
-          "maps_to": null
-        }
-      ]
+      "notes": []
     },
     {
       "invoice_id": "INV-1009",
@@ -513,7 +431,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-11-14",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "detail": "Vendor bank details last verified 2024-11-14 (746 days ago).",
           "maps_to": null
         }
       ]
@@ -536,7 +454,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-11-14",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "detail": "Vendor bank details last verified 2024-11-14 (746 days ago).",
           "maps_to": null
         }
       ]
@@ -552,17 +470,7 @@
       "highest_severity": "none",
       "mismatch_count": 0,
       "mismatches": [],
-      "notes": [
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-05",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-05, 5 day(s) before 2026-12-10.",
-          "maps_to": null
-        }
-      ]
+      "notes": []
     },
     {
       "invoice_id": "INV-1013",
@@ -582,16 +490,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-07-22",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-01",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-01, 9 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-07-22 (496 days ago).",
           "maps_to": null
         }
       ]
@@ -620,17 +519,7 @@
           }
         }
       ],
-      "notes": [
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-06",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-06, 4 day(s) before 2026-12-10.",
-          "maps_to": null
-        }
-      ]
+      "notes": []
     },
     {
       "invoice_id": "INV-1015",
@@ -650,16 +539,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-08-19",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-03",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-03, 7 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2024-08-19 (833 days ago).",
           "maps_to": null
         }
       ]
@@ -682,7 +562,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -705,7 +585,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-01-23",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "detail": "Vendor bank details last verified 2025-01-23 (676 days ago).",
           "maps_to": null
         }
       ]
@@ -728,16 +608,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-08-28",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-05",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-05, 5 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-08-28 (459 days ago).",
           "maps_to": null
         }
       ]
@@ -760,16 +631,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-02",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-02, 8 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -792,7 +654,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-07-22",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
+          "detail": "Vendor bank details last verified 2025-07-22 (496 days ago).",
           "maps_to": null
         }
       ]
@@ -815,7 +677,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-07-22",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
+          "detail": "Vendor bank details last verified 2025-07-22 (496 days ago).",
           "maps_to": null
         }
       ]
@@ -851,7 +713,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-08-19",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "detail": "Vendor bank details last verified 2024-08-19 (833 days ago).",
           "maps_to": null
         }
       ]
@@ -874,7 +736,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-11-14",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "detail": "Vendor bank details last verified 2024-11-14 (746 days ago).",
           "maps_to": null
         }
       ]
@@ -910,7 +772,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-08-19",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "detail": "Vendor bank details last verified 2024-08-19 (833 days ago).",
           "maps_to": null
         }
       ]
@@ -933,7 +795,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-11-04",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-11-04 (401 days ago).",
+          "detail": "Vendor bank details last verified 2025-11-04 (391 days ago).",
           "maps_to": null
         }
       ]
@@ -956,16 +818,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-06-12",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-06",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-06, 4 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2024-06-12 (901 days ago).",
           "maps_to": null
         }
       ]
@@ -988,16 +841,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-07-22",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-09",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-09, 1 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-07-22 (496 days ago).",
           "maps_to": null
         }
       ]
@@ -1020,7 +864,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-04-02",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
+          "detail": "Vendor bank details last verified 2025-04-02 (607 days ago).",
           "maps_to": null
         }
       ]
@@ -1043,7 +887,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-11-04",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-11-04 (401 days ago).",
+          "detail": "Vendor bank details last verified 2025-11-04 (391 days ago).",
           "maps_to": null
         }
       ]
@@ -1079,7 +923,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-11-14",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "detail": "Vendor bank details last verified 2024-11-14 (746 days ago).",
           "maps_to": null
         }
       ]
@@ -1102,16 +946,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-11-04",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-11-04 (401 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-09",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-09, 1 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-11-04 (391 days ago).",
           "maps_to": null
         }
       ]
@@ -1147,7 +982,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-03-31",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-03-31 (619 days ago).",
+          "detail": "Vendor bank details last verified 2025-03-31 (609 days ago).",
           "maps_to": null
         }
       ]
@@ -1170,7 +1005,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-07-22",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
+          "detail": "Vendor bank details last verified 2025-07-22 (496 days ago).",
           "maps_to": null
         }
       ]
@@ -1193,16 +1028,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-04",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-04, 6 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -1218,17 +1044,7 @@
       "highest_severity": "none",
       "mismatch_count": 0,
       "mismatches": [],
-      "notes": [
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-01",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-01, 9 day(s) before 2026-12-10.",
-          "maps_to": null
-        }
-      ]
+      "notes": []
     },
     {
       "invoice_id": "INV-1038",
@@ -1248,7 +1064,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-06-12",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
+          "detail": "Vendor bank details last verified 2024-06-12 (901 days ago).",
           "maps_to": null
         }
       ]
@@ -1271,16 +1087,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-08-28",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-05",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-05, 5 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-08-28 (459 days ago).",
           "maps_to": null
         }
       ]
@@ -1303,16 +1110,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-08-19",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-08",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-08, 2 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2024-08-19 (833 days ago).",
           "maps_to": null
         }
       ]
@@ -1335,7 +1133,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -1358,16 +1156,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-03-31",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-03-31 (619 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-07",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-07, 3 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-03-31 (609 days ago).",
           "maps_to": null
         }
       ]
@@ -1390,16 +1179,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-11-14",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-02",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-02, 8 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2024-11-14 (746 days ago).",
           "maps_to": null
         }
       ]
@@ -1422,7 +1202,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-12-17",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-12-17 (723 days ago).",
+          "detail": "Vendor bank details last verified 2024-12-17 (713 days ago).",
           "maps_to": null
         }
       ]
@@ -1438,17 +1218,7 @@
       "highest_severity": "none",
       "mismatch_count": 0,
       "mismatches": [],
-      "notes": [
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-01",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-01, 9 day(s) before 2026-12-10.",
-          "maps_to": null
-        }
-      ]
+      "notes": []
     },
     {
       "invoice_id": "INV-1046",
@@ -1468,7 +1238,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-04-02",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
+          "detail": "Vendor bank details last verified 2025-04-02 (607 days ago).",
           "maps_to": null
         }
       ]
@@ -1504,16 +1274,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-11-14",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-11-30",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-11-30, 10 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2024-11-14 (746 days ago).",
           "maps_to": null
         }
       ]
@@ -1536,7 +1297,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-01-23",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "detail": "Vendor bank details last verified 2025-01-23 (676 days ago).",
           "maps_to": null
         }
       ]
@@ -1559,7 +1320,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-11-14",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "detail": "Vendor bank details last verified 2024-11-14 (746 days ago).",
           "maps_to": null
         }
       ]
@@ -1582,16 +1343,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-08-28",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-08",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-08, 2 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-08-28 (459 days ago).",
           "maps_to": null
         }
       ]
@@ -1614,7 +1366,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-06-12",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
+          "detail": "Vendor bank details last verified 2024-06-12 (901 days ago).",
           "maps_to": null
         }
       ]
@@ -1637,7 +1389,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-11-04",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-11-04 (401 days ago).",
+          "detail": "Vendor bank details last verified 2025-11-04 (391 days ago).",
           "maps_to": null
         }
       ]
@@ -1686,7 +1438,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-08-28",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "detail": "Vendor bank details last verified 2025-08-28 (459 days ago).",
           "maps_to": null
         }
       ]
@@ -1709,7 +1461,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-11-04",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-11-04 (401 days ago).",
+          "detail": "Vendor bank details last verified 2025-11-04 (391 days ago).",
           "maps_to": null
         }
       ]
@@ -1732,7 +1484,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-08-28",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "detail": "Vendor bank details last verified 2025-08-28 (459 days ago).",
           "maps_to": null
         }
       ]
@@ -1781,7 +1533,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -1804,7 +1556,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-10-21",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-10-21 (780 days ago).",
+          "detail": "Vendor bank details last verified 2024-10-21 (770 days ago).",
           "maps_to": null
         }
       ]
@@ -1827,7 +1579,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -1850,7 +1602,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-08-19",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "detail": "Vendor bank details last verified 2024-08-19 (833 days ago).",
           "maps_to": null
         }
       ]
@@ -1873,7 +1625,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-11-14",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "detail": "Vendor bank details last verified 2024-11-14 (746 days ago).",
           "maps_to": null
         }
       ]
@@ -1896,16 +1648,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-02",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-02, 8 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -1928,7 +1671,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -1964,7 +1707,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-10-21",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-10-21 (780 days ago).",
+          "detail": "Vendor bank details last verified 2024-10-21 (770 days ago).",
           "maps_to": null
         }
       ]
@@ -1987,7 +1730,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -2010,16 +1753,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-06-12",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-02",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-02, 8 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2024-06-12 (901 days ago).",
           "maps_to": null
         }
       ]
@@ -2042,7 +1776,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-01-23",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "detail": "Vendor bank details last verified 2025-01-23 (676 days ago).",
           "maps_to": null
         }
       ]
@@ -2065,16 +1799,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-11-14",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-06",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-06, 4 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2024-11-14 (746 days ago).",
           "maps_to": null
         }
       ]
@@ -2097,7 +1822,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-08-28",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "detail": "Vendor bank details last verified 2025-08-28 (459 days ago).",
           "maps_to": null
         }
       ]
@@ -2133,7 +1858,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-08-19",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "detail": "Vendor bank details last verified 2024-08-19 (833 days ago).",
           "maps_to": null
         }
       ]
@@ -2156,7 +1881,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-11-14",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "detail": "Vendor bank details last verified 2024-11-14 (746 days ago).",
           "maps_to": null
         }
       ]
@@ -2192,7 +1917,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-06-12",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
+          "detail": "Vendor bank details last verified 2024-06-12 (901 days ago).",
           "maps_to": null
         }
       ]
@@ -2215,16 +1940,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-08-19",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-04",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-04, 6 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2024-08-19 (833 days ago).",
           "maps_to": null
         }
       ]
@@ -2247,7 +1963,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-01-23",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "detail": "Vendor bank details last verified 2025-01-23 (676 days ago).",
           "maps_to": null
         }
       ]
@@ -2270,7 +1986,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-06-12",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
+          "detail": "Vendor bank details last verified 2024-06-12 (901 days ago).",
           "maps_to": null
         }
       ]
@@ -2293,7 +2009,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -2316,7 +2032,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-01-23",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "detail": "Vendor bank details last verified 2025-01-23 (676 days ago).",
           "maps_to": null
         }
       ]
@@ -2339,7 +2055,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-07-22",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
+          "detail": "Vendor bank details last verified 2025-07-22 (496 days ago).",
           "maps_to": null
         }
       ]
@@ -2362,7 +2078,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-08-19",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "detail": "Vendor bank details last verified 2024-08-19 (833 days ago).",
           "maps_to": null
         }
       ]
@@ -2385,7 +2101,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-11-14",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "detail": "Vendor bank details last verified 2024-11-14 (746 days ago).",
           "maps_to": null
         }
       ]
@@ -2408,16 +2124,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-10-27",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-10-27 (409 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-01",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-01, 9 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-10-27 (399 days ago).",
           "maps_to": null
         }
       ]
@@ -2433,17 +2140,7 @@
       "highest_severity": "none",
       "mismatch_count": 0,
       "mismatches": [],
-      "notes": [
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-09",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-09, 1 day(s) before 2026-12-10.",
-          "maps_to": null
-        }
-      ]
+      "notes": []
     },
     {
       "invoice_id": "INV-1086",
@@ -2463,7 +2160,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -2486,16 +2183,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-01-23",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-02",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-02, 8 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-01-23 (676 days ago).",
           "maps_to": null
         }
       ]
@@ -2518,16 +2206,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-04-02",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-03",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-03, 7 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-04-02 (607 days ago).",
           "maps_to": null
         }
       ]
@@ -2550,7 +2229,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-11-04",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-11-04 (401 days ago).",
+          "detail": "Vendor bank details last verified 2025-11-04 (391 days ago).",
           "maps_to": null
         }
       ]
@@ -2573,16 +2252,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-07-22",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-09",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-09, 1 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-07-22 (496 days ago).",
           "maps_to": null
         }
       ]
@@ -2642,16 +2312,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-04-02",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-02",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-02, 8 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-04-02 (607 days ago).",
           "maps_to": null
         }
       ]
@@ -2674,7 +2335,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-08-28",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "detail": "Vendor bank details last verified 2025-08-28 (459 days ago).",
           "maps_to": null
         }
       ]
@@ -2697,7 +2358,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-01-23",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "detail": "Vendor bank details last verified 2025-01-23 (676 days ago).",
           "maps_to": null
         }
       ]
@@ -2720,7 +2381,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-08-19",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "detail": "Vendor bank details last verified 2024-08-19 (833 days ago).",
           "maps_to": null
         }
       ]
@@ -2743,7 +2404,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-11-04",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-11-04 (401 days ago).",
+          "detail": "Vendor bank details last verified 2025-11-04 (391 days ago).",
           "maps_to": null
         }
       ]
@@ -2766,7 +2427,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-12-17",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-12-17 (723 days ago).",
+          "detail": "Vendor bank details last verified 2024-12-17 (713 days ago).",
           "maps_to": null
         }
       ]
@@ -2802,7 +2463,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-06-09",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-06-09 (549 days ago).",
+          "detail": "Vendor bank details last verified 2025-06-09 (539 days ago).",
           "maps_to": null
         }
       ]
@@ -2825,7 +2486,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-08-19",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "detail": "Vendor bank details last verified 2024-08-19 (833 days ago).",
           "maps_to": null
         }
       ]
@@ -2874,16 +2535,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-09",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-09, 1 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -2919,7 +2571,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-10-27",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-10-27 (409 days ago).",
+          "detail": "Vendor bank details last verified 2025-10-27 (399 days ago).",
           "maps_to": null
         }
       ]
@@ -2942,7 +2594,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -2965,7 +2617,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-10-21",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-10-21 (780 days ago).",
+          "detail": "Vendor bank details last verified 2024-10-21 (770 days ago).",
           "maps_to": null
         }
       ]
@@ -2988,16 +2640,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-03",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-03, 7 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -3020,16 +2663,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-04-02",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-07",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-07, 3 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-04-02 (607 days ago).",
           "maps_to": null
         }
       ]
@@ -3052,7 +2686,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -3075,7 +2709,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-12-17",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-12-17 (723 days ago).",
+          "detail": "Vendor bank details last verified 2024-12-17 (713 days ago).",
           "maps_to": null
         }
       ]
@@ -3111,16 +2745,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-04-02",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-01",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-01, 9 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-04-02 (607 days ago).",
           "maps_to": null
         }
       ]
@@ -3143,7 +2768,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-10-21",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-10-21 (780 days ago).",
+          "detail": "Vendor bank details last verified 2024-10-21 (770 days ago).",
           "maps_to": null
         }
       ]
@@ -3166,16 +2791,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-10-21",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-10-21 (780 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-09",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-09, 1 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2024-10-21 (770 days ago).",
           "maps_to": null
         }
       ]
@@ -3198,7 +2814,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-10-27",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-10-27 (409 days ago).",
+          "detail": "Vendor bank details last verified 2025-10-27 (399 days ago).",
           "maps_to": null
         }
       ]
@@ -3221,7 +2837,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-08-19",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "detail": "Vendor bank details last verified 2024-08-19 (833 days ago).",
           "maps_to": null
         }
       ]
@@ -3244,7 +2860,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-09-03",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "detail": "Vendor bank details last verified 2025-09-03 (453 days ago).",
           "maps_to": null
         }
       ]
@@ -3267,7 +2883,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-08-19",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "detail": "Vendor bank details last verified 2024-08-19 (833 days ago).",
           "maps_to": null
         }
       ]
@@ -3290,7 +2906,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-08-28",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "detail": "Vendor bank details last verified 2025-08-28 (459 days ago).",
           "maps_to": null
         }
       ]
@@ -3313,16 +2929,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-08-28",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
-          "maps_to": null
-        },
-        {
-          "rule": "past_due",
-          "severity": "low",
-          "field": "due_date",
-          "invoice_value": "2026-12-04",
-          "expected_value": ">= 2026-12-10",
-          "detail": "Due 2026-12-04, 6 day(s) before 2026-12-10.",
+          "detail": "Vendor bank details last verified 2025-08-28 (459 days ago).",
           "maps_to": null
         }
       ]
@@ -3345,7 +2952,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2024-06-12",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
+          "detail": "Vendor bank details last verified 2024-06-12 (901 days ago).",
           "maps_to": null
         }
       ]
@@ -3368,7 +2975,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-08-28",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "detail": "Vendor bank details last verified 2025-08-28 (459 days ago).",
           "maps_to": null
         }
       ]
@@ -3391,7 +2998,7 @@
           "field": "bank_last_verified_date",
           "invoice_value": "2025-04-02",
           "expected_value": "within 365 days",
-          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
+          "detail": "Vendor bank details last verified 2025-04-02 (607 days ago).",
           "maps_to": null
         }
       ]

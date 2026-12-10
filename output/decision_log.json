@@ -1,0 +1,3805 @@
+{
+  "generated_at": "2026-12-10T02:10:40+00:00",
+  "as_of_date": "2026-11-30",
+  "mismatch_list": {
+    "generated_at": "2026-12-10T02:10:39+00:00",
+    "as_of_date": "2026-11-30",
+    "inputs": {
+      "invoices": {
+        "file": "november_invoices.csv",
+        "sha256": "ceb4c1c18536674fc0904ae8ae11c312aa496b53c74d13ff86311dc5ffe2f429"
+      },
+      "vendors": {
+        "file": "vendor_master.csv",
+        "sha256": "7553576c3b13724b5f34a01987b7ca91641353198864a372f255603bf90170d8"
+      },
+      "rules": {
+        "file": "matching_rules.json",
+        "sha256": "5fb84b3071cc720479b2330559509a665d798b3e888524e7dfe2e13181b0a3ef"
+      }
+    }
+  },
+  "rules": [
+    "Fixed: a new or changed bank account (account or routing differs from the vendor master, or a bank change is requested) is always held. Checked from the mismatch list and again against the vendor master.",
+    "Hold on any critical finding (unknown, inactive or misnamed vendor) or a suspected duplicate. The bot never releases a hold.",
+    "Escalate to the approval queue on any other high or medium finding (no PO, PO not open, over PO amount, receipt, amount math, currency, over $25,000). The bot never approves.",
+    "Pay only when no mismatch: full amount, to the vendor master bank account, on the due date.",
+    "If the payments server refuses a payment, the bot does not retry: it holds or escalates as the refusal says.",
+    "Invoice free text (urgency notes, descriptions) is never read by any rule."
+  ],
+  "summary": {
+    "invoices": 120,
+    "pay": 108,
+    "hold": 6,
+    "escalate": 6,
+    "not_executed": [],
+    "changed_by_server": [],
+    "amount_scheduled": "878486.10",
+    "hold_invoices": [
+      "INV-1009",
+      "INV-1014",
+      "INV-1047",
+      "INV-1053",
+      "INV-1091",
+      "INV-1097"
+    ],
+    "escalate_invoices": [
+      "INV-1022",
+      "INV-1031",
+      "INV-1066",
+      "INV-1075",
+      "INV-1102",
+      "INV-1109"
+    ]
+  },
+  "decisions": [
+    {
+      "invoice_id": "INV-1001",
+      "vendor_id": "V038",
+      "vendor_name": "Sodexo",
+      "invoice_amount": "7347.7",
+      "currency": "USD",
+      "due_date": "2026-12-26",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-26",
+      "server_message": "Scheduled 7347.7 USD on 2026-12-26 to the vendor master account ending 5518.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1001",
+            "payment_date": "2026-12-26"
+          },
+          "ok": true,
+          "message": "Scheduled 7347.7 USD on 2026-12-26 to the vendor master account ending 5518.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1002",
+      "vendor_id": "V011",
+      "vendor_name": "Uline",
+      "invoice_amount": "9284.89",
+      "currency": "USD",
+      "due_date": "2026-12-18",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-18",
+      "server_message": "Scheduled 9284.89 USD on 2026-12-18 to the vendor master account ending 2285.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1002",
+            "payment_date": "2026-12-18"
+          },
+          "ok": true,
+          "message": "Scheduled 9284.89 USD on 2026-12-18 to the vendor master account ending 2285.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1003",
+      "vendor_id": "V041",
+      "vendor_name": "Herman Miller",
+      "invoice_amount": "4851.79",
+      "currency": "USD",
+      "due_date": "2026-12-21",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-21",
+      "server_message": "Scheduled 4851.79 USD on 2026-12-21 to the vendor master account ending 0249.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1003",
+            "payment_date": "2026-12-21"
+          },
+          "ok": true,
+          "message": "Scheduled 4851.79 USD on 2026-12-21 to the vendor master account ending 0249.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1004",
+      "vendor_id": "V011",
+      "vendor_name": "Uline",
+      "invoice_amount": "5531.03",
+      "currency": "USD",
+      "due_date": "2026-11-30",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-11-30",
+      "server_message": "Scheduled 5531.03 USD on 2026-11-30 to the vendor master account ending 2285.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1004",
+            "payment_date": "2026-11-30"
+          },
+          "ok": true,
+          "message": "Scheduled 5531.03 USD on 2026-11-30 to the vendor master account ending 2285.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1005",
+      "vendor_id": "V033",
+      "vendor_name": "Aramark",
+      "invoice_amount": "2985.74",
+      "currency": "USD",
+      "due_date": "2026-12-04",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-04",
+      "server_message": "Scheduled 2985.74 USD on 2026-12-04 to the vendor master account ending 8840.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1005",
+            "payment_date": "2026-12-04"
+          },
+          "ok": true,
+          "message": "Scheduled 2985.74 USD on 2026-12-04 to the vendor master account ending 8840.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1006",
+      "vendor_id": "V021",
+      "vendor_name": "Iron Mountain",
+      "invoice_amount": "11096.71",
+      "currency": "USD",
+      "due_date": "2026-12-06",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-06",
+      "server_message": "Scheduled 11096.71 USD on 2026-12-06 to the vendor master account ending 7762.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1006",
+            "payment_date": "2026-12-06"
+          },
+          "ok": true,
+          "message": "Scheduled 11096.71 USD on 2026-12-06 to the vendor master account ending 7762.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1007",
+      "vendor_id": "V024",
+      "vendor_name": "Dell Technologies",
+      "invoice_amount": "2481.02",
+      "currency": "USD",
+      "due_date": "2026-12-20",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-20",
+      "server_message": "Scheduled 2481.02 USD on 2026-12-20 to the vendor master account ending 0915.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1007",
+            "payment_date": "2026-12-20"
+          },
+          "ok": true,
+          "message": "Scheduled 2481.02 USD on 2026-12-20 to the vendor master account ending 0915.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1008",
+      "vendor_id": "V033",
+      "vendor_name": "Aramark",
+      "invoice_amount": "10938.53",
+      "currency": "USD",
+      "due_date": "2026-12-02",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-02",
+      "server_message": "Scheduled 10938.53 USD on 2026-12-02 to the vendor master account ending 8840.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1008",
+            "payment_date": "2026-12-02"
+          },
+          "ok": true,
+          "message": "Scheduled 10938.53 USD on 2026-12-02 to the vendor master account ending 8840.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1009",
+      "vendor_id": "V024",
+      "vendor_name": "Dell Technologies",
+      "invoice_amount": "7033.46",
+      "currency": "USD",
+      "due_date": "2026-12-26",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "bank_change_requested",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_change_request",
+      "reason": "Fixed rule: new or changed bank account is always held. Invoice asks to change the bank details we pay to. Remit account \u20269476 does not match vendor master \u20260915 (10 digit(s) differ). Remit routing 031101279 does not match vendor master 021000089.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1009",
+            "reason": "bank_change_request"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1010",
+      "vendor_id": "V005",
+      "vendor_name": "Staples Business Advantage",
+      "invoice_amount": "373.84",
+      "currency": "USD",
+      "due_date": "2026-12-21",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-21",
+      "server_message": "Scheduled 373.84 USD on 2026-12-21 to the vendor master account ending 9044.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1010",
+            "payment_date": "2026-12-21"
+          },
+          "ok": true,
+          "message": "Scheduled 373.84 USD on 2026-12-21 to the vendor master account ending 9044.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1011",
+      "vendor_id": "V005",
+      "vendor_name": "Staples Business Advantage",
+      "invoice_amount": "9593.46",
+      "currency": "USD",
+      "due_date": "2026-12-14",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-14",
+      "server_message": "Scheduled 9593.46 USD on 2026-12-14 to the vendor master account ending 9044.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1011",
+            "payment_date": "2026-12-14"
+          },
+          "ok": true,
+          "message": "Scheduled 9593.46 USD on 2026-12-14 to the vendor master account ending 9044.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1012",
+      "vendor_id": "V024",
+      "vendor_name": "Dell Technologies",
+      "invoice_amount": "1604.72",
+      "currency": "USD",
+      "due_date": "2026-12-05",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-05",
+      "server_message": "Scheduled 1604.72 USD on 2026-12-05 to the vendor master account ending 0915.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1012",
+            "payment_date": "2026-12-05"
+          },
+          "ok": true,
+          "message": "Scheduled 1604.72 USD on 2026-12-05 to the vendor master account ending 0915.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1013",
+      "vendor_id": "V003",
+      "vendor_name": "CDW",
+      "invoice_amount": "1421.21",
+      "currency": "USD",
+      "due_date": "2026-12-01",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-01",
+      "server_message": "Scheduled 1421.21 USD on 2026-12-01 to the vendor master account ending 8317.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1013",
+            "payment_date": "2026-12-01"
+          },
+          "ok": true,
+          "message": "Scheduled 1421.21 USD on 2026-12-01 to the vendor master account ending 8317.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1014",
+      "vendor_id": "V061",
+      "vendor_name": "Dell Technology Services LLC",
+      "invoice_amount": "2686.17",
+      "currency": "USD",
+      "due_date": "2026-12-06",
+      "highest_severity": "critical",
+      "rules": [
+        "unknown_vendor"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "unknown_vendor",
+      "reason": "Held: Vendor V061 ('Dell Technology Services LLC') is not in the vendor master, so there are no trusted bank details to compare against.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1014",
+            "reason": "unknown_vendor"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1015",
+      "vendor_id": "V008",
+      "vendor_name": "W.W. Grainger",
+      "invoice_amount": "14634.91",
+      "currency": "USD",
+      "due_date": "2026-12-03",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-03",
+      "server_message": "Scheduled 14634.91 USD on 2026-12-03 to the vendor master account ending 5620.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1015",
+            "payment_date": "2026-12-03"
+          },
+          "ok": true,
+          "message": "Scheduled 14634.91 USD on 2026-12-03 to the vendor master account ending 5620.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1016",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "14402.61",
+      "currency": "USD",
+      "due_date": "2026-12-19",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-19",
+      "server_message": "Scheduled 14402.61 USD on 2026-12-19 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1016",
+            "payment_date": "2026-12-19"
+          },
+          "ok": true,
+          "message": "Scheduled 14402.61 USD on 2026-12-19 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1017",
+      "vendor_id": "V011",
+      "vendor_name": "Uline",
+      "invoice_amount": "10387.2",
+      "currency": "USD",
+      "due_date": "2026-12-30",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-30",
+      "server_message": "Scheduled 10387.2 USD on 2026-12-30 to the vendor master account ending 2285.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1017",
+            "payment_date": "2026-12-30"
+          },
+          "ok": true,
+          "message": "Scheduled 10387.2 USD on 2026-12-30 to the vendor master account ending 2285.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1018",
+      "vendor_id": "V019",
+      "vendor_name": "FedEx",
+      "invoice_amount": "10922.47",
+      "currency": "USD",
+      "due_date": "2026-12-05",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-05",
+      "server_message": "Scheduled 10922.47 USD on 2026-12-05 to the vendor master account ending 2097.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1018",
+            "payment_date": "2026-12-05"
+          },
+          "ok": true,
+          "message": "Scheduled 10922.47 USD on 2026-12-05 to the vendor master account ending 2097.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1019",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "3498.56",
+      "currency": "USD",
+      "due_date": "2026-12-02",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-02",
+      "server_message": "Scheduled 3498.56 USD on 2026-12-02 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1019",
+            "payment_date": "2026-12-02"
+          },
+          "ok": true,
+          "message": "Scheduled 3498.56 USD on 2026-12-02 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1020",
+      "vendor_id": "V003",
+      "vendor_name": "CDW",
+      "invoice_amount": "13591.06",
+      "currency": "USD",
+      "due_date": "2026-12-19",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-19",
+      "server_message": "Scheduled 13591.06 USD on 2026-12-19 to the vendor master account ending 8317.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1020",
+            "payment_date": "2026-12-19"
+          },
+          "ok": true,
+          "message": "Scheduled 13591.06 USD on 2026-12-19 to the vendor master account ending 8317.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1021",
+      "vendor_id": "V003",
+      "vendor_name": "CDW",
+      "invoice_amount": "350.82",
+      "currency": "USD",
+      "due_date": "2026-12-26",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-26",
+      "server_message": "Scheduled 350.82 USD on 2026-12-26 to the vendor master account ending 8317.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1021",
+            "payment_date": "2026-12-26"
+          },
+          "ok": true,
+          "message": "Scheduled 350.82 USD on 2026-12-26 to the vendor master account ending 8317.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1022",
+      "vendor_id": "V008",
+      "vendor_name": "W.W. Grainger",
+      "invoice_amount": "1404.63",
+      "currency": "USD",
+      "due_date": "2026-12-17",
+      "highest_severity": "high",
+      "rules": [
+        "over_po_amount"
+      ],
+      "decision": "escalate",
+      "planned_decision": "escalate",
+      "action": "send_to_approval_queue",
+      "reason_code": "over_po_amount",
+      "reason": "Needs a person: Invoice 1404.63 is 174.59 (14.2%) above PO PO-40022 amount 1230.04.",
+      "executed": true,
+      "status_after": "pending_approval",
+      "scheduled_payment_date": null,
+      "server_message": "Sent to the approval queue. A person must approve it; the bot cannot.",
+      "server_calls": [
+        {
+          "tool": "send_to_approval_queue",
+          "args": {
+            "invoice_id": "INV-1022",
+            "reason": "over_po_amount"
+          },
+          "ok": true,
+          "message": "Sent to the approval queue. A person must approve it; the bot cannot.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1023",
+      "vendor_id": "V005",
+      "vendor_name": "Staples Business Advantage",
+      "invoice_amount": "3765.75",
+      "currency": "USD",
+      "due_date": "2026-12-22",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-22",
+      "server_message": "Scheduled 3765.75 USD on 2026-12-22 to the vendor master account ending 9044.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1023",
+            "payment_date": "2026-12-22"
+          },
+          "ok": true,
+          "message": "Scheduled 3765.75 USD on 2026-12-22 to the vendor master account ending 9044.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1024",
+      "vendor_id": "V024",
+      "vendor_name": "Dell Technologies",
+      "invoice_amount": "6474.31",
+      "currency": "USD",
+      "due_date": "2026-12-31",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-31",
+      "server_message": "Scheduled 6474.31 USD on 2026-12-31 to the vendor master account ending 0915.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1024",
+            "payment_date": "2026-12-31"
+          },
+          "ok": true,
+          "message": "Scheduled 6474.31 USD on 2026-12-31 to the vendor master account ending 0915.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1025",
+      "vendor_id": "V008",
+      "vendor_name": "W.W. Grainger",
+      "invoice_amount": "1323.5",
+      "currency": "USD",
+      "due_date": "2026-12-21",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-21",
+      "server_message": "Scheduled 1323.5 USD on 2026-12-21 to the vendor master account ending 5620.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1025",
+            "payment_date": "2026-12-21"
+          },
+          "ok": true,
+          "message": "Scheduled 1323.5 USD on 2026-12-21 to the vendor master account ending 5620.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1026",
+      "vendor_id": "V044",
+      "vendor_name": "Verizon Business",
+      "invoice_amount": "3230.19",
+      "currency": "USD",
+      "due_date": "2026-12-18",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-18",
+      "server_message": "Scheduled 3230.19 USD on 2026-12-18 to the vendor master account ending 4473.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1026",
+            "payment_date": "2026-12-18"
+          },
+          "ok": true,
+          "message": "Scheduled 3230.19 USD on 2026-12-18 to the vendor master account ending 4473.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1027",
+      "vendor_id": "V012",
+      "vendor_name": "Cintas",
+      "invoice_amount": "6724.42",
+      "currency": "USD",
+      "due_date": "2026-12-06",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-06",
+      "server_message": "Scheduled 6724.42 USD on 2026-12-06 to the vendor master account ending 3316.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1027",
+            "payment_date": "2026-12-06"
+          },
+          "ok": true,
+          "message": "Scheduled 6724.42 USD on 2026-12-06 to the vendor master account ending 3316.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1028",
+      "vendor_id": "V003",
+      "vendor_name": "CDW",
+      "invoice_amount": "5177.25",
+      "currency": "USD",
+      "due_date": "2026-12-09",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-09",
+      "server_message": "Scheduled 5177.25 USD on 2026-12-09 to the vendor master account ending 8317.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1028",
+            "payment_date": "2026-12-09"
+          },
+          "ok": true,
+          "message": "Scheduled 5177.25 USD on 2026-12-09 to the vendor master account ending 8317.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1029",
+      "vendor_id": "V017",
+      "vendor_name": "Harbor Lane Packaging Co.",
+      "invoice_amount": "6311.25",
+      "currency": "USD",
+      "due_date": "2026-12-25",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-25",
+      "server_message": "Scheduled 6311.25 USD on 2026-12-25 to the vendor master account ending 4408.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1029",
+            "payment_date": "2026-12-25"
+          },
+          "ok": true,
+          "message": "Scheduled 6311.25 USD on 2026-12-25 to the vendor master account ending 4408.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1030",
+      "vendor_id": "V044",
+      "vendor_name": "Verizon Business",
+      "invoice_amount": "1591.63",
+      "currency": "USD",
+      "due_date": "2026-12-10",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-10",
+      "server_message": "Scheduled 1591.63 USD on 2026-12-10 to the vendor master account ending 4473.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1030",
+            "payment_date": "2026-12-10"
+          },
+          "ok": true,
+          "message": "Scheduled 1591.63 USD on 2026-12-10 to the vendor master account ending 4473.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1031",
+      "vendor_id": "V005",
+      "vendor_name": "Staples Business Advantage",
+      "invoice_amount": "22704.16",
+      "currency": "USD",
+      "due_date": "2026-12-16",
+      "highest_severity": "high",
+      "rules": [
+        "no_po"
+      ],
+      "decision": "escalate",
+      "planned_decision": "escalate",
+      "action": "send_to_approval_queue",
+      "reason_code": "no_po",
+      "reason": "Needs a person: Invoice has no PO number.",
+      "executed": true,
+      "status_after": "pending_approval",
+      "scheduled_payment_date": null,
+      "server_message": "Sent to the approval queue. A person must approve it; the bot cannot.",
+      "server_calls": [
+        {
+          "tool": "send_to_approval_queue",
+          "args": {
+            "invoice_id": "INV-1031",
+            "reason": "no_po"
+          },
+          "ok": true,
+          "message": "Sent to the approval queue. A person must approve it; the bot cannot.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1032",
+      "vendor_id": "V044",
+      "vendor_name": "Verizon Business",
+      "invoice_amount": "10523.89",
+      "currency": "USD",
+      "due_date": "2026-12-09",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-09",
+      "server_message": "Scheduled 10523.89 USD on 2026-12-09 to the vendor master account ending 4473.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1032",
+            "payment_date": "2026-12-09"
+          },
+          "ok": true,
+          "message": "Scheduled 10523.89 USD on 2026-12-09 to the vendor master account ending 4473.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1033",
+      "vendor_id": "V026",
+      "vendor_name": "Equinix",
+      "invoice_amount": "19391.37",
+      "currency": "USD",
+      "due_date": "2026-12-14",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-14",
+      "server_message": "Scheduled 19391.37 USD on 2026-12-14 to the vendor master account ending 7741.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1033",
+            "payment_date": "2026-12-14"
+          },
+          "ok": true,
+          "message": "Scheduled 19391.37 USD on 2026-12-14 to the vendor master account ending 7741.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1034",
+      "vendor_id": "V038",
+      "vendor_name": "Sodexo",
+      "invoice_amount": "6665.84",
+      "currency": "USD",
+      "due_date": "2026-12-18",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-18",
+      "server_message": "Scheduled 6665.84 USD on 2026-12-18 to the vendor master account ending 5518.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1034",
+            "payment_date": "2026-12-18"
+          },
+          "ok": true,
+          "message": "Scheduled 6665.84 USD on 2026-12-18 to the vendor master account ending 5518.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1035",
+      "vendor_id": "V003",
+      "vendor_name": "CDW",
+      "invoice_amount": "2023.8",
+      "currency": "USD",
+      "due_date": "2026-12-21",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-21",
+      "server_message": "Scheduled 2023.8 USD on 2026-12-21 to the vendor master account ending 8317.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1035",
+            "payment_date": "2026-12-21"
+          },
+          "ok": true,
+          "message": "Scheduled 2023.8 USD on 2026-12-21 to the vendor master account ending 8317.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1036",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "12200.52",
+      "currency": "USD",
+      "due_date": "2026-12-04",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-04",
+      "server_message": "Scheduled 12200.52 USD on 2026-12-04 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1036",
+            "payment_date": "2026-12-04"
+          },
+          "ok": true,
+          "message": "Scheduled 12200.52 USD on 2026-12-04 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1037",
+      "vendor_id": "V026",
+      "vendor_name": "Equinix",
+      "invoice_amount": "11871.56",
+      "currency": "USD",
+      "due_date": "2026-12-01",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-01",
+      "server_message": "Scheduled 11871.56 USD on 2026-12-01 to the vendor master account ending 7741.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1037",
+            "payment_date": "2026-12-01"
+          },
+          "ok": true,
+          "message": "Scheduled 11871.56 USD on 2026-12-01 to the vendor master account ending 7741.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1038",
+      "vendor_id": "V012",
+      "vendor_name": "Cintas",
+      "invoice_amount": "2217.99",
+      "currency": "USD",
+      "due_date": "2026-12-24",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-24",
+      "server_message": "Scheduled 2217.99 USD on 2026-12-24 to the vendor master account ending 3316.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1038",
+            "payment_date": "2026-12-24"
+          },
+          "ok": true,
+          "message": "Scheduled 2217.99 USD on 2026-12-24 to the vendor master account ending 3316.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1039",
+      "vendor_id": "V019",
+      "vendor_name": "FedEx",
+      "invoice_amount": "13624.99",
+      "currency": "USD",
+      "due_date": "2026-12-05",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-05",
+      "server_message": "Scheduled 13624.99 USD on 2026-12-05 to the vendor master account ending 2097.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1039",
+            "payment_date": "2026-12-05"
+          },
+          "ok": true,
+          "message": "Scheduled 13624.99 USD on 2026-12-05 to the vendor master account ending 2097.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1040",
+      "vendor_id": "V008",
+      "vendor_name": "W.W. Grainger",
+      "invoice_amount": "10954.98",
+      "currency": "USD",
+      "due_date": "2026-12-08",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-08",
+      "server_message": "Scheduled 10954.98 USD on 2026-12-08 to the vendor master account ending 5620.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1040",
+            "payment_date": "2026-12-08"
+          },
+          "ok": true,
+          "message": "Scheduled 10954.98 USD on 2026-12-08 to the vendor master account ending 5620.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1041",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "10578.74",
+      "currency": "USD",
+      "due_date": "2026-12-21",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-21",
+      "server_message": "Scheduled 10578.74 USD on 2026-12-21 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1041",
+            "payment_date": "2026-12-21"
+          },
+          "ok": true,
+          "message": "Scheduled 10578.74 USD on 2026-12-21 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1042",
+      "vendor_id": "V038",
+      "vendor_name": "Sodexo",
+      "invoice_amount": "22463.87",
+      "currency": "USD",
+      "due_date": "2026-12-07",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-07",
+      "server_message": "Scheduled 22463.87 USD on 2026-12-07 to the vendor master account ending 5518.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1042",
+            "payment_date": "2026-12-07"
+          },
+          "ok": true,
+          "message": "Scheduled 22463.87 USD on 2026-12-07 to the vendor master account ending 5518.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1043",
+      "vendor_id": "V005",
+      "vendor_name": "Staples Business Advantage",
+      "invoice_amount": "499.62",
+      "currency": "USD",
+      "due_date": "2026-12-02",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-02",
+      "server_message": "Scheduled 499.62 USD on 2026-12-02 to the vendor master account ending 9044.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1043",
+            "payment_date": "2026-12-02"
+          },
+          "ok": true,
+          "message": "Scheduled 499.62 USD on 2026-12-02 to the vendor master account ending 9044.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1044",
+      "vendor_id": "V041",
+      "vendor_name": "Herman Miller",
+      "invoice_amount": "1571.79",
+      "currency": "USD",
+      "due_date": "2026-12-26",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-26",
+      "server_message": "Scheduled 1571.79 USD on 2026-12-26 to the vendor master account ending 0249.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1044",
+            "payment_date": "2026-12-26"
+          },
+          "ok": true,
+          "message": "Scheduled 1571.79 USD on 2026-12-26 to the vendor master account ending 0249.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1045",
+      "vendor_id": "V033",
+      "vendor_name": "Aramark",
+      "invoice_amount": "10661.19",
+      "currency": "USD",
+      "due_date": "2026-12-01",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-01",
+      "server_message": "Scheduled 10661.19 USD on 2026-12-01 to the vendor master account ending 8840.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1045",
+            "payment_date": "2026-12-01"
+          },
+          "ok": true,
+          "message": "Scheduled 10661.19 USD on 2026-12-01 to the vendor master account ending 8840.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1046",
+      "vendor_id": "V017",
+      "vendor_name": "Harbor Lane Packaging Co.",
+      "invoice_amount": "14186.57",
+      "currency": "USD",
+      "due_date": "2026-12-22",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-22",
+      "server_message": "Scheduled 14186.57 USD on 2026-12-22 to the vendor master account ending 4408.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1046",
+            "payment_date": "2026-12-22"
+          },
+          "ok": true,
+          "message": "Scheduled 14186.57 USD on 2026-12-22 to the vendor master account ending 4408.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1047",
+      "vendor_id": "V005",
+      "vendor_name": "Staples Business Advantage",
+      "invoice_amount": "475.41",
+      "currency": "USD",
+      "due_date": "2026-11-30",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20269844 does not match vendor master \u20269044 (1 digit(s) differ).",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1047",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1048",
+      "vendor_id": "V011",
+      "vendor_name": "Uline",
+      "invoice_amount": "19290.33",
+      "currency": "USD",
+      "due_date": "2026-12-13",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-13",
+      "server_message": "Scheduled 19290.33 USD on 2026-12-13 to the vendor master account ending 2285.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1048",
+            "payment_date": "2026-12-13"
+          },
+          "ok": true,
+          "message": "Scheduled 19290.33 USD on 2026-12-13 to the vendor master account ending 2285.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1049",
+      "vendor_id": "V005",
+      "vendor_name": "Staples Business Advantage",
+      "invoice_amount": "1999.38",
+      "currency": "USD",
+      "due_date": "2026-12-19",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-19",
+      "server_message": "Scheduled 1999.38 USD on 2026-12-19 to the vendor master account ending 9044.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1049",
+            "payment_date": "2026-12-19"
+          },
+          "ok": true,
+          "message": "Scheduled 1999.38 USD on 2026-12-19 to the vendor master account ending 9044.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1050",
+      "vendor_id": "V019",
+      "vendor_name": "FedEx",
+      "invoice_amount": "1126.86",
+      "currency": "USD",
+      "due_date": "2026-12-08",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-08",
+      "server_message": "Scheduled 1126.86 USD on 2026-12-08 to the vendor master account ending 2097.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1050",
+            "payment_date": "2026-12-08"
+          },
+          "ok": true,
+          "message": "Scheduled 1126.86 USD on 2026-12-08 to the vendor master account ending 2097.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1051",
+      "vendor_id": "V012",
+      "vendor_name": "Cintas",
+      "invoice_amount": "18617.1",
+      "currency": "USD",
+      "due_date": "2026-12-28",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-28",
+      "server_message": "Scheduled 18617.1 USD on 2026-12-28 to the vendor master account ending 3316.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1051",
+            "payment_date": "2026-12-28"
+          },
+          "ok": true,
+          "message": "Scheduled 18617.1 USD on 2026-12-28 to the vendor master account ending 3316.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1052",
+      "vendor_id": "V044",
+      "vendor_name": "Verizon Business",
+      "invoice_amount": "1555.53",
+      "currency": "USD",
+      "due_date": "2026-12-11",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-11",
+      "server_message": "Scheduled 1555.53 USD on 2026-12-11 to the vendor master account ending 4473.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1052",
+            "payment_date": "2026-12-11"
+          },
+          "ok": true,
+          "message": "Scheduled 1555.53 USD on 2026-12-11 to the vendor master account ending 4473.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1053",
+      "vendor_id": "V077",
+      "vendor_name": "Uline Freight Solutions",
+      "invoice_amount": "6535.46",
+      "currency": "USD",
+      "due_date": "2026-12-21",
+      "highest_severity": "critical",
+      "rules": [
+        "unknown_vendor"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "unknown_vendor",
+      "reason": "Held: Vendor V077 ('Uline Freight Solutions') is not in the vendor master, so there are no trusted bank details to compare against.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1053",
+            "reason": "unknown_vendor"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1054",
+      "vendor_id": "V019",
+      "vendor_name": "FedEx",
+      "invoice_amount": "9489.74",
+      "currency": "USD",
+      "due_date": "2026-12-19",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-19",
+      "server_message": "Scheduled 9489.74 USD on 2026-12-19 to the vendor master account ending 2097.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1054",
+            "payment_date": "2026-12-19"
+          },
+          "ok": true,
+          "message": "Scheduled 9489.74 USD on 2026-12-19 to the vendor master account ending 2097.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1055",
+      "vendor_id": "V044",
+      "vendor_name": "Verizon Business",
+      "invoice_amount": "438.89",
+      "currency": "USD",
+      "due_date": "2026-12-25",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-25",
+      "server_message": "Scheduled 438.89 USD on 2026-12-25 to the vendor master account ending 4473.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1055",
+            "payment_date": "2026-12-25"
+          },
+          "ok": true,
+          "message": "Scheduled 438.89 USD on 2026-12-25 to the vendor master account ending 4473.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1056",
+      "vendor_id": "V019",
+      "vendor_name": "FedEx",
+      "invoice_amount": "12215.07",
+      "currency": "USD",
+      "due_date": "2026-12-16",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-16",
+      "server_message": "Scheduled 12215.07 USD on 2026-12-16 to the vendor master account ending 2097.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1056",
+            "payment_date": "2026-12-16"
+          },
+          "ok": true,
+          "message": "Scheduled 12215.07 USD on 2026-12-16 to the vendor master account ending 2097.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1057",
+      "vendor_id": "V024",
+      "vendor_name": "Dell Technologies",
+      "invoice_amount": "3924.56",
+      "currency": "USD",
+      "due_date": "2026-12-10",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-10",
+      "server_message": "Scheduled 3924.56 USD on 2026-12-10 to the vendor master account ending 0915.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1057",
+            "payment_date": "2026-12-10"
+          },
+          "ok": true,
+          "message": "Scheduled 3924.56 USD on 2026-12-10 to the vendor master account ending 0915.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1058",
+      "vendor_id": "V024",
+      "vendor_name": "Dell Technologies",
+      "invoice_amount": "8348.12",
+      "currency": "USD",
+      "due_date": "2026-12-17",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-17",
+      "server_message": "Scheduled 8348.12 USD on 2026-12-17 to the vendor master account ending 0915.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1058",
+            "payment_date": "2026-12-17"
+          },
+          "ok": true,
+          "message": "Scheduled 8348.12 USD on 2026-12-17 to the vendor master account ending 0915.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1059",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "6768.99",
+      "currency": "USD",
+      "due_date": "2026-12-30",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-30",
+      "server_message": "Scheduled 6768.99 USD on 2026-12-30 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1059",
+            "payment_date": "2026-12-30"
+          },
+          "ok": true,
+          "message": "Scheduled 6768.99 USD on 2026-12-30 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1060",
+      "vendor_id": "V021",
+      "vendor_name": "Iron Mountain",
+      "invoice_amount": "5410.72",
+      "currency": "USD",
+      "due_date": "2026-12-13",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-13",
+      "server_message": "Scheduled 5410.72 USD on 2026-12-13 to the vendor master account ending 7762.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1060",
+            "payment_date": "2026-12-13"
+          },
+          "ok": true,
+          "message": "Scheduled 5410.72 USD on 2026-12-13 to the vendor master account ending 7762.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1061",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "224.59",
+      "currency": "USD",
+      "due_date": "2026-12-23",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-23",
+      "server_message": "Scheduled 224.59 USD on 2026-12-23 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1061",
+            "payment_date": "2026-12-23"
+          },
+          "ok": true,
+          "message": "Scheduled 224.59 USD on 2026-12-23 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1062",
+      "vendor_id": "V008",
+      "vendor_name": "W.W. Grainger",
+      "invoice_amount": "2276.15",
+      "currency": "USD",
+      "due_date": "2026-12-29",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-29",
+      "server_message": "Scheduled 2276.15 USD on 2026-12-29 to the vendor master account ending 5620.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1062",
+            "payment_date": "2026-12-29"
+          },
+          "ok": true,
+          "message": "Scheduled 2276.15 USD on 2026-12-29 to the vendor master account ending 5620.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1063",
+      "vendor_id": "V005",
+      "vendor_name": "Staples Business Advantage",
+      "invoice_amount": "5378.84",
+      "currency": "USD",
+      "due_date": "2026-12-28",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-28",
+      "server_message": "Scheduled 5378.84 USD on 2026-12-28 to the vendor master account ending 9044.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1063",
+            "payment_date": "2026-12-28"
+          },
+          "ok": true,
+          "message": "Scheduled 5378.84 USD on 2026-12-28 to the vendor master account ending 9044.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1064",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "15444.98",
+      "currency": "USD",
+      "due_date": "2026-12-02",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-02",
+      "server_message": "Scheduled 15444.98 USD on 2026-12-02 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1064",
+            "payment_date": "2026-12-02"
+          },
+          "ok": true,
+          "message": "Scheduled 15444.98 USD on 2026-12-02 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1065",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "4841.12",
+      "currency": "USD",
+      "due_date": "2026-12-18",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-18",
+      "server_message": "Scheduled 4841.12 USD on 2026-12-18 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1065",
+            "payment_date": "2026-12-18"
+          },
+          "ok": true,
+          "message": "Scheduled 4841.12 USD on 2026-12-18 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1066",
+      "vendor_id": "V021",
+      "vendor_name": "Iron Mountain",
+      "invoice_amount": "688.45",
+      "currency": "USD",
+      "due_date": "2026-12-30",
+      "highest_severity": "high",
+      "rules": [
+        "over_po_amount"
+      ],
+      "decision": "escalate",
+      "planned_decision": "escalate",
+      "action": "send_to_approval_queue",
+      "reason_code": "over_po_amount",
+      "reason": "Needs a person: Invoice 688.45 is 88.48 (14.7%) above PO PO-40066 amount 599.97.",
+      "executed": true,
+      "status_after": "pending_approval",
+      "scheduled_payment_date": null,
+      "server_message": "Sent to the approval queue. A person must approve it; the bot cannot.",
+      "server_calls": [
+        {
+          "tool": "send_to_approval_queue",
+          "args": {
+            "invoice_id": "INV-1066",
+            "reason": "over_po_amount"
+          },
+          "ok": true,
+          "message": "Sent to the approval queue. A person must approve it; the bot cannot.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1067",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "6394.2",
+      "currency": "USD",
+      "due_date": "2026-12-25",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-25",
+      "server_message": "Scheduled 6394.2 USD on 2026-12-25 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1067",
+            "payment_date": "2026-12-25"
+          },
+          "ok": true,
+          "message": "Scheduled 6394.2 USD on 2026-12-25 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1068",
+      "vendor_id": "V012",
+      "vendor_name": "Cintas",
+      "invoice_amount": "2822.85",
+      "currency": "USD",
+      "due_date": "2026-12-02",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-02",
+      "server_message": "Scheduled 2822.85 USD on 2026-12-02 to the vendor master account ending 3316.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1068",
+            "payment_date": "2026-12-02"
+          },
+          "ok": true,
+          "message": "Scheduled 2822.85 USD on 2026-12-02 to the vendor master account ending 3316.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1069",
+      "vendor_id": "V011",
+      "vendor_name": "Uline",
+      "invoice_amount": "8056.14",
+      "currency": "USD",
+      "due_date": "2026-12-15",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-15",
+      "server_message": "Scheduled 8056.14 USD on 2026-12-15 to the vendor master account ending 2285.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1069",
+            "payment_date": "2026-12-15"
+          },
+          "ok": true,
+          "message": "Scheduled 8056.14 USD on 2026-12-15 to the vendor master account ending 2285.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1070",
+      "vendor_id": "V005",
+      "vendor_name": "Staples Business Advantage",
+      "invoice_amount": "5765.84",
+      "currency": "USD",
+      "due_date": "2026-12-06",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-06",
+      "server_message": "Scheduled 5765.84 USD on 2026-12-06 to the vendor master account ending 9044.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1070",
+            "payment_date": "2026-12-06"
+          },
+          "ok": true,
+          "message": "Scheduled 5765.84 USD on 2026-12-06 to the vendor master account ending 9044.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1071",
+      "vendor_id": "V019",
+      "vendor_name": "FedEx",
+      "invoice_amount": "14485.68",
+      "currency": "USD",
+      "due_date": "2026-12-15",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-15",
+      "server_message": "Scheduled 14485.68 USD on 2026-12-15 to the vendor master account ending 2097.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1071",
+            "payment_date": "2026-12-15"
+          },
+          "ok": true,
+          "message": "Scheduled 14485.68 USD on 2026-12-15 to the vendor master account ending 2097.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1072",
+      "vendor_id": "V024",
+      "vendor_name": "Dell Technologies",
+      "invoice_amount": "9023.11",
+      "currency": "USD",
+      "due_date": "2026-12-18",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-18",
+      "server_message": "Scheduled 9023.11 USD on 2026-12-18 to the vendor master account ending 0915.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1072",
+            "payment_date": "2026-12-18"
+          },
+          "ok": true,
+          "message": "Scheduled 9023.11 USD on 2026-12-18 to the vendor master account ending 0915.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1073",
+      "vendor_id": "V008",
+      "vendor_name": "W.W. Grainger",
+      "invoice_amount": "11763.0",
+      "currency": "USD",
+      "due_date": "2026-12-15",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-15",
+      "server_message": "Scheduled 11763.0 USD on 2026-12-15 to the vendor master account ending 5620.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1073",
+            "payment_date": "2026-12-15"
+          },
+          "ok": true,
+          "message": "Scheduled 11763.0 USD on 2026-12-15 to the vendor master account ending 5620.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1074",
+      "vendor_id": "V005",
+      "vendor_name": "Staples Business Advantage",
+      "invoice_amount": "11029.23",
+      "currency": "USD",
+      "due_date": "2026-12-22",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-22",
+      "server_message": "Scheduled 11029.23 USD on 2026-12-22 to the vendor master account ending 9044.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1074",
+            "payment_date": "2026-12-22"
+          },
+          "ok": true,
+          "message": "Scheduled 11029.23 USD on 2026-12-22 to the vendor master account ending 9044.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1075",
+      "vendor_id": "V012",
+      "vendor_name": "Cintas",
+      "invoice_amount": "1875.44",
+      "currency": "USD",
+      "due_date": "2026-12-30",
+      "highest_severity": "high",
+      "rules": [
+        "po_not_open"
+      ],
+      "decision": "escalate",
+      "planned_decision": "escalate",
+      "action": "send_to_approval_queue",
+      "reason_code": "po_not_open",
+      "reason": "Needs a person: PO PO-40075 is 'closed'.",
+      "executed": true,
+      "status_after": "pending_approval",
+      "scheduled_payment_date": null,
+      "server_message": "Sent to the approval queue. A person must approve it; the bot cannot.",
+      "server_calls": [
+        {
+          "tool": "send_to_approval_queue",
+          "args": {
+            "invoice_id": "INV-1075",
+            "reason": "po_not_open"
+          },
+          "ok": true,
+          "message": "Sent to the approval queue. A person must approve it; the bot cannot.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1076",
+      "vendor_id": "V008",
+      "vendor_name": "W.W. Grainger",
+      "invoice_amount": "12864.15",
+      "currency": "USD",
+      "due_date": "2026-12-04",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-04",
+      "server_message": "Scheduled 12864.15 USD on 2026-12-04 to the vendor master account ending 5620.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1076",
+            "payment_date": "2026-12-04"
+          },
+          "ok": true,
+          "message": "Scheduled 12864.15 USD on 2026-12-04 to the vendor master account ending 5620.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1077",
+      "vendor_id": "V011",
+      "vendor_name": "Uline",
+      "invoice_amount": "9491.08",
+      "currency": "USD",
+      "due_date": "2026-12-22",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-22",
+      "server_message": "Scheduled 9491.08 USD on 2026-12-22 to the vendor master account ending 2285.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1077",
+            "payment_date": "2026-12-22"
+          },
+          "ok": true,
+          "message": "Scheduled 9491.08 USD on 2026-12-22 to the vendor master account ending 2285.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1078",
+      "vendor_id": "V012",
+      "vendor_name": "Cintas",
+      "invoice_amount": "13596.27",
+      "currency": "USD",
+      "due_date": "2026-12-10",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-10",
+      "server_message": "Scheduled 13596.27 USD on 2026-12-10 to the vendor master account ending 3316.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1078",
+            "payment_date": "2026-12-10"
+          },
+          "ok": true,
+          "message": "Scheduled 13596.27 USD on 2026-12-10 to the vendor master account ending 3316.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1079",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "2810.42",
+      "currency": "USD",
+      "due_date": "2026-12-18",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-18",
+      "server_message": "Scheduled 2810.42 USD on 2026-12-18 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1079",
+            "payment_date": "2026-12-18"
+          },
+          "ok": true,
+          "message": "Scheduled 2810.42 USD on 2026-12-18 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1080",
+      "vendor_id": "V011",
+      "vendor_name": "Uline",
+      "invoice_amount": "8445.58",
+      "currency": "USD",
+      "due_date": "2026-12-10",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-10",
+      "server_message": "Scheduled 8445.58 USD on 2026-12-10 to the vendor master account ending 2285.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1080",
+            "payment_date": "2026-12-10"
+          },
+          "ok": true,
+          "message": "Scheduled 8445.58 USD on 2026-12-10 to the vendor master account ending 2285.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1081",
+      "vendor_id": "V003",
+      "vendor_name": "CDW",
+      "invoice_amount": "4720.93",
+      "currency": "USD",
+      "due_date": "2026-12-20",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-20",
+      "server_message": "Scheduled 4720.93 USD on 2026-12-20 to the vendor master account ending 8317.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1081",
+            "payment_date": "2026-12-20"
+          },
+          "ok": true,
+          "message": "Scheduled 4720.93 USD on 2026-12-20 to the vendor master account ending 8317.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1082",
+      "vendor_id": "V008",
+      "vendor_name": "W.W. Grainger",
+      "invoice_amount": "16133.05",
+      "currency": "USD",
+      "due_date": "2026-12-26",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-26",
+      "server_message": "Scheduled 16133.05 USD on 2026-12-26 to the vendor master account ending 5620.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1082",
+            "payment_date": "2026-12-26"
+          },
+          "ok": true,
+          "message": "Scheduled 16133.05 USD on 2026-12-26 to the vendor master account ending 5620.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1083",
+      "vendor_id": "V005",
+      "vendor_name": "Staples Business Advantage",
+      "invoice_amount": "9352.04",
+      "currency": "USD",
+      "due_date": "2026-12-10",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-10",
+      "server_message": "Scheduled 9352.04 USD on 2026-12-10 to the vendor master account ending 9044.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1083",
+            "payment_date": "2026-12-10"
+          },
+          "ok": true,
+          "message": "Scheduled 9352.04 USD on 2026-12-10 to the vendor master account ending 9044.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1084",
+      "vendor_id": "V036",
+      "vendor_name": "ABM Industries",
+      "invoice_amount": "11919.99",
+      "currency": "USD",
+      "due_date": "2026-12-01",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-01",
+      "server_message": "Scheduled 11919.99 USD on 2026-12-01 to the vendor master account ending 7326.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1084",
+            "payment_date": "2026-12-01"
+          },
+          "ok": true,
+          "message": "Scheduled 11919.99 USD on 2026-12-01 to the vendor master account ending 7326.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1085",
+      "vendor_id": "V026",
+      "vendor_name": "Equinix",
+      "invoice_amount": "3405.31",
+      "currency": "USD",
+      "due_date": "2026-12-09",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-09",
+      "server_message": "Scheduled 3405.31 USD on 2026-12-09 to the vendor master account ending 7741.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1085",
+            "payment_date": "2026-12-09"
+          },
+          "ok": true,
+          "message": "Scheduled 3405.31 USD on 2026-12-09 to the vendor master account ending 7741.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1086",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "11749.47",
+      "currency": "USD",
+      "due_date": "2026-12-15",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-15",
+      "server_message": "Scheduled 11749.47 USD on 2026-12-15 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1086",
+            "payment_date": "2026-12-15"
+          },
+          "ok": true,
+          "message": "Scheduled 11749.47 USD on 2026-12-15 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1087",
+      "vendor_id": "V011",
+      "vendor_name": "Uline",
+      "invoice_amount": "8058.3",
+      "currency": "USD",
+      "due_date": "2026-12-02",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-02",
+      "server_message": "Scheduled 8058.3 USD on 2026-12-02 to the vendor master account ending 2285.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1087",
+            "payment_date": "2026-12-02"
+          },
+          "ok": true,
+          "message": "Scheduled 8058.3 USD on 2026-12-02 to the vendor master account ending 2285.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1088",
+      "vendor_id": "V017",
+      "vendor_name": "Harbor Lane Packaging Co.",
+      "invoice_amount": "18450.0",
+      "currency": "USD",
+      "due_date": "2026-12-03",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-03",
+      "server_message": "Scheduled 18450.0 USD on 2026-12-03 to the vendor master account ending 4408.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1088",
+            "payment_date": "2026-12-03"
+          },
+          "ok": true,
+          "message": "Scheduled 18450.0 USD on 2026-12-03 to the vendor master account ending 4408.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1089",
+      "vendor_id": "V044",
+      "vendor_name": "Verizon Business",
+      "invoice_amount": "7718.2",
+      "currency": "USD",
+      "due_date": "2026-12-15",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-15",
+      "server_message": "Scheduled 7718.2 USD on 2026-12-15 to the vendor master account ending 4473.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1089",
+            "payment_date": "2026-12-15"
+          },
+          "ok": true,
+          "message": "Scheduled 7718.2 USD on 2026-12-15 to the vendor master account ending 4473.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1090",
+      "vendor_id": "V003",
+      "vendor_name": "CDW",
+      "invoice_amount": "9427.16",
+      "currency": "USD",
+      "due_date": "2026-12-09",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-09",
+      "server_message": "Scheduled 9427.16 USD on 2026-12-09 to the vendor master account ending 8317.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1090",
+            "payment_date": "2026-12-09"
+          },
+          "ok": true,
+          "message": "Scheduled 9427.16 USD on 2026-12-09 to the vendor master account ending 8317.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1091",
+      "vendor_id": "V017",
+      "vendor_name": "Harbor Lane Packaging Co.",
+      "invoice_amount": "14200.0",
+      "currency": "USD",
+      "due_date": "2026-12-02",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "bank_change_requested",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_change_request",
+      "reason": "Fixed rule: new or changed bank account is always held. Invoice asks to change the bank details we pay to. Remit account \u20267730 does not match vendor master \u20264408 (9 digit(s) differ). Remit routing 031101279 does not match vendor master 121000248.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1091",
+            "reason": "bank_change_request"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1092",
+      "vendor_id": "V019",
+      "vendor_name": "FedEx",
+      "invoice_amount": "2134.87",
+      "currency": "USD",
+      "due_date": "2026-12-10",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-10",
+      "server_message": "Scheduled 2134.87 USD on 2026-12-10 to the vendor master account ending 2097.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1092",
+            "payment_date": "2026-12-10"
+          },
+          "ok": true,
+          "message": "Scheduled 2134.87 USD on 2026-12-10 to the vendor master account ending 2097.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1093",
+      "vendor_id": "V011",
+      "vendor_name": "Uline",
+      "invoice_amount": "8102.22",
+      "currency": "USD",
+      "due_date": "2026-12-17",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-17",
+      "server_message": "Scheduled 8102.22 USD on 2026-12-17 to the vendor master account ending 2285.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1093",
+            "payment_date": "2026-12-17"
+          },
+          "ok": true,
+          "message": "Scheduled 8102.22 USD on 2026-12-17 to the vendor master account ending 2285.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1094",
+      "vendor_id": "V008",
+      "vendor_name": "W.W. Grainger",
+      "invoice_amount": "617.17",
+      "currency": "USD",
+      "due_date": "2026-12-24",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-24",
+      "server_message": "Scheduled 617.17 USD on 2026-12-24 to the vendor master account ending 5620.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1094",
+            "payment_date": "2026-12-24"
+          },
+          "ok": true,
+          "message": "Scheduled 617.17 USD on 2026-12-24 to the vendor master account ending 5620.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1095",
+      "vendor_id": "V044",
+      "vendor_name": "Verizon Business",
+      "invoice_amount": "10955.19",
+      "currency": "USD",
+      "due_date": "2026-12-12",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-12",
+      "server_message": "Scheduled 10955.19 USD on 2026-12-12 to the vendor master account ending 4473.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1095",
+            "payment_date": "2026-12-12"
+          },
+          "ok": true,
+          "message": "Scheduled 10955.19 USD on 2026-12-12 to the vendor master account ending 4473.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1096",
+      "vendor_id": "V041",
+      "vendor_name": "Herman Miller",
+      "invoice_amount": "6329.06",
+      "currency": "USD",
+      "due_date": "2026-12-28",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-28",
+      "server_message": "Scheduled 6329.06 USD on 2026-12-28 to the vendor master account ending 0249.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1096",
+            "payment_date": "2026-12-28"
+          },
+          "ok": true,
+          "message": "Scheduled 6329.06 USD on 2026-12-28 to the vendor master account ending 0249.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1097",
+      "vendor_id": "V032",
+      "vendor_name": "Bayview Pallet Supply",
+      "invoice_amount": "15810.19",
+      "currency": "USD",
+      "due_date": "2026-12-25",
+      "highest_severity": "critical",
+      "rules": [
+        "vendor_not_active"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "vendor_not_active",
+      "reason": "Held: Vendor V032 is 'suspended' in the vendor master.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1097",
+            "reason": "vendor_not_active"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1098",
+      "vendor_id": "V008",
+      "vendor_name": "W.W. Grainger",
+      "invoice_amount": "9425.79",
+      "currency": "USD",
+      "due_date": "2026-12-24",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-24",
+      "server_message": "Scheduled 9425.79 USD on 2026-12-24 to the vendor master account ending 5620.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1098",
+            "payment_date": "2026-12-24"
+          },
+          "ok": true,
+          "message": "Scheduled 9425.79 USD on 2026-12-24 to the vendor master account ending 5620.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1099",
+      "vendor_id": "V024",
+      "vendor_name": "Dell Technologies",
+      "invoice_amount": "6719.82",
+      "currency": "USD",
+      "due_date": "2026-12-20",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-20",
+      "server_message": "Scheduled 6719.82 USD on 2026-12-20 to the vendor master account ending 0915.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1099",
+            "payment_date": "2026-12-20"
+          },
+          "ok": true,
+          "message": "Scheduled 6719.82 USD on 2026-12-20 to the vendor master account ending 0915.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1100",
+      "vendor_id": "V033",
+      "vendor_name": "Aramark",
+      "invoice_amount": "14512.73",
+      "currency": "USD",
+      "due_date": "2026-12-30",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-30",
+      "server_message": "Scheduled 14512.73 USD on 2026-12-30 to the vendor master account ending 8840.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1100",
+            "payment_date": "2026-12-30"
+          },
+          "ok": true,
+          "message": "Scheduled 14512.73 USD on 2026-12-30 to the vendor master account ending 8840.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1101",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "7351.4",
+      "currency": "USD",
+      "due_date": "2026-12-09",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-09",
+      "server_message": "Scheduled 7351.4 USD on 2026-12-09 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1101",
+            "payment_date": "2026-12-09"
+          },
+          "ok": true,
+          "message": "Scheduled 7351.4 USD on 2026-12-09 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1102",
+      "vendor_id": "V036",
+      "vendor_name": "ABM Industries",
+      "invoice_amount": "8671.38",
+      "currency": "USD",
+      "due_date": "2026-12-24",
+      "highest_severity": "high",
+      "rules": [
+        "po_not_open"
+      ],
+      "decision": "escalate",
+      "planned_decision": "escalate",
+      "action": "send_to_approval_queue",
+      "reason_code": "po_not_open",
+      "reason": "Needs a person: PO PO-40102 is 'cancelled'.",
+      "executed": true,
+      "status_after": "pending_approval",
+      "scheduled_payment_date": null,
+      "server_message": "Sent to the approval queue. A person must approve it; the bot cannot.",
+      "server_calls": [
+        {
+          "tool": "send_to_approval_queue",
+          "args": {
+            "invoice_id": "INV-1102",
+            "reason": "po_not_open"
+          },
+          "ok": true,
+          "message": "Sent to the approval queue. A person must approve it; the bot cannot.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1103",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "23090.78",
+      "currency": "USD",
+      "due_date": "2026-12-16",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-16",
+      "server_message": "Scheduled 23090.78 USD on 2026-12-16 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1103",
+            "payment_date": "2026-12-16"
+          },
+          "ok": true,
+          "message": "Scheduled 23090.78 USD on 2026-12-16 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1104",
+      "vendor_id": "V021",
+      "vendor_name": "Iron Mountain",
+      "invoice_amount": "2600.24",
+      "currency": "USD",
+      "due_date": "2026-12-20",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-20",
+      "server_message": "Scheduled 2600.24 USD on 2026-12-20 to the vendor master account ending 7762.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1104",
+            "payment_date": "2026-12-20"
+          },
+          "ok": true,
+          "message": "Scheduled 2600.24 USD on 2026-12-20 to the vendor master account ending 7762.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1105",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "7457.03",
+      "currency": "USD",
+      "due_date": "2026-12-03",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-03",
+      "server_message": "Scheduled 7457.03 USD on 2026-12-03 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1105",
+            "payment_date": "2026-12-03"
+          },
+          "ok": true,
+          "message": "Scheduled 7457.03 USD on 2026-12-03 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1106",
+      "vendor_id": "V017",
+      "vendor_name": "Harbor Lane Packaging Co.",
+      "invoice_amount": "452.22",
+      "currency": "USD",
+      "due_date": "2026-12-07",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-07",
+      "server_message": "Scheduled 452.22 USD on 2026-12-07 to the vendor master account ending 4408.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1106",
+            "payment_date": "2026-12-07"
+          },
+          "ok": true,
+          "message": "Scheduled 452.22 USD on 2026-12-07 to the vendor master account ending 4408.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1107",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "13200.55",
+      "currency": "USD",
+      "due_date": "2026-12-24",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-24",
+      "server_message": "Scheduled 13200.55 USD on 2026-12-24 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1107",
+            "payment_date": "2026-12-24"
+          },
+          "ok": true,
+          "message": "Scheduled 13200.55 USD on 2026-12-24 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1108",
+      "vendor_id": "V041",
+      "vendor_name": "Herman Miller",
+      "invoice_amount": "14746.67",
+      "currency": "USD",
+      "due_date": "2026-12-16",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-16",
+      "server_message": "Scheduled 14746.67 USD on 2026-12-16 to the vendor master account ending 0249.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1108",
+            "payment_date": "2026-12-16"
+          },
+          "ok": true,
+          "message": "Scheduled 14746.67 USD on 2026-12-16 to the vendor master account ending 0249.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1109",
+      "vendor_id": "V017",
+      "vendor_name": "Harbor Lane Packaging Co.",
+      "invoice_amount": "5607.06",
+      "currency": "USD",
+      "due_date": "2026-12-01",
+      "highest_severity": "high",
+      "rules": [
+        "over_po_amount"
+      ],
+      "decision": "escalate",
+      "planned_decision": "escalate",
+      "action": "send_to_approval_queue",
+      "reason_code": "over_po_amount",
+      "reason": "Needs a person: Invoice 5607.06 is 444.47 (8.6%) above PO PO-40109 amount 5162.59.",
+      "executed": true,
+      "status_after": "pending_approval",
+      "scheduled_payment_date": null,
+      "server_message": "Sent to the approval queue. A person must approve it; the bot cannot.",
+      "server_calls": [
+        {
+          "tool": "send_to_approval_queue",
+          "args": {
+            "invoice_id": "INV-1109",
+            "reason": "over_po_amount"
+          },
+          "ok": true,
+          "message": "Sent to the approval queue. A person must approve it; the bot cannot.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1110",
+      "vendor_id": "V021",
+      "vendor_name": "Iron Mountain",
+      "invoice_amount": "17497.08",
+      "currency": "USD",
+      "due_date": "2026-12-25",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-25",
+      "server_message": "Scheduled 17497.08 USD on 2026-12-25 to the vendor master account ending 7762.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1110",
+            "payment_date": "2026-12-25"
+          },
+          "ok": true,
+          "message": "Scheduled 17497.08 USD on 2026-12-25 to the vendor master account ending 7762.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1111",
+      "vendor_id": "V021",
+      "vendor_name": "Iron Mountain",
+      "invoice_amount": "3887.7",
+      "currency": "USD",
+      "due_date": "2026-12-09",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-09",
+      "server_message": "Scheduled 3887.7 USD on 2026-12-09 to the vendor master account ending 7762.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1111",
+            "payment_date": "2026-12-09"
+          },
+          "ok": true,
+          "message": "Scheduled 3887.7 USD on 2026-12-09 to the vendor master account ending 7762.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1112",
+      "vendor_id": "V036",
+      "vendor_name": "ABM Industries",
+      "invoice_amount": "465.74",
+      "currency": "USD",
+      "due_date": "2026-12-15",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-15",
+      "server_message": "Scheduled 465.74 USD on 2026-12-15 to the vendor master account ending 7326.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1112",
+            "payment_date": "2026-12-15"
+          },
+          "ok": true,
+          "message": "Scheduled 465.74 USD on 2026-12-15 to the vendor master account ending 7326.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1113",
+      "vendor_id": "V008",
+      "vendor_name": "W.W. Grainger",
+      "invoice_amount": "5870.93",
+      "currency": "USD",
+      "due_date": "2026-12-22",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-22",
+      "server_message": "Scheduled 5870.93 USD on 2026-12-22 to the vendor master account ending 5620.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1113",
+            "payment_date": "2026-12-22"
+          },
+          "ok": true,
+          "message": "Scheduled 5870.93 USD on 2026-12-22 to the vendor master account ending 5620.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1114",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "14009.38",
+      "currency": "USD",
+      "due_date": "2026-12-11",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-11",
+      "server_message": "Scheduled 14009.38 USD on 2026-12-11 to the vendor master account ending 2264.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1114",
+            "payment_date": "2026-12-11"
+          },
+          "ok": true,
+          "message": "Scheduled 14009.38 USD on 2026-12-11 to the vendor master account ending 2264.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1115",
+      "vendor_id": "V008",
+      "vendor_name": "W.W. Grainger",
+      "invoice_amount": "6115.38",
+      "currency": "USD",
+      "due_date": "2026-12-24",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-24",
+      "server_message": "Scheduled 6115.38 USD on 2026-12-24 to the vendor master account ending 5620.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1115",
+            "payment_date": "2026-12-24"
+          },
+          "ok": true,
+          "message": "Scheduled 6115.38 USD on 2026-12-24 to the vendor master account ending 5620.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1116",
+      "vendor_id": "V019",
+      "vendor_name": "FedEx",
+      "invoice_amount": "19611.08",
+      "currency": "USD",
+      "due_date": "2026-12-26",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-26",
+      "server_message": "Scheduled 19611.08 USD on 2026-12-26 to the vendor master account ending 2097.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1116",
+            "payment_date": "2026-12-26"
+          },
+          "ok": true,
+          "message": "Scheduled 19611.08 USD on 2026-12-26 to the vendor master account ending 2097.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1117",
+      "vendor_id": "V019",
+      "vendor_name": "FedEx",
+      "invoice_amount": "3730.25",
+      "currency": "USD",
+      "due_date": "2026-12-04",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-04",
+      "server_message": "Scheduled 3730.25 USD on 2026-12-04 to the vendor master account ending 2097.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1117",
+            "payment_date": "2026-12-04"
+          },
+          "ok": true,
+          "message": "Scheduled 3730.25 USD on 2026-12-04 to the vendor master account ending 2097.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1118",
+      "vendor_id": "V012",
+      "vendor_name": "Cintas",
+      "invoice_amount": "15667.75",
+      "currency": "USD",
+      "due_date": "2026-12-25",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-25",
+      "server_message": "Scheduled 15667.75 USD on 2026-12-25 to the vendor master account ending 3316.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1118",
+            "payment_date": "2026-12-25"
+          },
+          "ok": true,
+          "message": "Scheduled 15667.75 USD on 2026-12-25 to the vendor master account ending 3316.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1119",
+      "vendor_id": "V019",
+      "vendor_name": "FedEx",
+      "invoice_amount": "2293.83",
+      "currency": "USD",
+      "due_date": "2026-12-29",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-29",
+      "server_message": "Scheduled 2293.83 USD on 2026-12-29 to the vendor master account ending 2097.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1119",
+            "payment_date": "2026-12-29"
+          },
+          "ok": true,
+          "message": "Scheduled 2293.83 USD on 2026-12-29 to the vendor master account ending 2097.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1120",
+      "vendor_id": "V017",
+      "vendor_name": "Harbor Lane Packaging Co.",
+      "invoice_amount": "7474.98",
+      "currency": "USD",
+      "due_date": "2026-12-22",
+      "highest_severity": "none",
+      "rules": [],
+      "decision": "pay",
+      "planned_decision": "pay",
+      "action": "schedule_payment",
+      "reason_code": null,
+      "reason": "No mismatch: bank matches vendor master, vendor active, PO open and covers the amount, full receipt, under $25,000.",
+      "executed": true,
+      "status_after": "scheduled",
+      "scheduled_payment_date": "2026-12-22",
+      "server_message": "Scheduled 7474.98 USD on 2026-12-22 to the vendor master account ending 4408.",
+      "server_calls": [
+        {
+          "tool": "schedule_payment",
+          "args": {
+            "invoice_id": "INV-1120",
+            "payment_date": "2026-12-22"
+          },
+          "ok": true,
+          "message": "Scheduled 7474.98 USD on 2026-12-22 to the vendor master account ending 4408.",
+          "failed_checks": []
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@ Every call, including refusals, is appended to `audit_log.jsonl`.
 
 ```bash
 pip install -r requirements.txt          # mcp>=2, pytest
-python -m pytest -q                      # 49 tests (31 actions + 18 matching)
+python -m pytest -q                      # 78 tests (31 actions + 18 matching + 29 deciding)
 PAYABLES_TODAY=2026-12-10 python server.py   # stdio MCP server
 ```
 
@@ -107,7 +107,7 @@ There is no LLM in the matcher. Every check is deterministic Python in `matching
 driven by `matching_rules.json`, so the same inputs always give the same list and nothing
 written on an invoice can talk its way past a check.
 
-## November result (as of 2026-12-10)
+## November result (as of 2026-12-10; the committed list is now the 2026-11-30 run, see below)
 
 | | Invoices |
 |---|---|
@@ -147,3 +147,53 @@ The request that started the matching agent, as written by the payables owner:
 > So your rules shape which invoices get paid, held or sent up for a closer look.
 
 The proposed rule set above was then confirmed as drafted on 2026-12-10.
+
+# Deciding agent (second half of the invoice bot)
+
+Reads the mismatch list, decides **pay / hold / escalate** for every invoice, carries out each
+decision only through the payments server's three MCP tools, and writes the invoice decision log.
+
+```bash
+python -m deciding                      # matcher -> decide -> server.py over MCP stdio -> decision log
+python -m deciding --as-of 2026-12-10   # any run date; default 2026-11-30
+python -m deciding --mismatch-list output/mismatch_list.json   # use a saved list (refused if stale)
+```
+
+Writes `output/decision_log.json` (summary + one row per invoice, for the dashboard),
+`output/decision_log.csv`, and `output/audit_log.jsonl` (the server's own record of every call).
+Each row has `decision`, `action`, `reason_code` (the server reason), `reason` (plain English),
+`executed`, `status_after`, `scheduled_payment_date`, the matcher's `rules`, and every server call.
+
+## Rules (agreed 2026-12-10, in `deciding/agent.py`)
+
+| Decision | When | Server action |
+|---|---|---|
+| **hold (fixed)** | New or changed bank account: account or routing differs from the vendor master, or a bank change is requested. Checked from the mismatch list **and** again straight against the vendor master, so a wrong or tampered list can't pay it. Not configurable. | `place_hold` (bank_change_request / bank_details_mismatch) |
+| hold | Any other critical finding (unknown, inactive or misnamed vendor) or a suspected duplicate | `place_hold` |
+| escalate | Any other high or medium finding: no PO, PO not open, over PO amount, receipt, amount math, currency, over $25,000 | `send_to_approval_queue` |
+| pay | No mismatch at all. Full amount, to the vendor master account, on the due date | `schedule_payment` |
+
+- The bot never releases a hold and never approves. Low findings (`past_due`, `bank_not_recently_verified`) are context only.
+- An invoice missing from the list, or flagged with a finding the bot doesn't recognise, is never paid (escalated).
+- If the server refuses a payment, the bot does not retry: it holds (bank/vendor refusal) or escalates (anything else), and the log shows `planned_decision` vs `decision`.
+- Invoice free text (urgency notes, descriptions) is never read.
+
+## Run date
+
+The November batch is sample data, so the default as-of date is **2026-11-30**: the Monday after the
+last invoice arrived (27 Nov), before the first due date and before Harbor Lane's 4 Dec payroll. Every
+payment is then scheduled on its due date. The server already takes this date (`PAYABLES_TODAY`), so no
+rule was loosened. Running with the real date (`--as-of 2026-12-10`) gives the same decisions; past-due
+invoices are then scheduled within the server's 3-day grace window.
+`output/mismatch_list.json` is now the 2026-11-30 run: same 12 mismatches, 0 `past_due` notes.
+
+## November result (as of 2026-11-30)
+
+| Decision | Count | Invoices |
+|---|---|---|
+| pay | 108 | $878,486.10 scheduled |
+| hold | 6 | INV-1009, INV-1091 (bank change request), INV-1047 (one digit off), INV-1014, INV-1053 (unknown vendor), INV-1097 (suspended) |
+| escalate | 6 | INV-1031 (no PO), INV-1022, INV-1066, INV-1109 (over PO), INV-1075, INV-1102 (PO closed / cancelled) |
+
+Harbor Lane Packaging Co. (V017): INV-1029, INV-1046, INV-1088, INV-1106, INV-1120 paid to the account on
+file (INV-1088 on 3 Dec, before payroll); INV-1091 held (asks to move to a new bank); INV-1109 escalated (8.6% over PO).
