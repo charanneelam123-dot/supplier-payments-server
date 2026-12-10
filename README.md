@@ -14,8 +14,8 @@ Every call, including refusals, is appended to `audit_log.jsonl`.
 ## Run
 
 ```bash
-pip install -r requirements.txt          # mcp>=2, pytest
-python -m pytest -q                      # 78 tests (31 actions + 18 matching + 29 deciding)
+pip install -r requirements.txt          # mcp>=2.3, langgraph>=1.0, pytest
+python -m pytest -q                      # 85 tests (31 actions + 18 matching + 29 deciding + 7 graph)
 PAYABLES_TODAY=2026-12-10 python server.py   # stdio MCP server
 ```
 
@@ -148,13 +148,31 @@ The request that started the matching agent, as written by the payables owner:
 
 The proposed rule set above was then confirmed as drafted on 2026-12-10.
 
+# The invoice bot: one LangGraph graph, two nodes
+
+```
+START -> matching -> deciding -> END
+```
+
+```bash
+python -m invoice_bot                      # whole batch, default as-of 2026-11-30
+python -m invoice_bot --as-of 2026-12-10   # any run date
+```
+
+`invoice_bot/graph.py` joins the two agents with LangGraph. The **matching** node runs the matching
+agent and puts the mismatch list in the graph state. The **deciding** node takes that list, applies
+the rules below, carries out every decision through the payments server (`server.py`, started over
+MCP stdio with the run date pinned) and puts the decision log in state. Both write to `output/`.
+The graph adds no rules and makes no LLM calls; it gives the same decisions as running the deciding
+agent on its own (a test checks this).
+
 # Deciding agent (second half of the invoice bot)
 
 Reads the mismatch list, decides **pay / hold / escalate** for every invoice, carries out each
 decision only through the payments server's three MCP tools, and writes the invoice decision log.
 
 ```bash
-python -m deciding                      # matcher -> decide -> server.py over MCP stdio -> decision log
+python -m deciding                      # same run without the graph: matcher -> decide -> server.py over MCP stdio -> decision log
 python -m deciding --as-of 2026-12-10   # any run date; default 2026-11-30
 python -m deciding --mismatch-list output/mismatch_list.json   # use a saved list (refused if stale)
 ```
