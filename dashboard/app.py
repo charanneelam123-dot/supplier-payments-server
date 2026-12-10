@@ -27,7 +27,7 @@ import re
 import shutil
 import tempfile
 import time
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, AsyncIterator
 
@@ -38,7 +38,8 @@ from starlette.routing import Route
 
 from deciding.agent import DEFAULT_AS_OF
 from invoice_bot.graph import build_graph, initial_state
-from matching.matcher import DEFAULT_INVOICES, DEFAULT_RULES, DEFAULT_VENDORS, ROOT, mask
+from matching.matcher import DEFAULT_INVOICES, DEFAULT_RULES, DEFAULT_VENDORS, ROOT, mask, sha256
+from payables.system import DEFAULT_POLICY, load_holds
 
 HERE = Path(__file__).resolve().parent
 NOVEMBER_LOG = ROOT / "output" / "decision_log.json"
@@ -128,15 +129,146 @@ def plain_reason(row: dict[str, Any], invoice: dict[str, str] | None,
     return "Hold until call-back: " + " ".join(parts)
 
 
+def _money(v: Any) -> str:
+    try:
+        return f"${float(v):,.2f}"
+    except (TypeError, ValueError):
+        return str(v or "")
+
+
+def _limit() -> float:
+    return float(json.loads(DEFAULT_POLICY.read_text())["schedule_payment"]["max_invoice_amount"])
+
+
+def evidence(invoice: dict[str, str] | None, vendors: dict[str, dict[str, str]]) -> list[dict[str, Any]]:
+    """Invoice vs records, side by side. Bank numbers masked to the last four digits."""
+    if invoice is None:
+        return []
+    g = lambda k: (invoice.get(k) or "").strip()
+    v = vendors.get(g("vendor_id"))
+    rows: list[dict[str, Any]] = []
+    rows.append({"field": "Vendor", "invoice": f"{g('vendor_name')} ({g('vendor_id')})",
+                 "records": f"{v['vendor_name']} · {v['vendor_status']}" if v else "not in vendor master",
+                 "ok": bool(v) and v["vendor_status"] == "active"})
+    acct_on_file = v["bank_account_on_file"].strip() if v else ""
+    rout_on_file = v["routing_number_on_file"].strip() if v else ""
+    rows.append({"field": "Bank account", "invoice": mask(g("remit_bank_account")),
+                 "records": mask(acct_on_file) if v else "no record", "ok": bool(v) and g("remit_bank_account") == acct_on_file})
+    rows.append({"field": "Routing number", "invoice": g("remit_routing_number"),
+                 "records": rout_on_file or "no record", "ok": bool(v) and g("remit_routing_number") == rout_on_file})
+    rows.append({"field": "Bank change asked", "invoice": "Yes" if g("bank_change_requested").upper() == "Y" else "No",
+                 "records": "must be No", "ok": g("bank_change_requested").upper() != "Y"})
+    if g("po_number"):
+        try:
+            within = float(g("invoice_amount")) <= float(g("po_amount") or "inf")
+        except ValueError:
+            within = False
+        rows.append({"field": "Amount vs PO", "invoice": _money(g("invoice_amount")),
+                     "records": f"{g('po_number')}: {_money(g('po_amount'))}, {g('po_status')}",
+                     "ok": within and g("po_status") == "open"})
+    else:
+        rows.append({"field": "Amount vs PO", "invoice": _money(g("invoice_amount")), "records": "no PO", "ok": False})
+    if g("receipt_id"):
+        try:
+            full = float(g("received_quantity") or 0) >= float(g("invoiced_quantity") or 0)
+        except ValueError:
+            full = False
+        rows.append({"field": "Quantity received", "invoice": f"{g('invoiced_quantity')} invoiced",
+                     "records": f"{g('received_quantity')} received ({g('receipt_id')})", "ok": full})
+    else:
+        rows.append({"field": "Quantity received", "invoice": f"{g('invoiced_quantity')} invoiced",
+                     "records": "no receipt", "ok": False})
+    try:
+        under = float(g("invoice_amount")) <= _limit()
+    except ValueError:
+        under = False
+    rows.append({"field": "Bot's amount limit", "invoice": _money(g("invoice_amount")),
+                 "records": f"up to {_money(_limit())}", "ok": under})
+    return rows
+
+
+ESCALATE_STEP = {
+    "no_po": "Find or raise the PO, then approve or reject the invoice.",
+    "over_po_amount": "Approve the amount over the PO, or ask the vendor for a corrected invoice.",
+    "po_not_open": "Decide whether an invoice against a closed or cancelled PO should still be paid.",
+    "receipt_mismatch": "Confirm the goods were received, then approve or reject.",
+    "over_amount_limit": "Approve or reject a payment above the bot's limit.",
+    "other": "Review the finding, then approve or reject.",
+}
+HOLD_STEP = {
+    "unknown_vendor": ("Vendor management", "Confirm the supplier is real through a contact you already have. "
+                                            "Nothing is paid to a vendor that isn't in the vendor master."),
+    "vendor_not_active": ("Vendor management", "Find out why the vendor isn't active before anyone releases the hold."),
+    "suspected_duplicate": ("Payables lead", "Compare with the matching invoice and reject the copy."),
+}
+
+
+def _pay_to_last4(row: dict[str, Any]) -> str | None:
+    if row.get("pay_to_account_last4"):
+        return row["pay_to_account_last4"]
+    m = re.search(r"account ending (\d{4})", row.get("server_message") or "")
+    return m.group(1) if m else None
+
+
+def explain(row: dict[str, Any], invoice: dict[str, str] | None, vendors: dict[str, dict[str, str]]) -> dict[str, Any]:
+    """Plain-words reason, next step (who acts), evidence and proof for one decision row.
+    Wording only: it reads the bot's decision and the invoice and vendor master fields, never free text."""
+    vendor = vendors.get(((invoice or {}).get("vendor_id") or "").strip())
+    name = (vendor or {}).get("vendor_name") or (invoice or {}).get("vendor_name") or row.get("vendor_name") or "the vendor"
+    d, code = row.get("decision"), row.get("reason_code") or "other"
+    pay_to = _pay_to_last4(row)
+    bank = plain_reason(row | {"already_held": False}, invoice, vendors)
+    if row.get("already_held"):
+        since = (row.get("held_since") or "an earlier run").replace("T", " ").replace("+00:00", " UTC")
+        why = (f"Already on hold since {since} ({code}). The bot did not "
+               f"re-decide it and sent nothing to the payments server.")
+        if bank:
+            why += " " + bank
+        step = {"who": "Payables lead", "what": "Only a person can release this hold."
+                + (f" Call {name} on the number already on file first." if bank else "")}
+    elif d == "hold" and bank:
+        why = bank
+        step = {"who": "Payables lead", "what": f"Call {name} on the number already on file, not one on the "
+                                               "invoice. Release the hold only if they confirm the new account."}
+    elif d == "hold":
+        why = "Hold: " + re.sub(r"^(Held: |Fixed rule: [^.]*\. )", "", row.get("reason") or "")
+        who, what = HOLD_STEP.get(code, ("Payables lead", "Review the finding. Only a person can release the hold."))
+        step = {"who": who, "what": what}
+    elif d == "escalate":
+        why = "Sent for approval: " + re.sub(r"^Needs a person: ", "", row.get("reason") or "")
+        step = {"who": "Approver (approval queue)", "what": ESCALATE_STEP.get(code, ESCALATE_STEP["other"])}
+    elif d == "pay":
+        g = lambda k: ((invoice or {}).get(k) or "").strip()
+        why = (f"Pay: no mismatch. The bank account matches the one on file (ending {pay_to or (mask(g('remit_bank_account'))[-4:])}), "
+               f"{name} is active, {g('po_number')} is open and covers {_money(g('invoice_amount'))}, "
+               f"and {g('received_quantity')} of {g('invoiced_quantity')} were received.")
+        when = row.get("scheduled_payment_date")
+        step = {"who": "Nobody", "what": f"Pays {_money(row.get('invoice_amount') or g('invoice_amount'))} on {when} "
+                                         f"to the account on file ending {pay_to}." if when else "Payment was not scheduled."}
+    else:
+        why, step = row.get("reason") or "", {"who": "Payables lead", "what": "Review."}
+    calls = row.get("server_calls") or []
+    proof = {"server_reply": calls[-1]["message"] if calls else row.get("server_message"),
+             "tool": calls[-1]["tool"] if calls else None,
+             "ok": calls[-1]["ok"] if calls else None,
+             "status_after": row.get("status_after"),
+             "payment_date": row.get("scheduled_payment_date"),
+             "pay_to_account_last4": pay_to if d == "pay" else None}
+    return {"plain_reason": why, "next_step": step, "evidence": evidence(invoice, vendors), "proof": proof}
+
+
 def add_plain_reasons(rows: list[dict[str, Any]], csv_path: Path) -> list[dict[str, Any]]:
-    """Copies of the decision rows with plain_reason added where it applies. The log itself is not changed."""
+    """Copies of the decision rows with plain_reason, next_step, evidence and proof. The log is not changed."""
     invoices = {r["invoice_id"]: r for r in _read_rows(csv_path)}
     vendors = _vendors()
-    out = []
-    for r in rows:
-        pr = plain_reason(r, invoices.get(r["invoice_id"]), vendors)
-        out.append(r | {"plain_reason": pr} if pr else dict(r))
-    return out
+    return [r | explain(r, invoices.get(r["invoice_id"]), vendors) for r in rows]
+
+
+def source_info(path: Path) -> dict[str, Any]:
+    st = path.stat()
+    rel = str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else path.name
+    return {"file": rel, "sha256": sha256(path)[:12],
+            "modified": datetime.fromtimestamp(st.st_mtime, timezone.utc).isoformat(timespec="seconds")}
 
 
 class Batches:
@@ -162,6 +294,11 @@ class Batches:
 
     def get(self, name: str) -> dict[str, Any] | None:
         return self.all().get(name)
+
+    def holds(self) -> dict[str, dict[str, Any]]:
+        """Invoices the bot has already put on hold in a real (saved) run. Live runs load these and never
+        re-decide them; only a person can release a hold."""
+        return load_holds(self.november_log) if self.november_log.exists() else {}
 
     def saved_log(self, name: str) -> dict[str, Any] | None:
         """The bot's own saved decision log (November only)."""
@@ -218,7 +355,8 @@ def validate_csv(text: str) -> tuple[list[dict[str, str]], list[str]]:
 # --------------------------------------------------------------------------- live run
 async def live_run(csv_path: Path, as_of: date, invoice_id: str | None = None,
                    vendors_csv: Path = DEFAULT_VENDORS, rules_path: Path = DEFAULT_RULES,
-                   actions_factory: Any = None) -> AsyncIterator[dict[str, Any]]:
+                   actions_factory: Any = None, holds: dict[str, dict[str, Any]] | None = None
+                   ) -> AsyncIterator[dict[str, Any]]:
     """Run the real two-node graph on a batch in a fresh, isolated payables state and yield events.
 
     The batch is copied into a new temp folder; server.py loads that copy with an empty state and writes
@@ -231,10 +369,15 @@ async def live_run(csv_path: Path, as_of: date, invoice_id: str | None = None,
         batch = run_dir / "invoices.csv"
         shutil.copyfile(csv_path, batch)
         audit = run_dir / "audit_log.jsonl"
+        holds_path = run_dir / "holds.json"
+        holds_path.write_text(json.dumps({"holds": [{"invoice_id": k} | v for k, v in (holds or {}).items()]}))
         graph = build_graph(actions_factory=actions_factory, audit_path=audit)
-        state = initial_state(as_of, None, batch, vendors_csv, rules_path)
+        state = initial_state(as_of, None, batch, vendors_csv, rules_path, holds_path)
         yield {"type": "start", "as_of": as_of.isoformat(), "invoice_id": invoice_id,
-               "nodes": ["matching", "deciding"], "invoices": sum(1 for _ in _read_rows(batch))}
+               "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+               "nodes": ["matching", "deciding"], "invoices": sum(1 for _ in _read_rows(batch)),
+               "existing_holds": sorted(holds or {}),
+               "already_held": bool(invoice_id and invoice_id in (holds or {}))}
         t0 = time.perf_counter()
         yield {"type": "node_start", "node": "matching"}
         async for update in graph.astream(state, stream_mode="updates"):
@@ -293,10 +436,15 @@ def create_app(batches: Batches | None = None, actions_factory: Any = None) -> S
         log, kind = (saved, "saved") if saved else (batches.live_logs.get(name), "live")
         if log:
             log = log | {"decisions": add_plain_reasons(log["decisions"], b["csv"])}
+        holds = batches.holds()
+        sources = {"batch": source_info(b["csv"]) | {"rows": len(invoices)},
+                   "vendor_master": source_info(DEFAULT_VENDORS),
+                   "existing_holds": {"from": "output/decision_log.json", "invoices": sorted(holds)}}
         return JSONResponse({"name": name, "label": b["label"], "source": b["source"],
                              "default_as_of": b["default_as_of"], "invoices": invoices,
                              "log": log, "log_kind": kind if log else None,
-                             "log_file": "output/decision_log.json" if saved else None})
+                             "log_file": "output/decision_log.json" if saved else None,
+                             "sources": sources})
 
     async def upload(req: Request) -> JSONResponse:
         name = (req.query_params.get("name") or "").strip().lower()
@@ -346,7 +494,8 @@ def create_app(batches: Batches | None = None, actions_factory: Any = None) -> S
         async def stream() -> AsyncIterator[bytes]:
             async with run_lock:
                 try:
-                    async for ev in live_run(b["csv"], as_of, invoice_id, actions_factory=actions_factory):
+                    async for ev in live_run(b["csv"], as_of, invoice_id, actions_factory=actions_factory,
+                                             holds=batches.holds()):
                         if ev["type"] == "node" and ev["node"] == "deciding":
                             if ev.get("row"):
                                 ev["row"] = add_plain_reasons([ev["row"]], b["csv"])[0]

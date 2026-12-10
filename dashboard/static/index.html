@@ -69,6 +69,12 @@
   .call { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg); border-radius: 6px; padding: 6px 8px; margin-top: 4px; overflow-wrap: anywhere; }
   .verdict { margin-top: 8px; padding: 10px 12px; border-radius: 8px; font-weight: 600; }
   .verdict.pay { background: var(--pay-bg); color: var(--pay); } .verdict.hold { background: var(--hold-bg); color: var(--hold); } .verdict.escalate { background: var(--esc-bg); color: var(--esc); }
+  .nextstep { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; }
+  table.ev { font-size: 13px; } table.ev th, table.ev td { padding: 5px 6px; position: static; }
+  table.ev tr.badrow td { color: var(--hold); font-weight: 600; } table.ev td.mark { text-align: center; }
+  table.ev tbody tr { cursor: default; } table.ev tbody tr:hover { background: none; }
+  .proof { background: var(--bg); border-radius: 8px; padding: 8px 10px; }
+  .proof .call { background: var(--panel); }
   .muted { color: var(--muted); } .small { font-size: 12px; }
   .empty { padding: 30px; text-align: center; color: var(--muted); }
   .upload { padding: 14px 16px; margin-bottom: 14px; }
@@ -159,8 +165,8 @@ function render() {
     : `${D.label}: ${D.invoices.length} invoices loaded from ${D.source}. The bot has not decided them yet.`;
   const k = (cls, n, l, sub) => `<div class="panel kpi ${cls} ${S.filter === cls ? "on" : ""}" data-f="${cls}"><div class="n">${n}</div><div class="l">${l}</div>${sub ? `<div class="small muted">${sub}</div>` : ""}</div>`;
   $("#kpis").innerHTML = s
-    ? k("all", s.invoices, "Invoices", "") + k("pay", s.pay, "Pay", money(s.amount_scheduled) + " scheduled") +
-      k("hold", s.hold, "Hold", "a person must release") + k("escalate", s.escalate, "Escalate", "in the approval queue")
+    ? k("all", s.invoices, "Invoices", "") + k("pay", s.pay, "Paid (scheduled)", money(s.amount_scheduled) + " scheduled") +
+      k("hold", s.hold, "Held", "a person must release") + k("escalate", s.escalate, "Escalated", "waiting on an approver")
     : k("all", D.invoices.length, "Invoices", "not decided yet") + k("pay", "–", "Pay", "") + k("hold", "–", "Hold", "") + k("escalate", "–", "Escalate", "");
   document.querySelectorAll(".kpi").forEach((el) => el.onclick = () => { S.filter = S.filter === el.dataset.f ? "all" : el.dataset.f; render(); });
   $("#runBatchBtn").hidden = D.log_kind === "saved";
@@ -186,20 +192,47 @@ function render() {
   document.querySelectorAll("#rows tr").forEach((tr) => tr.onclick = () => { S.selected = tr.dataset.id; render(); renderSide(); });
 }
 
-function factsHtml(inv) {
-  const acctBad = inv.master_account && inv.remit_account !== inv.master_account;
-  const routBad = inv.master_routing && inv.remit_routing !== inv.master_routing;
-  return `<dl>
-    <dt>Vendor</dt><dd>${esc(inv.vendor_name)} (${esc(inv.vendor_id)})${inv.vendor_in_master ? ` · <span class="${inv.vendor_status !== "active" ? "bad" : ""}">${esc(inv.vendor_status)}</span>` : ` · <span class="bad">not in vendor master</span>`}</dd>
-    <dt>Amount</dt><dd>${money(inv.invoice_amount)} ${esc(inv.currency)}</dd>
-    <dt>Invoice / due</dt><dd>${esc(inv.invoice_date)} / ${esc(inv.due_date)}</dd>
-    <dt>PO</dt><dd>${esc(inv.po_number || "none")}${inv.po_number ? ` · ${money(inv.po_amount)} · ${esc(inv.po_status)}` : ""}</dd>
-    <dt>Receipt</dt><dd>${esc(inv.receipt_id || "none")}${inv.receipt_id ? ` · received ${esc(inv.received_quantity)} of ${esc(inv.invoiced_quantity)}` : ""}</dd>
-    <dt>Pay to (invoice)</dt><dd class="${acctBad || routBad ? "bad" : ""}">acct ${esc(inv.remit_account)} · routing ${esc(inv.remit_routing)}</dd>
-    <dt>On file (master)</dt><dd>${inv.master_account ? `acct ${esc(inv.master_account)} · routing ${esc(inv.master_routing)}` : "no vendor record"}</dd>
-    <dt>Bank change asked</dt><dd class="${inv.bank_change_requested === "Y" ? "bad" : ""}">${inv.bank_change_requested === "Y" ? "Yes" : "No"}</dd>
-  </dl>
-  ${inv.urgency_note ? `<div class="note" style="margin-top:8px">Note on the invoice: “${esc(inv.urgency_note)}”<br><span class="small">The bot never reads this text; it can't talk its way past a check.</span></div>` : ""}`;
+const fmtTime = (t) => t ? String(t).replace("T", " ").replace("+00:00", " UTC") : "";
+
+function noteHtml(inv) {
+  return inv.urgency_note ? `<h3>Note written on the invoice</h3><div class="note">“${esc(inv.urgency_note)}”<br><span class="small"><strong>Not read by any rule.</strong> Shown so you can see it; it can't talk its way past a check.</span></div>` : "";
+}
+
+function evidenceHtml(ev) {
+  if (!ev || !ev.length) return "";
+  return `<h3>Evidence: invoice vs our records</h3><table class="ev"><thead><tr><th>Check</th><th>On the invoice</th><th>In our records</th><th></th></tr></thead><tbody>${
+    ev.map((e) => `<tr class="${e.ok ? "" : "badrow"}"><td>${esc(e.field)}</td><td>${esc(e.invoice)}</td><td>${esc(e.records)}</td><td class="mark">${e.ok ? "✓" : "✗"}</td></tr>`).join("")}</tbody></table>`;
+}
+
+function proofHtml(d) {
+  const p = d.proof || {};
+  if (d.already_held) return `<h3>Proof</h3><div class="proof">Not sent to the payments server: already on hold since ${esc(fmtTime(d.held_since))}${d.hold_source ? ` (from ${esc(d.hold_source)})` : ""}. The server also loads this hold and refuses any action on it.<dl style="margin-top:6px"><dt>Status</dt><dd>${esc(d.status_after)}</dd></dl></div>`;
+  return `<h3>Proof it ran: the payments server's reply</h3><div class="proof">
+    <div class="call">${esc(p.tool || d.action)} → ${p.ok ? "ok" : "refused"}: ${esc(p.server_reply)}</div>
+    <dl style="margin-top:6px"><dt>Status after</dt><dd>${esc(p.status_after)}</dd>
+    ${p.payment_date ? `<dt>Payment date</dt><dd>${esc(p.payment_date)}</dd>` : ""}
+    ${p.pay_to_account_last4 ? `<dt>Pays to</dt><dd>account on file ending ${esc(p.pay_to_account_last4)}</dd>` : ""}</dl>
+    ${(d.server_calls || []).length > 1 ? `<div class="small muted" style="margin-top:4px">All calls:</div>${callsHtml(d.server_calls)}` : ""}</div>`;
+}
+
+function decisionHtml(d, inv, sourceLine) {
+  const ns = d.next_step || {};
+  return `<div class="verdict ${esc(d.decision)}">${esc(d.decision.toUpperCase())}${d.already_held ? " (already on hold)" : ""}</div>
+    <div class="nextstep"><div class="small muted">NEXT STEP · ${esc(ns.who || "")}</div><div>${esc(ns.what || "")}</div></div>
+    <h3>Why</h3><div>${esc(d.plain_reason || d.reason)}</div>
+    ${d.plain_reason && d.plain_reason !== d.reason ? `<details class="small muted" style="margin-top:4px"><summary>Bot's own wording</summary>${esc(d.reason)}</details>` : ""}
+    ${evidenceHtml(d.evidence)}
+    ${proofHtml(d)}
+    ${noteHtml(inv)}
+    <h3>Source</h3><div class="small">${sourceLine}</div>`;
+}
+
+function sourcesHtml(extra) {
+  const s = S.data.sources || {};
+  const b = s.batch || {}, v = s.vendor_master || {}, h = s.existing_holds || {};
+  return `${extra}<br>Batch: ${esc(b.file)} · ${esc(b.rows)} rows · sha ${esc(b.sha256)}<br>
+    Vendor master: ${esc(v.file)} · sha ${esc(v.sha256)} · changed ${esc(fmtTime(v.modified))}<br>
+    Existing holds loaded into live runs: ${esc((h.invoices || []).length)} (from ${esc(h.from)})`;
 }
 
 function callsHtml(calls) {
@@ -209,23 +242,23 @@ function callsHtml(calls) {
 function renderSide() {
   const side = $("#side");
   const pair = S.selected && rowsFor().find((x) => x.inv.invoice_id === S.selected);
-  if (!pair) { side.innerHTML = `<div class="muted">Pick an invoice to see why the bot decided what it did, and to run the bot on it live.</div>`; return; }
+  if (!pair) { side.innerHTML = `<div class="muted">Pick an invoice to see what the bot decided, who acts next, the evidence, and the server's reply. You can also run the bot on it live.</div>`; return; }
   const { inv, d } = pair;
+  const D = S.data;
+  const src = D.log_kind === "saved"
+    ? `Decision from the bot's real run: <strong>${esc(D.log_file)}</strong>, run ${esc(fmtTime(D.log.generated_at))}, as of ${esc(D.log.as_of_date)}.`
+    : d && d._live ? `Decision from a <strong>live test run</strong> at ${esc(fmtTime(d._live))}, as of ${esc(d._as_of)}, in a throwaway state (not saved).`
+    : D.log ? `Decision from a <strong>live test run</strong> of the whole batch at ${esc(fmtTime(D.log.generated_at))}, as of ${esc(D.log.as_of_date)} (not saved).` : "";
   side.innerHTML = `
     <h2>${esc(inv.invoice_id)} ${badge(d?.decision)}</h2>
-    <div class="muted">${esc(inv.vendor_name)} · ${money(inv.invoice_amount)}</div>
-    <h3>${S.data.log_kind === "saved" ? `In the bot's log (as of ${esc(S.data.log.as_of_date)})` : S.data.log ? "From the last live batch run" : "Decision"}</h3>
-    ${d ? `<div>${esc(d.plain_reason || d.reason)}</div>
-      ${d.plain_reason ? `<div class="small muted" style="margin-top:4px">Bot's reason: ${esc(d.reason)}</div>` : ""}
-      ${d.scheduled_payment_date ? `<div class="small muted" style="margin-top:4px">Pays ${money(inv.invoice_amount)} on ${esc(d.scheduled_payment_date)} to the vendor master account.</div>` : ""}
-      ${callsHtml(d.server_calls)}` : `<div class="muted">The bot hasn't decided this invoice yet. Run it below.</div>`}
-    <h3>Invoice</h3>${factsHtml(inv)}
+    <div class="muted">${esc(inv.vendor_name)} · ${money(inv.invoice_amount)} · due ${esc(inv.due_date)}</div>
+    ${d ? decisionHtml(d, inv, sourcesHtml(src)) : `<div class="note" style="margin-top:10px">The bot hasn't decided this invoice yet. Run it below.</div>${evidenceHtml(null)}${noteHtml(inv)}<h3>Source</h3><div class="small">${sourcesHtml("Not decided yet.")}</div>`}
     <h3>Run the bot live</h3>
     <div class="runbar">
-      <label class="small">As of <input type="date" id="asOf" value="${esc(S.data.default_as_of)}"></label>
+      <label class="small">As of <input type="date" id="asOf" value="${esc(D.default_as_of)}"></label>
       <button class="btn" id="runBtn">Run live</button>
     </div>
-    <div class="small muted" style="margin-top:4px">Runs the real graph (matching → deciding → payments server) on the ${esc(S.data.label)} batch in a fresh, empty payables state. Nothing is saved and the November log is not touched.</div>
+    <div class="small muted" style="margin-top:4px">Runs the real graph (matching → deciding → payments server) on the ${esc(D.label)} batch in a fresh payables state that already has the existing holds loaded. Nothing is saved and the November log is not touched.</div>
     <div id="live"></div>`;
   $("#runBtn").onclick = () => runLive(inv.invoice_id);
   $("#runBtn").disabled = S.running;
@@ -249,14 +282,16 @@ async function streamRun(body, onEvent) {
 
 function runLive(id) {
   const live = $("#live"), asOf = $("#asOf").value;
+  const inv = S.data.invoices.find((x) => x.invoice_id === id);
+  let start = null;
   live.innerHTML = `<ul class="steps" style="margin-top:12px">
     <li class="step" id="st-matching"><span class="t">Matching agent</span><span class="ms"></span><div class="b small muted">waiting</div></li>
     <li class="step" id="st-deciding"><span class="t">Deciding agent</span><span class="ms"></span><div class="b small muted">waiting</div></li>
     <li class="step" id="st-server"><span class="t">Payments server</span><span class="ms"></span><div class="b small muted">waiting</div></li>
-  </ul><div id="verdict"></div>`;
+  </ul><div id="liveResult"></div>`;
   const st = (n, cls, html, ms) => { const el = $(`#st-${n}`); el.className = `step ${cls}`; if (html != null) el.querySelector(".b").innerHTML = html; if (ms != null) el.querySelector(".ms").textContent = `${ms} ms`; };
   streamRun({ batch: S.batch, invoice_id: id, as_of: asOf }, (ev) => {
-    if (ev.type === "start") st("matching", "run", `Checking ${ev.invoices} invoices in the batch against the vendor master, POs and receipts (as of ${esc(ev.as_of)})…`);
+    if (ev.type === "start") { start = ev; st("matching", "run", `Checking ${ev.invoices} invoices in the batch against the vendor master, POs and receipts (as of ${esc(ev.as_of)}). ${ev.existing_holds.length} existing hold(s) loaded${ev.already_held ? `, including ${esc(id)}` : ""}…`); }
     if (ev.type === "node_start" && ev.node === "deciding") st("deciding", "run", "Deciding pay / hold / escalate and calling the payments server…");
     if (ev.type === "node" && ev.node === "matching") {
       const e = ev.entry;
@@ -266,17 +301,18 @@ function runLive(id) {
     }
     if (ev.type === "node" && ev.node === "deciding") {
       const r = ev.row;
-      st("deciding", "ok", r ? `${badge(r.decision)} ${esc(r.plain_reason || r.reason)}${r.decision !== r.planned_decision ? `<div class="small">Planned ${esc(r.planned_decision)}, changed after the server refused.</div>` : ""}` : "No decision row.", ev.ms);
-      st("server", "run", r ? callsHtml(r.server_calls) : "");
+      st("deciding", "ok", r ? `${badge(r.decision)} ${r.already_held ? "Already on hold: not re-decided." : esc(r.decision === r.planned_decision ? "Decided." : `Planned ${r.planned_decision}, changed after the server refused.`)}` : "No decision row.", ev.ms);
       if (r) {
-        if (!S.data.log) { S.liveRows[r.invoice_id] = r; render(); }   // show the live result in the table
         const sl = ev.saved_log;
-        $("#verdict").innerHTML = `<div class="verdict ${esc(r.decision)}">${esc(r.decision.toUpperCase())}: ${esc(r.action)}${r.reason_code ? ` (${esc(r.reason_code)})` : ""} → status ${esc(r.status_after)}${r.scheduled_payment_date ? `, pays on ${esc(r.scheduled_payment_date)}` : ""}</div>` +
-          (sl ? `<div class="small" style="margin-top:6px">${sl.same_decision ? "✓ Same decision" : "⚠ Different from"} the bot's saved log (as of ${esc(sl.as_of)}: ${esc(sl.decision)}${sl.reason_code ? `, ${esc(sl.reason_code)}` : ""}${sl.scheduled_payment_date ? `, pays ${esc(sl.scheduled_payment_date)}` : ""}).</div>` : "");
+        const srcLine = sourcesHtml(`Live test run at ${esc(fmtTime(start?.started_at))}, as of ${esc(start?.as_of)}, in a throwaway state (not saved).` +
+          (sl ? ` ${sl.same_decision ? "✓ Same decision as" : "⚠ Different from"} the bot's real run (as of ${esc(sl.as_of)}: ${esc(sl.decision)}${sl.reason_code ? `, ${esc(sl.reason_code)}` : ""}).` : ""));
+        $("#liveResult").innerHTML = `<h3>Live result</h3>` + decisionHtml(r, inv, srcLine);
+        const hb = document.querySelector("#side h2 .badge"); if (hb && !S.data.log) hb.outerHTML = badge(r.decision);
+        if (!S.data.log) { S.liveRows[r.invoice_id] = { ...r, _live: start?.started_at, _as_of: start?.as_of }; render(); }
       }
     }
-    if (ev.type === "audit") st("server", "ok", (ev.entries.length ? callsHtml(ev.entries) : "No calls recorded.") + `<div class="small muted" style="margin-top:4px">From the server's own audit log for this run (${ev.total_calls} call${ev.total_calls === 1 ? "" : "s"} for this invoice). Run folder deleted afterwards.</div>`);
-    if (ev.type === "error") { ["matching", "deciding", "server"].forEach((n) => { const el = $(`#st-${n}`); if (el.classList.contains("run")) st(n, "err", `<span class="bad">${esc(ev.message)}</span>`); }); $("#verdict").innerHTML = `<div class="verdict hold">Run failed: ${esc(ev.message)}</div>`; }
+    if (ev.type === "audit") st("server", "ok", (ev.entries.length ? callsHtml(ev.entries) : "No call for this invoice: it was already on hold.") + `<div class="small muted" style="margin-top:4px">From the server's own audit log for this run. Run folder deleted afterwards.</div>`);
+    if (ev.type === "error") { ["matching", "deciding", "server"].forEach((n) => { const el = $(`#st-${n}`); if (el.classList.contains("run")) st(n, "err", `<span class="bad">${esc(ev.message)}</span>`); }); $("#liveResult").innerHTML = `<div class="verdict hold">Run failed: ${esc(ev.message)}</div>`; }
   });
 }
 
