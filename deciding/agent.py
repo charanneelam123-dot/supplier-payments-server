@@ -318,12 +318,16 @@ def write_log(log: dict[str, Any], out_dir: Path) -> tuple[Path, Path]:
     return j, c
 
 
-def stdio_server_params(as_of: date, audit_path: Path) -> Any:
+def stdio_server_params(as_of: date, audit_path: Path, invoices_csv: Path = DEFAULT_INVOICES,
+                        vendors_csv: Path = DEFAULT_VENDORS) -> Any:
+    """server.py over stdio, loading the same invoice batch and vendor master the matcher read."""
     from mcp import StdioServerParameters
     return StdioServerParameters(
         command=sys.executable,
         args=[str(ROOT / "server.py")],
-        env=dict(os.environ) | {"PAYABLES_TODAY": as_of.isoformat(), "PAYABLES_AUDIT": str(audit_path)},
+        env=dict(os.environ) | {"PAYABLES_TODAY": as_of.isoformat(), "PAYABLES_AUDIT": str(audit_path),
+                                "PAYABLES_INVOICES": str(Path(invoices_csv).resolve()),
+                                "PAYABLES_VENDORS": str(Path(vendors_csv).resolve())},
         cwd=str(ROOT),
     )
 

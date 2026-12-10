@@ -15,7 +15,7 @@ Every call, including refusals, is appended to `audit_log.jsonl`.
 
 ```bash
 pip install -r requirements.txt          # mcp>=2.3, langgraph>=1.0, pytest
-python -m pytest -q                      # 85 tests (31 actions + 18 matching + 29 deciding + 7 graph)
+python -m pytest -q                      # 92 tests (31 actions + 18 matching + 29 deciding + 7 graph + 7 dashboard)
 PAYABLES_TODAY=2026-12-10 python server.py   # stdio MCP server
 ```
 
@@ -215,3 +215,33 @@ invoices are then scheduled within the server's 3-day grace window.
 
 Harbor Lane Packaging Co. (V017): INV-1029, INV-1046, INV-1088, INV-1106, INV-1120 paid to the account on
 file (INV-1088 on 3 Dec, before payroll); INV-1091 held (asks to move to a new bank); INV-1109 escalated (8.6% over PO).
+
+# Payables dashboard
+
+```bash
+python -m dashboard            # http://127.0.0.1:8000 (this computer only; --host/--port to change)
+```
+
+For the payables lead's morning check. It adds no rules and makes no decisions of its own.
+
+- **November log.** The 120 decisions exactly as the bot wrote them to `output/decision_log.json`:
+  pay / hold / escalate counts, amount scheduled, and per invoice the reason, payment date and every
+  server call. Click a count to filter; search by invoice, vendor or reason.
+- **Run live.** Pick any invoice and press *Run live*. The dashboard runs the real graph
+  (`invoice_bot.graph`: matching -> deciding -> `server.py` over MCP stdio) on that invoice's batch and
+  streams each node as it finishes: the matcher's findings, the decision, and the server's own audit
+  entries. For a November invoice it also says whether the live decision matches the saved log.
+  INV-1091 (Harbor Lane asks to move to a new bank) lands on hold with `bank_change_request`.
+- **New batches (December).** *+ Load a batch* takes a CSV with the same 21 columns. It is checked
+  (columns, invoice ids, dates, numbers), saved to `dashboard/uploads/<name>.csv` (git-ignored), and can
+  be run whole or one invoice at a time. A file at `data/december_invoices.csv` is picked up automatically.
+  Default run date for a new batch is today; change it in the *As of* box.
+
+**Isolation.** Every live run copies its batch into a fresh temp folder, starts its own `server.py`
+with an empty payables state and its own audit log there, and keeps the graph's output in memory.
+Nothing under `output/` is written (a test checks the files are byte-identical after a run). The whole
+batch is decided on every run, so batch-wide checks such as duplicates see the same invoices a real
+run would; the dashboard then shows the invoice you picked. Bank numbers are masked to the last four.
+
+`server.py` now also takes `PAYABLES_INVOICES` / `PAYABLES_VENDORS`, and the graph passes its batch to
+the server, so a run on a new batch (not just November) reaches a server that has those invoices.
