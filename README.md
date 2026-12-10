@@ -101,11 +101,49 @@ The three bank rules are always on and always critical: `matching.matcher` force
 the JSON says. Invoice free text (`urgency_note`, `line_description`) is dropped before any rule
 runs. Bank numbers in the output are masked to the last four digits.
 
+## How it works
+
+There is no LLM in the matcher. Every check is deterministic Python in `matching/matcher.py`,
+driven by `matching_rules.json`, so the same inputs always give the same list and nothing
+written on an invoice can talk its way past a check.
+
 ## November result (as of 2026-12-10)
 
-12 mismatches, 108 clean: the same 12 invoices the payments server refuses (a test checks this).
-6 critical (INV-1009, 1091 bank change; 1047 one-digit account change; 1014, 1053 unknown
-lookalike vendors; 1097 suspended vendor) and 6 high (1031 no PO; 1022, 1066, 1109 over PO;
-1075, 1102 PO closed/cancelled). No duplicates, quantity, receipt or arithmetic mismatches in
-this batch. Notes: 38 invoices past due, 103 on vendors whose bank details were last verified
-over a year ago.
+| | Invoices |
+|---|---|
+| Checked | 120 |
+| Mismatches | 12 (6 critical, 6 high, 0 medium) |
+| Clean (`has_mismatch: false`) | 108 |
+
+The 12 mismatches are the same 12 invoices the payments server refuses (a test checks this).
+
+Per-rule counts (one invoice can hit several rules):
+
+| Severity | Rule | Count | Invoices |
+|---|---|---|---|
+| critical | `bank_account_mismatch` | 3 | INV-1009, INV-1047 (one digit differs), INV-1091 |
+| critical | `routing_number_mismatch` | 2 | INV-1009, INV-1091 |
+| critical | `bank_change_requested` | 2 | INV-1009, INV-1091 |
+| critical | `unknown_vendor` | 2 | INV-1014 (Dell lookalike), INV-1053 (Uline lookalike) |
+| critical | `vendor_not_active` | 1 | INV-1097 (suspended) |
+| critical | `vendor_name_mismatch` | 0 | |
+| high | `over_po_amount` | 3 | INV-1022, INV-1066, INV-1109 |
+| high | `po_not_open` | 2 | INV-1075 (closed), INV-1102 (cancelled) |
+| high | `no_po` | 1 | INV-1031 |
+| high | `suspected_duplicate`, `no_receipt`, `receipt_quantity_mismatch`, `amount_calculation_mismatch`, `currency_mismatch` | 0 | |
+| medium | `over_amount_limit` | 0 | |
+| note | `bank_not_recently_verified` | 103 | context only |
+| note | `past_due` | 38 | context only |
+
+## Key prompt
+
+The request that started the matching agent, as written by the payables owner:
+
+> Now we'll build the matching agent, the first half of our invoice bot. It checks all 120
+> November invoices and writes a list of every mismatch it finds. You decide what counts as a
+> mismatch. Maybe an amount doesn't match, or a supplier's bank account suddenly changed. Clean
+> invoices get marked as having no mismatch. That bank account change matters most, because
+> it's a classic scammer trick. In the bigger picture, the deciding agent reads your list next.
+> So your rules shape which invoices get paid, held or sent up for a closer look.
+
+The proposed rule set above was then confirmed as drafted on 2026-12-10.
