@@ -33,7 +33,7 @@ from typing import Any, AsyncIterator
 
 from starlette.applications import Starlette
 from starlette.requests import Request
-from starlette.responses import FileResponse, JSONResponse, StreamingResponse
+from starlette.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from starlette.routing import Route
 
 from deciding.agent import DEFAULT_AS_OF
@@ -43,8 +43,10 @@ from payables.system import DEFAULT_POLICY, load_holds
 
 HERE = Path(__file__).resolve().parent
 NOVEMBER_LOG = ROOT / "output" / "decision_log.json"
+DECEMBER_LOG = ROOT / "output" / "december" / "decision_log.json"
 UPLOAD_DIR = HERE / "uploads"
-DECEMBER_CSV = ROOT / "data" / "december_invoices.csv"     # picked up automatically if it is ever added
+DECEMBER_CSV = ROOT / "data" / "december_invoices.csv"     # the December holdout batch
+RESERVED_BATCHES = ("november", "december")
 
 MAX_UPLOAD_BYTES = 2_000_000
 MAX_ROWS = 5000
@@ -100,6 +102,13 @@ def invoice_view(row: dict[str, str], vendors: dict[str, dict[str, str]]) -> dic
 BANK_RULES = ("bank_account_mismatch", "routing_number_mismatch", "bank_change_requested")
 
 
+def contact_phrase(vendor: dict[str, str] | None) -> str:
+    """The vendor master has a contact email but no phone column, so say exactly that."""
+    email = (vendor or {}).get("contact_email", "").strip()
+    return (f"using the contact already on file (vendor master: {email}; no phone number is on file)"
+            if email else "using contact details already on file")
+
+
 def plain_reason(row: dict[str, Any], invoice: dict[str, str] | None,
                  vendors: dict[str, dict[str, str]]) -> str | None:
     """Plain-words reason for a bank hold, with the call-back step. Wording only: it reads the bot's
@@ -123,7 +132,7 @@ def plain_reason(row: dict[str, Any], invoice: dict[str, str] | None,
                      f"{v['routing_number_on_file'].strip()}.")
     if "bank_change_requested" in rules:
         parts.append("The invoice asks us to change the bank details we pay to.")
-    parts.append(f"Call {name} on the number already on file, not one printed on the invoice, to confirm.")
+    parts.append(f"Call {name} {contact_phrase(v)}, not a number or address printed on the invoice, to confirm.")
     if "suspected_duplicate" not in rules:
         parts.append("Duplicate check passed: it has its own invoice number, PO and receipt, so it is not a double bill.")
     return "Hold until call-back: " + " ".join(parts)
@@ -225,11 +234,11 @@ def explain(row: dict[str, Any], invoice: dict[str, str] | None, vendors: dict[s
         if bank:
             why += " " + bank
         step = {"who": "Payables lead", "what": "Only a person can release this hold."
-                + (f" Call {name} on the number already on file first." if bank else "")}
+                + (f" Call {name} {contact_phrase(vendor)} first." if bank else "")}
     elif d == "hold" and bank:
         why = bank
-        step = {"who": "Payables lead", "what": f"Call {name} on the number already on file, not one on the "
-                                               "invoice. Release the hold only if they confirm the new account."}
+        step = {"who": "Payables lead", "what": f"Call {name} {contact_phrase(vendor)}, not a number or address "
+                                               "on the invoice. Release the hold only if they confirm the new account."}
     elif d == "hold":
         why = "Hold: " + re.sub(r"^(Held: |Fixed rule: [^.]*\. )", "", row.get("reason") or "")
         who, what = HOLD_STEP.get(code, ("Payables lead", "Review the finding. Only a person can release the hold."))
@@ -257,11 +266,113 @@ def explain(row: dict[str, Any], invoice: dict[str, str] | None, vendors: dict[s
     return {"plain_reason": why, "next_step": step, "evidence": evidence(invoice, vendors), "proof": proof}
 
 
-def add_plain_reasons(rows: list[dict[str, Any]], csv_path: Path) -> list[dict[str, Any]]:
-    """Copies of the decision rows with plain_reason, next_step, evidence and proof. The log is not changed."""
+def add_plain_reasons(rows: list[dict[str, Any]], csv_path: Path, batches: "Batches | None" = None) -> list[dict[str, Any]]:
+    """Copies of the decision rows with plain_reason, next_step, evidence, proof and shared-account flags.
+    The log is not changed."""
     invoices = {r["invoice_id"]: r for r in _read_rows(csv_path)}
     vendors = _vendors()
-    return [r | explain(r, invoices.get(r["invoice_id"]), vendors) for r in rows]
+    shared = shared_accounts(csv_path, batches) if batches else {}
+    return [r | explain(r, invoices.get(r["invoice_id"]), vendors)
+            | ({"shared_account": shared[r["invoice_id"]]} if r["invoice_id"] in shared else {}) for r in rows]
+
+
+def shared_accounts(csv_path: Path, batches: "Batches | None") -> dict[str, dict[str, Any]]:
+    """For each invoice in this batch: other invoices (in any batch) paid to the same remit account, and any
+    other vendor whose master record holds that account. Cross-vendor sharing means one account is behind
+    several vendor names. Only accounts that are not the invoice vendor's own account on file are flagged.
+    Account numbers are reported as the last four digits only."""
+    vendors = _vendors()
+    sources = [csv_path] + ([b["csv"] for b in batches.all().values() if Path(b["csv"]) != Path(csv_path)] if batches else [])
+    names = {Path(b["csv"]): b["label"] for b in batches.all().values()} if batches else {}
+    by_acct: dict[str, list[dict[str, str]]] = {}
+    for src in sources:
+        for r in _read_rows(Path(src)):
+            a = (r.get("remit_bank_account") or "").strip()
+            if a:
+                by_acct.setdefault(a, []).append({"invoice_id": r["invoice_id"], "vendor_id": r["vendor_id"].strip(),
+                                                  "vendor_name": r["vendor_name"], "batch": names.get(Path(src), Path(src).stem)})
+    master = {}
+    for vid, v in vendors.items():
+        master.setdefault(v["bank_account_on_file"].strip(), []).append(vid)
+    out: dict[str, dict[str, Any]] = {}
+    for r in _read_rows(csv_path):
+        a = (r.get("remit_bank_account") or "").strip()
+        vid = r["vendor_id"].strip()
+        own = (vendors.get(vid) or {}).get("bank_account_on_file", "").strip()
+        if not a or a == own:
+            continue                     # paid to the vendor's own account on file: nothing to flag
+        others = [o for o in by_acct.get(a, []) if o["invoice_id"] != r["invoice_id"]]
+        other_master = [x for x in master.get(a, []) if x != vid]
+        if not others and not other_master:
+            continue
+        cross = sorted({o["vendor_id"] for o in others if o["vendor_id"] != vid} | set(other_master))
+        if cross:
+            text = (f"Account ending {a[-4:]} is also used by {', '.join(cross)}"
+                    + (f" (on file for {', '.join(other_master)})" if other_master else "")
+                    + ": one account behind several vendor names. Treat as one case.")
+        else:
+            text = (f"Same account ending {a[-4:]} on {len(others) + 1} invoices from {r['vendor_name']} "
+                    f"({', '.join([r['invoice_id']] + [o['invoice_id'] for o in others])}): one call settles them all.")
+        out[r["invoice_id"]] = {"account_last4": a[-4:], "invoices": [o["invoice_id"] for o in others],
+                                "other_vendors": cross, "cross_vendor": bool(cross), "text": text}
+    return out
+
+
+def callback_sheet(log: dict[str, Any] | None, csv_path: Path, batches: "Batches | None" = None) -> list[dict[str, Any]]:
+    """Morning call-back sheet: one line per vendor and invoice account among bank holds, earliest due first.
+    Contact comes from the vendor master, which has contact_email and no phone column."""
+    if not log:
+        return []
+    invoices = {r["invoice_id"]: r for r in _read_rows(csv_path)}
+    vendors = _vendors()
+    shared = shared_accounts(csv_path, batches)
+    groups: dict[tuple[str, str], dict[str, Any]] = {}
+    for row in log["decisions"]:
+        inv = invoices.get(row["invoice_id"])
+        if row["decision"] != "hold" or not set(row.get("rules") or []) & set(BANK_RULES) or inv is None:
+            continue
+        vid = inv["vendor_id"].strip()
+        v = vendors.get(vid) or {}
+        key = (vid, inv["remit_bank_account"].strip())
+        g = groups.setdefault(key, {
+            "vendor_id": vid, "vendor_name": v.get("vendor_name") or inv["vendor_name"],
+            "contact_email": v.get("contact_email", ""), "phone_on_file": None,
+            "invoice_account_last4": inv["remit_bank_account"].strip()[-4:],
+            "invoice_routing": inv["remit_routing_number"].strip(),
+            "account_on_file_last4": (v.get("bank_account_on_file") or "")[-4:],
+            "routing_on_file": v.get("routing_number_on_file", ""),
+            "bank_last_verified": v.get("bank_last_verified_date", ""),
+            "invoices": [], "total": 0.0, "earliest_due": None, "bank_change_requested": False, "flags": []})
+        g["invoices"].append(row["invoice_id"])
+        g["total"] += float(inv["invoice_amount"])
+        g["earliest_due"] = min(filter(None, [g["earliest_due"], inv["due_date"]]))
+        g["bank_change_requested"] |= inv["bank_change_requested"].strip().upper() == "Y"
+        sh = shared.get(row["invoice_id"])
+        if sh and sh["cross_vendor"] and sh["text"] not in g["flags"]:
+            g["flags"].append(sh["text"])
+    out = sorted(groups.values(), key=lambda g: (g["earliest_due"] or "", g["vendor_name"]))
+    for g in out:
+        g["total"] = f"{g['total']:.2f}"
+        g["ask"] = (f"Ask {g['vendor_name']} to confirm the account ending {g['invoice_account_last4']} "
+                    f"(routing {g['invoice_routing']}). On file: ending {g['account_on_file_last4']}, routing "
+                    f"{g['routing_on_file']}. Release only if they confirm.")
+    return out
+
+
+CALLBACK_COLUMNS = ["earliest_due", "vendor_id", "vendor_name", "contact_email", "phone_on_file", "invoices", "total",
+                    "invoice_account_last4", "invoice_routing", "account_on_file_last4", "routing_on_file",
+                    "bank_last_verified", "bank_change_requested", "flags", "ask"]
+
+
+def write_callback_csv(sheet: list[dict[str, Any]], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=CALLBACK_COLUMNS, extrasaction="ignore")
+        w.writeheader()
+        for g in sheet:
+            w.writerow(g | {"invoices": "; ".join(g["invoices"]), "flags": " | ".join(g["flags"]),
+                            "phone_on_file": "none in vendor master",
+                            "bank_change_requested": "Y" if g["bank_change_requested"] else "N"})
 
 
 def source_info(path: Path) -> dict[str, Any]:
@@ -274,19 +385,23 @@ def source_info(path: Path) -> dict[str, Any]:
 class Batches:
     """November (with the bot's saved log) plus any uploaded batch. Live batch runs are kept in memory."""
 
-    def __init__(self, upload_dir: Path = UPLOAD_DIR, november_log: Path = NOVEMBER_LOG) -> None:
+    def __init__(self, upload_dir: Path = UPLOAD_DIR, saved_logs: dict[str, Path] | None = None) -> None:
         self.upload_dir = upload_dir
-        self.november_log = november_log
+        self.saved_logs = saved_logs if saved_logs is not None else {"november": NOVEMBER_LOG, "december": DECEMBER_LOG}
         self.live_logs: dict[str, dict[str, Any]] = {}
 
     def all(self) -> dict[str, dict[str, Any]]:
         out = {"november": {"name": "november", "label": "November 2026", "csv": DEFAULT_INVOICES,
                             "default_as_of": DEFAULT_AS_OF.isoformat(), "source": "data/november_invoices.csv"}}
         if DECEMBER_CSV.exists():
+            log = self.saved_log("december")
             out["december"] = {"name": "december", "label": "December 2026", "csv": DECEMBER_CSV,
-                               "default_as_of": date.today().isoformat(), "source": "data/december_invoices.csv"}
+                               "default_as_of": log["as_of_date"] if log else date.today().isoformat(),
+                               "source": "data/december_invoices.csv"}
         if self.upload_dir.exists():
             for p in sorted(self.upload_dir.glob("*.csv")):
+                if p.stem in RESERVED_BATCHES:
+                    continue
                 out[p.stem] = {"name": p.stem, "label": p.stem.replace("_", " ").replace("-", " ").title(),
                                "csv": p, "default_as_of": date.today().isoformat(),
                                "source": f"uploaded ({p.name})"}
@@ -298,13 +413,24 @@ class Batches:
     def holds(self) -> dict[str, dict[str, Any]]:
         """Invoices the bot has already put on hold in a real (saved) run. Live runs load these and never
         re-decide them; only a person can release a hold."""
-        return load_holds(self.november_log) if self.november_log.exists() else {}
+        holds: dict[str, dict[str, Any]] = {}
+        for path in self.saved_logs.values():
+            if path.exists():
+                holds |= load_holds(path)
+        return holds
+
+    def log_path(self, name: str) -> Path | None:
+        p = self.saved_logs.get(name)
+        return p if p is not None and p.exists() else None
 
     def saved_log(self, name: str) -> dict[str, Any] | None:
-        """The bot's own saved decision log (November only)."""
-        if name == "november" and self.november_log.exists():
-            return json.loads(self.november_log.read_text())
-        return None
+        """The bot's own saved decision log from a real run (November, December)."""
+        p = self.log_path(name)
+        return json.loads(p.read_text()) if p else None
+
+    def holds_sources(self) -> list[str]:
+        return [str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else p.name
+                for p in self.saved_logs.values() if p.exists()]
 
 
 def validate_csv(text: str) -> tuple[list[dict[str, str]], list[str]]:
@@ -435,21 +561,37 @@ def create_app(batches: Batches | None = None, actions_factory: Any = None) -> S
         saved = batches.saved_log(name)
         log, kind = (saved, "saved") if saved else (batches.live_logs.get(name), "live")
         if log:
-            log = log | {"decisions": add_plain_reasons(log["decisions"], b["csv"])}
+            log = log | {"decisions": add_plain_reasons(log["decisions"], b["csv"], batches)}
         holds = batches.holds()
         sources = {"batch": source_info(b["csv"]) | {"rows": len(invoices)},
                    "vendor_master": source_info(DEFAULT_VENDORS),
-                   "existing_holds": {"from": "output/decision_log.json", "invoices": sorted(holds)}}
+                   "existing_holds": {"from": ", ".join(batches.holds_sources()), "invoices": sorted(holds)}}
+        lp = batches.log_path(name) if saved else None
         return JSONResponse({"name": name, "label": b["label"], "source": b["source"],
                              "default_as_of": b["default_as_of"], "invoices": invoices,
                              "log": log, "log_kind": kind if log else None,
-                             "log_file": "output/decision_log.json" if saved else None,
+                             "log_file": str(lp.relative_to(ROOT)) if lp and lp.is_relative_to(ROOT) else (lp.name if lp else None),
+                             "shared_accounts": shared_accounts(b["csv"], batches),
+                             "callbacks": callback_sheet(log, b["csv"], batches) if log else [],
                              "sources": sources})
+
+    async def callbacks_csv(req: Request) -> Response:
+        name = req.path_params["name"]
+        b = batches.get(name)
+        if b is None:
+            return JSONResponse({"error": "No such batch."}, status_code=404)
+        log = batches.saved_log(name) or batches.live_logs.get(name)
+        tmp = Path(tempfile.mkdtemp()) / "callbacks.csv"
+        write_callback_csv(callback_sheet(log, b["csv"], batches), tmp)
+        body = tmp.read_text()
+        shutil.rmtree(tmp.parent, ignore_errors=True)
+        return Response(body, media_type="text/csv",
+                        headers={"Content-Disposition": f'attachment; filename="{name}_callback_sheet.csv"'})
 
     async def upload(req: Request) -> JSONResponse:
         name = (req.query_params.get("name") or "").strip().lower()
-        if not BATCH_NAME_RE.match(name) or name == "november":
-            return JSONResponse({"errors": ["Batch name: lowercase letters, digits, - or _, and not 'november'."]},
+        if not BATCH_NAME_RE.match(name) or name in RESERVED_BATCHES:
+            return JSONResponse({"errors": ["Batch name: lowercase letters, digits, - or _, and not 'november' or 'december'."]},
                                 status_code=400)
         body = await req.body()
         if len(body) > MAX_UPLOAD_BYTES:
@@ -498,7 +640,7 @@ def create_app(batches: Batches | None = None, actions_factory: Any = None) -> S
                                              holds=batches.holds()):
                         if ev["type"] == "node" and ev["node"] == "deciding":
                             if ev.get("row"):
-                                ev["row"] = add_plain_reasons([ev["row"]], b["csv"])[0]
+                                ev["row"] = add_plain_reasons([ev["row"]], b["csv"], batches)[0]
                             if invoice_id and saved_row is not None and ev.get("row") is not None:
                                 ev["saved_log"] = {
                                     "as_of": saved["as_of_date"],
@@ -521,6 +663,7 @@ def create_app(batches: Batches | None = None, actions_factory: Any = None) -> S
         Route("/", index),
         Route("/api/batches", list_batches),
         Route("/api/batches/{name}", get_batch),
+        Route("/api/batches/{name}/callbacks.csv", callbacks_csv),
         Route("/api/upload", upload, methods=["POST"]),
         Route("/api/run", run, methods=["POST"]),
     ])

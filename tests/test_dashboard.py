@@ -120,6 +120,7 @@ def test_bad_uploads_are_refused(client):
     r = client.post("/api/upload?name=bad", content="a,b\n1,2\n")
     assert r.status_code == 400 and "Missing column" in r.json()["errors"][0]
     assert client.post("/api/upload?name=november", content=_copy_batch({"INV-1001"})).status_code == 400
+    assert client.post("/api/upload?name=december", content=_copy_batch({"INV-1001"})).status_code == 400
     bad = _copy_batch({"INV-1001"}).replace("2026-12-26", "26/12/2026")
     assert any("due_date" in e for e in validate_csv(bad)[1])
 
@@ -139,8 +140,8 @@ def test_bank_hold_reads_as_call_back_in_plain_words():
     row = {"invoice_id": "INV-9150", "decision": "hold", "rules": ["bank_account_mismatch"]}
     assert plain_reason(row, inv, vendors) == (
         f"Hold until call-back: CDW's bank account on this invoice ends 3746, but the account on file ends "
-        f"{cdw['bank_account_on_file'][-4:]}. Call CDW on the number already on file, not one printed on the "
-        "invoice, to confirm. Duplicate check passed: it has its own invoice number, PO and receipt, so it is "
+        f"{cdw['bank_account_on_file'][-4:]}. Call CDW using the contact already on file (vendor master: "
+        f"{cdw['contact_email']}; no phone number is on file), not a number or address printed on the invoice, to confirm. Duplicate check passed: it has its own invoice number, PO and receipt, so it is "
         "not a double bill.")
     # Wording only: no plain reason for pay / escalate or for holds that aren't about bank details.
     assert plain_reason(row | {"decision": "pay"}, inv, vendors) is None
@@ -154,14 +155,14 @@ def test_dashboard_shows_plain_reason_without_changing_the_log(client):
     r = rows["INV-1091"]
     assert r["decision"] == "hold" and r["plain_reason"].startswith("Hold until call-back: Harbor Lane Packaging Co.'s bank account")
     assert "ask us to change" in r["plain_reason"] or "asks us to change" in r["plain_reason"]
-    assert "Call Harbor Lane Packaging Co. on the number already on file" in r["plain_reason"]
+    assert "Call Harbor Lane Packaging Co. using the contact already on file (vendor master: ap@harborlanepackaging.com" in r["plain_reason"]
     assert "1 digit" not in rows["INV-1047"]["plain_reason"] and "ends 9844" in rows["INV-1047"]["plain_reason"]
     assert rows["INV-1001"]["plain_reason"].startswith("Pay: no mismatch")
     assert rows["INV-1014"]["plain_reason"].startswith("Hold: Vendor V061")
     assert rows["INV-1014"]["next_step"]["who"] == "Vendor management"
     assert rows["INV-1109"]["plain_reason"].startswith("Sent for approval:")
     assert rows["INV-1109"]["next_step"]["who"] == "Approver (approval queue)"
-    assert rows["INV-1091"]["next_step"]["what"].startswith("Call Harbor Lane Packaging Co. on the number already on file")
+    assert rows["INV-1091"]["next_step"]["what"].startswith("Call Harbor Lane Packaging Co. using the contact already on file")
     ev = {e["field"]: e for e in rows["INV-1091"]["evidence"]}
     assert not ev["Bank account"]["ok"] and ev["Bank account"]["records"] == "…4408" and ev["Vendor"]["ok"]
     assert r["reason"].startswith("Fixed rule:")              # the bot's own reason is still there
@@ -173,3 +174,70 @@ def test_batch_view_names_its_sources(client):
     assert src["batch"]["file"] == "data/november_invoices.csv" and src["batch"]["rows"] == 120
     assert src["vendor_master"]["file"] == "data/vendor_master.csv" and len(src["vendor_master"]["sha256"]) == 12
     assert "INV-1091" in src["existing_holds"]["invoices"]
+
+
+DEC_LOG = ROOT / "output" / "december" / "decision_log.json"
+
+
+def test_december_log_is_the_real_graph_run_and_none_may_pay(client):
+    """The December holdout batch, run through the real graph with the existing vendor master."""
+    d = client.get("/api/batches/december").json()
+    assert d["log_kind"] == "saved" and d["log_file"] == "output/december/decision_log.json"
+    s = d["log"]["summary"]
+    assert (s["invoices"], s["pay"], s["hold"], s["escalate"]) == (30, 0, 30, 0)
+    assert s["not_executed"] == [] and s["amount_scheduled"] == "0.00"
+    rows = {r["invoice_id"]: r for r in d["log"]["decisions"]}
+    bank = {i for i, r in rows.items() if {"bank_account_mismatch", "routing_number_mismatch"} & set(r["rules"])}
+    assert len(bank) == 29 and "INV-1130" not in bank
+    assert rows["INV-1130"]["reason_code"] == "unknown_vendor"
+    assert rows["INV-1149"]["reason_code"] == "bank_change_request"
+    assert all(r["status_after"] == "on_hold" and r["executed"] for r in rows.values())
+    assert {"no_po", "no_receipt"} <= set(rows["INV-1137"]["rules"]) and "over_po_amount" in rows["INV-1126"]["rules"]
+    assert {i for i, r in rows.items() if "over_amount_limit" in r["rules"]} == {"INV-1124", "INV-1134", "INV-1143"}
+    assert "suspected_duplicate" not in rows["INV-1150"]["rules"]
+
+
+def test_december_log_is_reproducible(tmp_path):
+    """Re-running the graph on the committed December CSV gives the committed decisions."""
+    import asyncio
+    from datetime import date
+    from invoice_bot.graph import build_graph, initial_state
+    state = asyncio.run(build_graph(audit_path=tmp_path / "audit.jsonl").ainvoke(
+        initial_state(date(2026, 12, 10), None, ROOT / "data" / "december_invoices.csv", holds_path=LOG)))
+    key = lambda log: [(r["invoice_id"], r["decision"], r["reason_code"], r["rules"]) for r in log["decisions"]]
+    assert key(state["decision_log"]) == key(json.loads(DEC_LOG.read_text()))
+
+
+def test_shared_accounts_are_flagged_only_for_off_file_accounts(client, tmp_path):
+    rows = {r["invoice_id"]: r for r in client.get("/api/batches/december").json()["log"]["decisions"]}
+    sa = rows["INV-1123"]["shared_account"]
+    assert sa["invoices"] == ["INV-1148"] and not sa["cross_vendor"] and sa["account_last4"] == "7735"
+    assert "shared_account" not in rows["INV-1142"]                      # one invoice on that account
+    nov = {r["invoice_id"]: r for r in client.get("/api/batches/november").json()["log"]["decisions"]}
+    assert not any("shared_account" in r for r in nov.values())          # paid to accounts on file
+    # One account on two different vendor names is flagged as cross-vendor.
+    text = _copy_batch({"INV-1091", "INV-1009"})
+    rows_ = list(csv.DictReader(io.StringIO(text)))
+    rows_[1]["remit_bank_account"] = rows_[0]["remit_bank_account"]
+    out = io.StringIO(); w = csv.DictWriter(out, fieldnames=COLUMNS); w.writeheader(); w.writerows(rows_)
+    client.post("/api/upload?name=scam", content=out.getvalue())
+    from dashboard.app import shared_accounts
+    b = Batches(upload_dir=tmp_path / "uploads")
+    flags = shared_accounts(b.get("scam")["csv"], b)
+    assert all(f["cross_vendor"] for f in flags.values()) and len(flags) == 2
+    assert "one account behind several vendor names" in next(iter(flags.values()))["text"]
+
+
+def test_callback_sheet_lists_every_bank_hold_with_contact_from_vendor_master(client):
+    d = client.get("/api/batches/december").json()
+    cb = d["callbacks"]
+    held = sorted(i for g in cb for i in g["invoices"])
+    assert len(held) == 29 and "INV-1130" not in held                     # unknown vendor: nobody to call back
+    assert [g["earliest_due"] for g in cb] == sorted(g["earliest_due"] for g in cb)
+    cdw = next(g for g in cb if g["vendor_id"] == "V003")
+    assert cdw["invoices"] == ["INV-1136", "INV-1150"] and cdw["contact_email"]
+    assert (cdw["invoice_account_last4"], cdw["account_on_file_last4"]) == ("3746", "8317")
+    assert all(g["phone_on_file"] is None for g in cb)                    # the master has no phone column
+    r = client.get("/api/batches/december/callbacks.csv")
+    assert r.status_code == 200 and r.text.splitlines()[0].startswith("earliest_due,vendor_id")
+    assert r.text == (ROOT / "output" / "december" / "callback_sheet.csv").read_text()
