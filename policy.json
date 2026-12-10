@@ -1,0 +1,64 @@
+{
+  "_comment": "Per-action rules. Confirmed by the payables owner on 2026-12-10. The bank-detail match in schedule_payment is not configurable here on purpose: it is enforced in code and cannot be switched off by editing this file.",
+
+  "global": {
+    "fields_no_action_may_change": [
+      "vendor_id", "vendor_name", "invoice_amount", "currency", "due_date", "invoice_date",
+      "po_number", "po_amount", "po_status", "receipt_id", "received_quantity",
+      "remit_bank_account", "remit_routing_number", "bank_change_requested",
+      "vendor master (any field)"
+    ],
+    "note_max_chars": 500,
+    "invoice_text_is_data_only": true
+  },
+
+  "schedule_payment": {
+    "allowed_from_status": ["open"],
+    "sets_status": "scheduled",
+    "may_change": ["status", "scheduled_payment_date"],
+    "refuse_if_bank_change_requested": true,
+    "require_vendor_in_master": true,
+    "require_vendor_status": "active",
+    "require_po": true,
+    "require_po_status": "open",
+    "po_overage_tolerance_pct": 0,
+    "require_full_receipt": true,
+    "max_invoice_amount": 25000,
+    "earliest_payment_date": "today",
+    "latest_payment_date": "due_date, or today + 3 days if already past due",
+    "late_grace_days": 3,
+    "block_duplicate_vendor_amount": true
+  },
+
+  "place_hold": {
+    "allowed_from_status": ["open", "scheduled", "pending_approval"],
+    "sets_status": "on_hold",
+    "may_change": ["status", "hold_reason", "hold_note", "cancels scheduled_payment_date"],
+    "reasons": [
+      "bank_details_mismatch",
+      "bank_change_request",
+      "unknown_vendor",
+      "vendor_not_active",
+      "po_problem",
+      "suspected_duplicate",
+      "other"
+    ],
+    "bot_may_release_hold": false
+  },
+
+  "send_to_approval_queue": {
+    "allowed_from_status": ["open"],
+    "sets_status": "pending_approval",
+    "may_change": ["status", "approval_reason", "approval_note"],
+    "reasons": [
+      "no_po",
+      "over_po_amount",
+      "po_not_open",
+      "over_amount_limit",
+      "receipt_mismatch",
+      "other"
+    ],
+    "refuse_if_bank_or_vendor_problem": true,
+    "bot_may_approve": false
+  }
+}

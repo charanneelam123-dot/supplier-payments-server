@@ -1,0 +1,46 @@
+vendor_id,vendor_name,vendor_created_date,vendor_status,bank_account_on_file,routing_number_on_file,bank_last_verified_date,payment_terms_days,small_business,contact_email
+V001,Amazon Business,2019-04-15,active,6204718835,021000021,2025-09-18,30,N,ar-remittance@amazon.com
+V002,Office Depot,2019-06-03,active,8813057246,026009593,2025-03-11,30,N,ar@officedepot.com
+V003,CDW,2019-03-12,active,4410028317,021000021,2025-07-22,30,N,ar@cdw.com
+V004,Salesforce,2019-08-26,active,1570934428,121000248,2026-02-04,45,N,billing@salesforce.com
+V005,Staples Business Advantage,2019-03-01,active,5582019044,026009593,2024-11-14,30,N,remittance@staples.com
+V006,Adobe,2020-01-21,active,9347160582,121000248,2025-12-02,45,N,ar@adobe.com
+V007,Zoom Video Communications,2020-04-07,active,2681539074,121000248,2025-05-27,30,N,ar@zoom.us
+V008,W.W. Grainger,2019-05-20,active,3307715620,121000248,2024-08-19,30,N,remittance@grainger.com
+V009,Cisco Systems,2020-02-18,active,7429056613,121000248,2026-03-16,60,N,ar@cisco.com
+V010,Lenovo,2020-09-14,active,5036281947,021000089,2025-10-08,45,N,ar.us@lenovo.com
+V011,Uline,2019-07-09,active,6619042285,091000022,2025-01-23,30,N,ar@uline.com
+V012,Cintas,2019-10-28,active,2245083316,021000089,2024-06-12,30,N,remit@cintas.com
+V013,Konica Minolta Business Solutions,2020-11-02,active,4892607315,021000021,2024-09-30,30,N,ar@kmbs.konicaminolta.us
+V014,Waste Management,2020-06-22,active,3158492076,091000022,2025-06-17,30,N,ar@wm.com
+V015,Mission Street Courier LLC,2024-02-12,active,8076341259,121000248,2026-08-05,15,Y,billing@missionstreetcourier.com
+V016,Johnson Controls,2021-01-11,active,6745129803,021000089,2025-11-19,60,N,ar@jci.com
+V017,Harbor Lane Packaging Co.,2021-08-16,active,7031164408,121000248,2025-04-02,15,Y,ap@harborlanepackaging.com
+V018,Otis Elevator Company,2021-03-29,active,1924873560,026009593,2024-12-03,45,N,ar@otis.com
+V019,FedEx,2019-09-16,active,1186452097,026009593,2025-08-28,30,N,ar@fedex.com
+V020,Bayshore Janitorial Supply Co.,2023-05-08,active,5609318742,021000021,2026-06-24,15,Y,ar@bayshorejanitorial.com
+V021,Iron Mountain,2019-11-04,active,9024317762,021000021,2024-10-21,30,N,ar@ironmountain.com
+V022,UPS,2019-12-09,active,3471905628,026009593,2025-02-25,30,N,billing@ups.com
+V023,DHL Express,2021-05-17,active,7263048191,091000022,2024-05-14,30,N,ar.us@dhl.com
+V024,Dell Technologies,2019-03-25,active,4478230915,021000089,2025-12-16,45,N,ar@dell.com
+V025,Iron Bow Technologies,2022-02-14,active,2850716493,091000022,2025-04-29,45,N,ar@ironbow.com
+V026,Equinix,2020-03-02,active,3392057741,121000248,2026-11-10,60,N,ar@equinix.com
+V027,Ricoh USA,2020-07-13,inactive,6128375904,021000021,2024-02-06,30,N,ar@ricoh-usa.com
+V028,Potrero Hill Coffee Roasters,2024-09-23,active,9561230478,121000248,2026-05-12,15,Y,orders@potrerohillroasters.com
+V029,Insight Enterprises,2021-06-07,active,8150372264,091000022,2025-09-03,45,N,ar@insight.com
+V030,Xerox,2020-10-19,active,4037619582,026009593,2024-07-25,30,N,ar@xerox.com
+V031,WeWork,2021-02-01,inactive,1793462805,021000089,2024-03-19,30,N,ar@wework.com
+V032,Bayview Pallet Supply,2022-10-03,suspended,3820146697,121000248,2025-06-09,15,Y,billing@bayviewpallet.com
+V033,Aramark,2020-05-11,active,2763918840,026009593,2026-01-20,30,N,ar@aramark.com
+V034,Cushman & Wakefield,2022-04-18,active,8304195627,021000021,2025-07-08,45,N,ar@cushwake.com
+V035,CBRE,2021-09-27,active,5918264031,026009593,2026-04-14,45,N,ar@cbre.com
+V036,ABM Industries,2020-08-24,active,5091447326,021000021,2025-10-27,30,N,ar@abm.com
+V037,Pitney Bowes,2019-07-29,inactive,7645802139,091000022,2024-01-10,30,N,ar@pb.com
+V038,Sodexo,2021-11-15,active,6347205518,021000089,2025-03-31,30,N,ar.usa@sodexo.com
+V039,ServiceNow,2022-07-11,active,2419586370,121000248,2026-07-21,60,N,ar@servicenow.com
+V040,Workday,2023-01-09,active,9182704563,121000248,2026-09-15,60,N,ar@workday.com
+V041,Herman Miller,2022-03-07,active,7718360249,091000022,2024-12-17,45,N,ar@hermanmiller.com
+V042,Okta,2023-08-21,active,4659031827,121000248,2026-10-06,45,N,ar@okta.com
+V043,Atlassian,2024-04-15,active,3026187459,021000089,2026-03-02,30,N,ar@atlassian.com
+V044,Verizon Business,2019-05-06,active,1952684473,026009593,2025-11-04,30,N,ar@verizon.com
+V045,Dogpatch Signs & Print,2026-06-30,active,8537462910,091000022,2026-07-14,15,Y,billing@dogpatchsigns.com
