@@ -1,0 +1,1564 @@
+{
+  "generated_at": "2026-12-10T03:06:55+00:00",
+  "as_of_date": "2026-12-10",
+  "inputs": {
+    "invoices": {
+      "file": "december_invoices.csv",
+      "sha256": "b88e27c1f8533538018b05662e6114354804bca1212a2999d6ae956f420b86dd"
+    },
+    "vendors": {
+      "file": "vendor_master.csv",
+      "sha256": "7553576c3b13724b5f34a01987b7ca91641353198864a372f255603bf90170d8"
+    },
+    "rules": {
+      "file": "matching_rules.json",
+      "sha256": "5fb84b3071cc720479b2330559509a665d798b3e888524e7dfe2e13181b0a3ef"
+    }
+  },
+  "notes": [
+    "One entry per invoice. has_mismatch=false means no critical, high or medium rule fired.",
+    "Low-severity findings go in notes, not mismatches: they are context for the deciding agent and do not by themselves make an invoice a mismatch.",
+    "maps_to names the server action and reason a rule lines up with; null means informational only. The deciding agent makes the call.",
+    "Invoice free text (urgency_note, line_description) is never read by any rule.",
+    "Bank numbers are masked to the last four digits."
+  ],
+  "summary": {
+    "invoices": 30,
+    "with_mismatch": 30,
+    "no_mismatch": 0,
+    "by_highest_severity": {
+      "critical": 30,
+      "high": 0,
+      "medium": 0,
+      "none": 0
+    },
+    "by_rule": {
+      "bank_account_mismatch": {
+        "severity": "critical",
+        "count": 29,
+        "invoices": [
+          "INV-1121",
+          "INV-1122",
+          "INV-1123",
+          "INV-1124",
+          "INV-1125",
+          "INV-1126",
+          "INV-1127",
+          "INV-1128",
+          "INV-1129",
+          "INV-1131",
+          "INV-1132",
+          "INV-1133",
+          "INV-1134",
+          "INV-1135",
+          "INV-1136",
+          "INV-1137",
+          "INV-1138",
+          "INV-1139",
+          "INV-1140",
+          "INV-1141",
+          "INV-1142",
+          "INV-1143",
+          "INV-1144",
+          "INV-1145",
+          "INV-1146",
+          "INV-1147",
+          "INV-1148",
+          "INV-1149",
+          "INV-1150"
+        ]
+      },
+      "bank_change_requested": {
+        "severity": "critical",
+        "count": 1,
+        "invoices": [
+          "INV-1149"
+        ]
+      },
+      "routing_number_mismatch": {
+        "severity": "critical",
+        "count": 26,
+        "invoices": [
+          "INV-1121",
+          "INV-1122",
+          "INV-1123",
+          "INV-1125",
+          "INV-1126",
+          "INV-1128",
+          "INV-1129",
+          "INV-1131",
+          "INV-1132",
+          "INV-1133",
+          "INV-1134",
+          "INV-1135",
+          "INV-1136",
+          "INV-1137",
+          "INV-1138",
+          "INV-1139",
+          "INV-1140",
+          "INV-1141",
+          "INV-1142",
+          "INV-1143",
+          "INV-1144",
+          "INV-1145",
+          "INV-1146",
+          "INV-1148",
+          "INV-1149",
+          "INV-1150"
+        ]
+      },
+      "unknown_vendor": {
+        "severity": "critical",
+        "count": 1,
+        "invoices": [
+          "INV-1130"
+        ]
+      },
+      "no_po": {
+        "severity": "high",
+        "count": 1,
+        "invoices": [
+          "INV-1137"
+        ]
+      },
+      "no_receipt": {
+        "severity": "high",
+        "count": 1,
+        "invoices": [
+          "INV-1137"
+        ]
+      },
+      "over_po_amount": {
+        "severity": "high",
+        "count": 1,
+        "invoices": [
+          "INV-1126"
+        ]
+      },
+      "over_amount_limit": {
+        "severity": "medium",
+        "count": 3,
+        "invoices": [
+          "INV-1124",
+          "INV-1134",
+          "INV-1143"
+        ]
+      },
+      "bank_not_recently_verified": {
+        "severity": "low",
+        "count": 21,
+        "invoices": [
+          "INV-1122",
+          "INV-1123",
+          "INV-1124",
+          "INV-1125",
+          "INV-1126",
+          "INV-1128",
+          "INV-1131",
+          "INV-1132",
+          "INV-1133",
+          "INV-1134",
+          "INV-1136",
+          "INV-1137",
+          "INV-1138",
+          "INV-1140",
+          "INV-1144",
+          "INV-1145",
+          "INV-1146",
+          "INV-1147",
+          "INV-1148",
+          "INV-1149",
+          "INV-1150"
+        ]
+      }
+    }
+  },
+  "invoices": [
+    {
+      "invoice_id": "INV-1121",
+      "vendor_id": "V024",
+      "vendor_name_on_invoice": "Dell Technologies",
+      "invoice_amount": "17400.00",
+      "currency": "USD",
+      "due_date": "2027-01-15",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20267743",
+          "expected_value": "\u20260915",
+          "detail": "Remit account \u20267743 does not match vendor master \u20260915 (10 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "111000025",
+          "expected_value": "021000089",
+          "detail": "Remit routing 111000025 does not match vendor master 021000089.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1122",
+      "vendor_id": "V011",
+      "vendor_name_on_invoice": "Uline",
+      "invoice_amount": "1476.00",
+      "currency": "USD",
+      "due_date": "2027-01-01",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20269982",
+          "expected_value": "\u20262285",
+          "detail": "Remit account \u20269982 does not match vendor master \u20262285 (7 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "075000022",
+          "expected_value": "091000022",
+          "detail": "Remit routing 075000022 does not match vendor master 091000022.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-01-23",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1123",
+      "vendor_id": "V017",
+      "vendor_name_on_invoice": "Harbor Lane Packaging Co.",
+      "invoice_amount": "11775.00",
+      "currency": "USD",
+      "due_date": "2026-12-16",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20267735",
+          "expected_value": "\u20264408",
+          "detail": "Remit account \u20267735 does not match vendor master \u20264408 (10 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "121000358",
+          "expected_value": "121000248",
+          "detail": "Remit routing 121000358 does not match vendor master 121000248.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-04-02",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1124",
+      "vendor_id": "V038",
+      "vendor_name_on_invoice": "Sodexo",
+      "invoice_amount": "29085.00",
+      "currency": "USD",
+      "due_date": "2027-01-15",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20269865",
+          "expected_value": "\u20265518",
+          "detail": "Remit account \u20269865 does not match vendor master \u20265518 (8 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "over_amount_limit",
+          "severity": "medium",
+          "field": "invoice_amount",
+          "invoice_value": "29085.00",
+          "expected_value": "<= 25000",
+          "detail": "Invoice 29085.00 is above the bot's payment limit of 25000.",
+          "maps_to": {
+            "action": "send_to_approval_queue",
+            "reason": "over_amount_limit"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-03-31",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-03-31 (619 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1125",
+      "vendor_id": "V008",
+      "vendor_name_on_invoice": "W.W. Grainger",
+      "invoice_amount": "1660.50",
+      "currency": "USD",
+      "due_date": "2027-01-01",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20263394",
+          "expected_value": "\u20265620",
+          "detail": "Remit account \u20263394 does not match vendor master \u20265620 (10 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "071923909",
+          "expected_value": "121000248",
+          "detail": "Remit routing 071923909 does not match vendor master 121000248.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-08-19",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1126",
+      "vendor_id": "V005",
+      "vendor_name_on_invoice": "Staples Business Advantage",
+      "invoice_amount": "5850.00",
+      "currency": "USD",
+      "due_date": "2027-01-01",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 3,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20268827",
+          "expected_value": "\u20269044",
+          "detail": "Remit account \u20268827 does not match vendor master \u20269044 (9 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "011000138",
+          "expected_value": "026009593",
+          "detail": "Remit routing 011000138 does not match vendor master 026009593.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "over_po_amount",
+          "severity": "high",
+          "field": "invoice_amount",
+          "invoice_value": "5850.00",
+          "expected_value": "<= 5460.00",
+          "detail": "Invoice 5850.00 is 390.00 (7.1%) above PO PO-40126 amount 5460.00.",
+          "maps_to": {
+            "action": "send_to_approval_queue",
+            "reason": "over_po_amount"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-11-14",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1127",
+      "vendor_id": "V026",
+      "vendor_name_on_invoice": "Equinix",
+      "invoice_amount": "14850.00",
+      "currency": "USD",
+      "due_date": "2027-01-15",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20267460",
+          "expected_value": "\u20267741",
+          "detail": "Remit account \u20267460 does not match vendor master \u20267741 (7 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1128",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "13760.00",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20263825",
+          "expected_value": "\u20262264",
+          "detail": "Remit account \u20263825 does not match vendor master \u20262264 (10 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "122105278",
+          "expected_value": "091000022",
+          "detail": "Remit routing 122105278 does not match vendor master 091000022.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1129",
+      "vendor_id": "V028",
+      "vendor_name_on_invoice": "Potrero Hill Coffee Roasters",
+      "invoice_amount": "2462.40",
+      "currency": "USD",
+      "due_date": "2026-12-17",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20264829",
+          "expected_value": "\u20260478",
+          "detail": "Remit account \u20264829 does not match vendor master \u20260478 (9 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "121042882",
+          "expected_value": "121000248",
+          "detail": "Remit routing 121042882 does not match vendor master 121000248.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1130",
+      "vendor_id": "V068",
+      "vendor_name_on_invoice": "Equinix Data Services LLC",
+      "invoice_amount": "7560.00",
+      "currency": "USD",
+      "due_date": "2026-12-31",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "rule": "unknown_vendor",
+          "severity": "critical",
+          "field": "vendor_id",
+          "invoice_value": "V068",
+          "expected_value": "a vendor_id in the vendor master",
+          "detail": "Vendor V068 ('Equinix Data Services LLC') is not in the vendor master, so there are no trusted bank details to compare against.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "unknown_vendor"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1131",
+      "vendor_id": "V012",
+      "vendor_name_on_invoice": "Cintas",
+      "invoice_amount": "6450.00",
+      "currency": "USD",
+      "due_date": "2027-01-01",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20260936",
+          "expected_value": "\u20263316",
+          "detail": "Remit account \u20260936 does not match vendor master \u20263316 (8 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "053101121",
+          "expected_value": "021000089",
+          "detail": "Remit routing 053101121 does not match vendor master 021000089.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-06-12",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1132",
+      "vendor_id": "V044",
+      "vendor_name_on_invoice": "Verizon Business",
+      "invoice_amount": "6420.00",
+      "currency": "USD",
+      "due_date": "2026-12-31",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20268471",
+          "expected_value": "\u20264473",
+          "detail": "Remit account \u20268471 does not match vendor master \u20264473 (7 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "021000021",
+          "expected_value": "026009593",
+          "detail": "Remit routing 021000021 does not match vendor master 026009593.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-11-04",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-11-04 (401 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1133",
+      "vendor_id": "V021",
+      "vendor_name_on_invoice": "Iron Mountain",
+      "invoice_amount": "2016.00",
+      "currency": "USD",
+      "due_date": "2027-01-15",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20266350",
+          "expected_value": "\u20267762",
+          "detail": "Remit account \u20266350 does not match vendor master \u20267762 (9 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "011000028",
+          "expected_value": "021000021",
+          "detail": "Remit routing 011000028 does not match vendor master 021000021.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-10-21",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-10-21 (780 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1134",
+      "vendor_id": "V041",
+      "vendor_name_on_invoice": "Herman Miller",
+      "invoice_amount": "41850.00",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 3,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20260376",
+          "expected_value": "\u20260249",
+          "detail": "Remit account \u20260376 does not match vendor master \u20260249 (9 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "072000326",
+          "expected_value": "091000022",
+          "detail": "Remit routing 072000326 does not match vendor master 091000022.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "over_amount_limit",
+          "severity": "medium",
+          "field": "invoice_amount",
+          "invoice_value": "41850.00",
+          "expected_value": "<= 25000",
+          "detail": "Invoice 41850.00 is above the bot's payment limit of 25000.",
+          "maps_to": {
+            "action": "send_to_approval_queue",
+            "reason": "over_amount_limit"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-12-17",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-12-17 (723 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1135",
+      "vendor_id": "V020",
+      "vendor_name_on_invoice": "Bayshore Janitorial Supply Co.",
+      "invoice_amount": "3135.00",
+      "currency": "USD",
+      "due_date": "2026-12-17",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20266254",
+          "expected_value": "\u20268742",
+          "detail": "Remit account \u20266254 does not match vendor master \u20268742 (8 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "121140399",
+          "expected_value": "021000021",
+          "detail": "Remit routing 121140399 does not match vendor master 021000021.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1136",
+      "vendor_id": "V003",
+      "vendor_name_on_invoice": "CDW",
+      "invoice_amount": "5340.00",
+      "currency": "USD",
+      "due_date": "2027-01-01",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20263746",
+          "expected_value": "\u20268317",
+          "detail": "Remit account \u20263746 does not match vendor master \u20268317 (9 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "071000013",
+          "expected_value": "021000021",
+          "detail": "Remit routing 071000013 does not match vendor master 021000021.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-07-22",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1137",
+      "vendor_id": "V036",
+      "vendor_name_on_invoice": "ABM Industries",
+      "invoice_amount": "4770.00",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 4,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20263046",
+          "expected_value": "\u20267326",
+          "detail": "Remit account \u20263046 does not match vendor master \u20267326 (8 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "026009593",
+          "expected_value": "021000021",
+          "detail": "Remit routing 026009593 does not match vendor master 021000021.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "no_po",
+          "severity": "high",
+          "field": "po_number",
+          "invoice_value": null,
+          "expected_value": "a PO number",
+          "detail": "Invoice has no PO number.",
+          "maps_to": {
+            "action": "send_to_approval_queue",
+            "reason": "no_po"
+          }
+        },
+        {
+          "rule": "no_receipt",
+          "severity": "high",
+          "field": "receipt_id",
+          "invoice_value": null,
+          "expected_value": "a goods receipt",
+          "detail": "No goods receipt recorded.",
+          "maps_to": {
+            "action": "send_to_approval_queue",
+            "reason": "receipt_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-10-27",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-10-27 (409 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1138",
+      "vendor_id": "V019",
+      "vendor_name_on_invoice": "FedEx",
+      "invoice_amount": "3428.65",
+      "currency": "USD",
+      "due_date": "2026-12-31",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20266617",
+          "expected_value": "\u20262097",
+          "detail": "Remit account \u20266617 does not match vendor master \u20262097 (8 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "084000026",
+          "expected_value": "026009593",
+          "detail": "Remit routing 084000026 does not match vendor master 026009593.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-08-28",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-08-28 (469 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1139",
+      "vendor_id": "V020",
+      "vendor_name_on_invoice": "Bayshore Janitorial Supply Co.",
+      "invoice_amount": "5544.00",
+      "currency": "USD",
+      "due_date": "2026-12-18",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20266254",
+          "expected_value": "\u20268742",
+          "detail": "Remit account \u20266254 does not match vendor master \u20268742 (8 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "121140399",
+          "expected_value": "021000021",
+          "detail": "Remit routing 121140399 does not match vendor master 021000021.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1140",
+      "vendor_id": "V011",
+      "vendor_name_on_invoice": "Uline",
+      "invoice_amount": "4650.00",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20269982",
+          "expected_value": "\u20262285",
+          "detail": "Remit account \u20269982 does not match vendor master \u20262285 (7 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "075000022",
+          "expected_value": "091000022",
+          "detail": "Remit routing 075000022 does not match vendor master 091000022.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-01-23",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-01-23 (686 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1141",
+      "vendor_id": "V033",
+      "vendor_name_on_invoice": "Aramark",
+      "invoice_amount": "8960.00",
+      "currency": "USD",
+      "due_date": "2026-12-31",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20260938",
+          "expected_value": "\u20268840",
+          "detail": "Remit account \u20260938 does not match vendor master \u20268840 (8 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "031000503",
+          "expected_value": "026009593",
+          "detail": "Remit routing 031000503 does not match vendor master 026009593.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1142",
+      "vendor_id": "V045",
+      "vendor_name_on_invoice": "Dogpatch Signs & Print",
+      "invoice_amount": "2082.50",
+      "currency": "USD",
+      "due_date": "2026-12-17",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20265642",
+          "expected_value": "\u20262910",
+          "detail": "Remit account \u20265642 does not match vendor master \u20262910 (10 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "121143260",
+          "expected_value": "091000022",
+          "detail": "Remit routing 121143260 does not match vendor master 091000022.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1143",
+      "vendor_id": "V024",
+      "vendor_name_on_invoice": "Dell Technologies",
+      "invoice_amount": "53550.00",
+      "currency": "USD",
+      "due_date": "2027-01-15",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 3,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20267743",
+          "expected_value": "\u20260915",
+          "detail": "Remit account \u20267743 does not match vendor master \u20260915 (10 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "111000025",
+          "expected_value": "021000089",
+          "detail": "Remit routing 111000025 does not match vendor master 021000089.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "over_amount_limit",
+          "severity": "medium",
+          "field": "invoice_amount",
+          "invoice_value": "53550.00",
+          "expected_value": "<= 25000",
+          "detail": "Invoice 53550.00 is above the bot's payment limit of 25000.",
+          "maps_to": {
+            "action": "send_to_approval_queue",
+            "reason": "over_amount_limit"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "invoice_id": "INV-1144",
+      "vendor_id": "V008",
+      "vendor_name_on_invoice": "W.W. Grainger",
+      "invoice_amount": "4536.00",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20263394",
+          "expected_value": "\u20265620",
+          "detail": "Remit account \u20263394 does not match vendor master \u20265620 (10 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "071923909",
+          "expected_value": "121000248",
+          "detail": "Remit routing 071923909 does not match vendor master 121000248.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-08-19",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-08-19 (843 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1145",
+      "vendor_id": "V029",
+      "vendor_name_on_invoice": "Insight Enterprises",
+      "invoice_amount": "2280.00",
+      "currency": "USD",
+      "due_date": "2027-01-01",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20263825",
+          "expected_value": "\u20262264",
+          "detail": "Remit account \u20263825 does not match vendor master \u20262264 (10 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "122105278",
+          "expected_value": "091000022",
+          "detail": "Remit routing 122105278 does not match vendor master 091000022.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-09-03",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-09-03 (463 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1146",
+      "vendor_id": "V005",
+      "vendor_name_on_invoice": "Staples Business Advantage",
+      "invoice_amount": "3103.20",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20268827",
+          "expected_value": "\u20269044",
+          "detail": "Remit account \u20268827 does not match vendor master \u20269044 (9 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "011000138",
+          "expected_value": "026009593",
+          "detail": "Remit routing 011000138 does not match vendor master 026009593.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-11-14",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-11-14 (756 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1147",
+      "vendor_id": "V038",
+      "vendor_name_on_invoice": "Sodexo",
+      "invoice_amount": "14190.00",
+      "currency": "USD",
+      "due_date": "2027-01-15",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20269865",
+          "expected_value": "\u20265518",
+          "detail": "Remit account \u20269865 does not match vendor master \u20265518 (8 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-03-31",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-03-31 (619 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1148",
+      "vendor_id": "V017",
+      "vendor_name_on_invoice": "Harbor Lane Packaging Co.",
+      "invoice_amount": "2320.00",
+      "currency": "USD",
+      "due_date": "2026-12-17",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20267735",
+          "expected_value": "\u20264408",
+          "detail": "Remit account \u20267735 does not match vendor master \u20264408 (10 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "121000358",
+          "expected_value": "121000248",
+          "detail": "Remit routing 121000358 does not match vendor master 121000248.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-04-02",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-04-02 (617 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1149",
+      "vendor_id": "V012",
+      "vendor_name_on_invoice": "Cintas",
+      "invoice_amount": "712.50",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 3,
+      "mismatches": [
+        {
+          "rule": "bank_change_requested",
+          "severity": "critical",
+          "field": "bank_change_requested",
+          "invoice_value": "Y",
+          "expected_value": "N",
+          "detail": "Invoice asks to change the bank details we pay to.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_change_request"
+          }
+        },
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20261145",
+          "expected_value": "\u20263316",
+          "detail": "Remit account \u20261145 does not match vendor master \u20263316 (8 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "042000314",
+          "expected_value": "021000089",
+          "detail": "Remit routing 042000314 does not match vendor master 021000089.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2024-06-12",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2024-06-12 (911 days ago).",
+          "maps_to": null
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1150",
+      "vendor_id": "V003",
+      "vendor_name_on_invoice": "CDW",
+      "invoice_amount": "2384.00",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "has_mismatch": true,
+      "highest_severity": "critical",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "rule": "bank_account_mismatch",
+          "severity": "critical",
+          "field": "remit_bank_account",
+          "invoice_value": "\u20263746",
+          "expected_value": "\u20268317",
+          "detail": "Remit account \u20263746 does not match vendor master \u20268317 (9 digit(s) differ).",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        },
+        {
+          "rule": "routing_number_mismatch",
+          "severity": "critical",
+          "field": "remit_routing_number",
+          "invoice_value": "071000013",
+          "expected_value": "021000021",
+          "detail": "Remit routing 071000013 does not match vendor master 021000021.",
+          "maps_to": {
+            "action": "place_hold",
+            "reason": "bank_details_mismatch"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "rule": "bank_not_recently_verified",
+          "severity": "low",
+          "field": "bank_last_verified_date",
+          "invoice_value": "2025-07-22",
+          "expected_value": "within 365 days",
+          "detail": "Vendor bank details last verified 2025-07-22 (506 days ago).",
+          "maps_to": null
+        }
+      ]
+    }
+  ]
+}

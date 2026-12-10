@@ -75,6 +75,9 @@
   table.ev tbody tr { cursor: default; } table.ev tbody tr:hover { background: none; }
   .proof { background: var(--bg); border-radius: 8px; padding: 8px 10px; }
   .proof .call { background: var(--panel); }
+  .flag { font-size: 11px; color: var(--esc); white-space: nowrap; }
+  #cbSheet td:last-child { min-width: 220px; }
+  tr.cbrow { cursor: default; } tr.cbrow:hover { background: none; }
   .muted { color: var(--muted); } .small { font-size: 12px; }
   .empty { padding: 30px; text-align: center; color: var(--muted); }
   .upload { padding: 14px 16px; margin-bottom: 14px; }
@@ -106,6 +109,7 @@
       <div class="toolbar">
         <input type="search" id="search" placeholder="Search invoice, vendor or reason">
         <span class="muted small" id="logNote"></span>
+        <button class="btn ghost" id="cbBtn" hidden>Morning call-back sheet</button>
         <button class="btn ghost" id="runBatchBtn" hidden>Run whole batch live</button>
       </div>
       <div class="tablewrap">
@@ -115,6 +119,7 @@
         </table>
         <div class="empty" id="empty" hidden>No invoices match.</div>
       </div>
+      <div id="cbSheet" hidden></div>
     </div>
   </section>
   <aside class="panel side" id="side">
@@ -129,7 +134,7 @@ const money = (v) => v == null || v === "" ? "" : Number(v).toLocaleString("en-U
 const badge = (d) => `<span class="badge ${esc(d || "none")}">${esc(d || "not run")}</span>`;
 const short = (s, n = 140) => (s && s.length > n ? s.slice(0, n - 1) + "…" : s || "");
 
-const S = { batches: [], batch: null, data: null, filter: "all", q: "", selected: null, running: false, liveRows: {} };
+const S = { batches: [], batch: null, data: null, filter: "all", q: "", selected: null, running: false, liveRows: {}, showCb: false };
 
 async function loadBatches(pick) {
   const r = await fetch("/api/batches").then((r) => r.json());
@@ -144,7 +149,7 @@ async function loadBatches(pick) {
 }
 
 async function selectBatch(name) {
-  S.batch = name; S.selected = null; S.filter = "all"; S.liveRows = {};
+  S.batch = name; S.selected = null; S.filter = "all"; S.liveRows = {}; S.showCb = false;
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.dataset.b === name));
   S.data = await fetch(`/api/batches/${encodeURIComponent(name)}`).then((r) => r.json());
   render(); renderSide();
@@ -184,11 +189,17 @@ function render() {
       <td>${esc(inv.vendor_name)} <span class="muted small">${esc(inv.vendor_id)}</span></td>
       <td class="num">${money(inv.invoice_amount)}</td>
       <td class="nowrap">${esc(inv.due_date)}</td>
-      <td>${badge(d?.decision)}</td>
-      <td class="reason">${esc(short(d?.plain_reason || d?.reason, 170))}</td>
+      <td>${badge(d?.decision)}${d?.shared_account ? ` <span class="flag" title="${esc(d.shared_account.text)}">${d.shared_account.cross_vendor ? "⚑ shared across vendors" : "⚑ same new account"}</span>` : ""}</td>
+      <td class="reason">${esc(short(d?.plain_reason || d?.reason, 120))}</td>
       <td class="nowrap">${esc(d?.scheduled_payment_date || "")}</td>
     </tr>`).join("");
   $("#empty").hidden = list.length > 0;
+  const cb = D.callbacks || [];
+  $("#cbBtn").hidden = !cb.length;
+  $("#cbBtn").textContent = S.showCb ? "Back to invoices" : `Morning call-back sheet (${cb.length} call${cb.length === 1 ? "" : "s"})`;
+  document.querySelector(".tablewrap").hidden = S.showCb;
+  $("#cbSheet").hidden = !S.showCb;
+  if (S.showCb) $("#cbSheet").innerHTML = cbHtml(cb);
   document.querySelectorAll("#rows tr").forEach((tr) => tr.onclick = () => { S.selected = tr.dataset.id; render(); renderSide(); });
 }
 
@@ -221,6 +232,7 @@ function decisionHtml(d, inv, sourceLine) {
     <div class="nextstep"><div class="small muted">NEXT STEP · ${esc(ns.who || "")}</div><div>${esc(ns.what || "")}</div></div>
     <h3>Why</h3><div>${esc(d.plain_reason || d.reason)}</div>
     ${d.plain_reason && d.plain_reason !== d.reason ? `<details class="small muted" style="margin-top:4px"><summary>Bot's own wording</summary>${esc(d.reason)}</details>` : ""}
+    ${d.shared_account ? `<h3>Same bank account elsewhere</h3><div class="note ${d.shared_account.cross_vendor ? "bad" : ""}">${esc(d.shared_account.text)}</div>` : ""}
     ${evidenceHtml(d.evidence)}
     ${proofHtml(d)}
     ${noteHtml(inv)}
@@ -324,6 +336,23 @@ $("#runBatchBtn").onclick = () => {
     if (ev.type === "error") $("#logNote").textContent = `Run failed: ${ev.message}`;
   });
 };
+
+function cbHtml(cb) {
+  const n = cb.reduce((a, g) => a + g.invoices.length, 0);
+  return `<div style="padding:12px 14px"><strong>Morning call-back sheet: ${cb.length} call${cb.length === 1 ? "" : "s"} covering ${n} bank hold${n === 1 ? "" : "s"}</strong>, earliest due first.
+    <div class="small muted">Contact is the vendor master's <code>contact_email</code>; the vendor master has no phone column, so no phone number is shown. Never use a number or address printed on the invoice. <a href="/api/batches/${encodeURIComponent(S.batch)}/callbacks.csv">Download CSV</a></div></div>
+    <table><thead><tr><th>Due</th><th>Vendor</th><th>Contact on file</th><th>Invoices</th><th class="num">Total</th><th>Invoice says</th><th>On file</th><th>Notes</th></tr></thead><tbody>${
+      cb.map((g) => `<tr class="cbrow"><td class="nowrap">${esc(g.earliest_due)}</td><td>${esc(g.vendor_name)} <span class="muted small">${esc(g.vendor_id)}</span></td>
+        <td>${esc(g.contact_email || "none on file")}<div class="small muted">no phone on file</div></td>
+        <td>${g.invoices.map((i) => `<a href="#" data-inv="${esc(i)}">${esc(i)}</a>`).join("<br>")}</td>
+        <td class="num">${money(g.total)}</td>
+        <td class="nowrap bad">…${esc(g.invoice_account_last4)}<br>${esc(g.invoice_routing)}</td>
+        <td class="nowrap">…${esc(g.account_on_file_last4)}<br>${esc(g.routing_on_file)}</td>
+        <td class="small">${g.bank_change_requested ? `<span class="bad">Invoice asks to change bank details.</span> ` : ""}${g.invoices.length > 1 ? `Same new account on ${g.invoices.length} invoices: one call. ` : ""}${g.flags.map((f) => `<span class="bad">${esc(f)}</span>`).join(" ")}Bank last verified ${esc(g.bank_last_verified)}.</td></tr>`).join("")}</tbody></table>`;
+}
+
+$("#cbBtn").onclick = () => { S.showCb = !S.showCb; render(); };
+document.addEventListener("click", (e) => { const a = e.target.closest("a[data-inv]"); if (a) { e.preventDefault(); S.showCb = false; S.selected = a.dataset.inv; render(); renderSide(); } });
 
 $("#search").oninput = (e) => { S.q = e.target.value; render(); };
 
