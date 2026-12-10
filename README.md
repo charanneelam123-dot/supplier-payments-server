@@ -15,7 +15,7 @@ Every call, including refusals, is appended to `audit_log.jsonl`.
 
 ```bash
 pip install -r requirements.txt          # mcp>=2.3, langgraph>=1.0, pytest
-python -m pytest -q                      # 92 tests (31 actions + 18 matching + 29 deciding + 7 graph + 7 dashboard)
+python -m pytest -q                      # 94 tests (31 actions + 18 matching + 29 deciding + 7 graph + 9 dashboard)
 PAYABLES_TODAY=2026-12-10 python server.py   # stdio MCP server
 ```
 
@@ -236,6 +236,13 @@ For the payables lead's morning check. It adds no rules and makes no decisions o
   (columns, invoice ids, dates, numbers), saved to `dashboard/uploads/<name>.csv` (git-ignored), and can
   be run whole or one invoice at a time. A file at `data/december_invoices.csv` is picked up automatically.
   Default run date for a new batch is today; change it in the *As of* box.
+
+**Bank holds in plain words.** A hold for a bank-detail mismatch reads as a call-back step, e.g.
+"Hold until call-back: CDW's bank account on this invoice ends 3746, but the account on file ends 8317.
+... Call CDW on the number already on file, not one printed on the invoice, to confirm. Duplicate check
+passed: it has its own invoice number, PO and receipt, so it is not a double bill." This is wording only,
+built from the bot's decision and rules and the bank fields; the bot's own reason is shown beneath it,
+the rules are unchanged and `output/decision_log.json` is not rewritten.
 
 **Isolation.** Every live run copies its batch into a fresh temp folder, starts its own `server.py`
 with an empty payables state and its own audit log there, and keeps the graph's output in memory.

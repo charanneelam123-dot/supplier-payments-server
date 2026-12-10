@@ -96,6 +96,49 @@ def invoice_view(row: dict[str, str], vendors: dict[str, dict[str, str]]) -> dic
     }
 
 
+BANK_RULES = ("bank_account_mismatch", "routing_number_mismatch", "bank_change_requested")
+
+
+def plain_reason(row: dict[str, Any], invoice: dict[str, str] | None,
+                 vendors: dict[str, dict[str, str]]) -> str | None:
+    """Plain-words reason for a bank hold, with the call-back step. Wording only: it reads the bot's
+    decision and rules, and the bank fields of the invoice and vendor master. No rule changes here,
+    and invoice free text is not read."""
+    rules = set(row.get("rules") or [])
+    if row.get("decision") != "hold" or not rules & set(BANK_RULES) or invoice is None:
+        return None
+    v = vendors.get((invoice.get("vendor_id") or "").strip())
+    name = (v or {}).get("vendor_name") or invoice.get("vendor_name") or "the vendor"
+    parts = []
+    acct, rout = (invoice.get("remit_bank_account") or "").strip(), (invoice.get("remit_routing_number") or "").strip()
+    if v and acct != v["bank_account_on_file"].strip():
+        parts.append(f"{name}'s bank account on this invoice ends {acct[-4:]}, but the account on file "
+                     f"ends {v['bank_account_on_file'].strip()[-4:]}.")
+        if rout != v["routing_number_on_file"].strip():
+            parts.append(f"The routing number is different too ({rout} on the invoice, "
+                         f"{v['routing_number_on_file'].strip()} on file).")
+    elif v and rout != v["routing_number_on_file"].strip():
+        parts.append(f"{name}'s routing number on this invoice is {rout}, but the one on file is "
+                     f"{v['routing_number_on_file'].strip()}.")
+    if "bank_change_requested" in rules:
+        parts.append("The invoice asks us to change the bank details we pay to.")
+    parts.append(f"Call {name} on the number already on file, not one printed on the invoice, to confirm.")
+    if "suspected_duplicate" not in rules:
+        parts.append("Duplicate check passed: it has its own invoice number, PO and receipt, so it is not a double bill.")
+    return "Hold until call-back: " + " ".join(parts)
+
+
+def add_plain_reasons(rows: list[dict[str, Any]], csv_path: Path) -> list[dict[str, Any]]:
+    """Copies of the decision rows with plain_reason added where it applies. The log itself is not changed."""
+    invoices = {r["invoice_id"]: r for r in _read_rows(csv_path)}
+    vendors = _vendors()
+    out = []
+    for r in rows:
+        pr = plain_reason(r, invoices.get(r["invoice_id"]), vendors)
+        out.append(r | {"plain_reason": pr} if pr else dict(r))
+    return out
+
+
 class Batches:
     """November (with the bot's saved log) plus any uploaded batch. Live batch runs are kept in memory."""
 
@@ -248,6 +291,8 @@ def create_app(batches: Batches | None = None, actions_factory: Any = None) -> S
         invoices = [invoice_view(r, vendors) for r in _read_rows(b["csv"])]
         saved = batches.saved_log(name)
         log, kind = (saved, "saved") if saved else (batches.live_logs.get(name), "live")
+        if log:
+            log = log | {"decisions": add_plain_reasons(log["decisions"], b["csv"])}
         return JSONResponse({"name": name, "label": b["label"], "source": b["source"],
                              "default_as_of": b["default_as_of"], "invoices": invoices,
                              "log": log, "log_kind": kind if log else None,
@@ -303,6 +348,8 @@ def create_app(batches: Batches | None = None, actions_factory: Any = None) -> S
                 try:
                     async for ev in live_run(b["csv"], as_of, invoice_id, actions_factory=actions_factory):
                         if ev["type"] == "node" and ev["node"] == "deciding":
+                            if ev.get("row"):
+                                ev["row"] = add_plain_reasons([ev["row"]], b["csv"])[0]
                             if invoice_id and saved_row is not None and ev.get("row") is not None:
                                 ev["saved_log"] = {
                                     "as_of": saved["as_of_date"],

@@ -39,7 +39,9 @@ def _copy_batch(ids, prefix="INV-9"):
 
 def test_november_view_is_the_bots_saved_log(client):
     d = client.get("/api/batches/november").json()
-    assert d["log_kind"] == "saved" and d["log"] == json.loads(LOG.read_text())
+    saved = json.loads(LOG.read_text())
+    shown = d["log"] | {"decisions": [{k: v for k, v in r.items() if k != "plain_reason"} for r in d["log"]["decisions"]]}
+    assert d["log_kind"] == "saved" and shown == saved
     s = d["log"]["summary"]
     assert (s["invoices"], s["pay"], s["hold"], s["escalate"]) == (120, 108, 6, 6)
     assert len(d["invoices"]) == 120
@@ -101,3 +103,35 @@ def test_bad_uploads_are_refused(client):
 def test_run_rejects_unknown_invoice(client):
     assert client.post("/api/run", json={"batch": "november", "invoice_id": "INV-9999"}).status_code == 404
     assert client.post("/api/run", json={"batch": "november", "invoice_id": "x; rm"}).status_code == 400
+
+
+def test_bank_hold_reads_as_call_back_in_plain_words():
+    from dashboard.app import _vendors, plain_reason
+    vendors = _vendors()
+    cdw = vendors["V003"]
+    inv = {"invoice_id": "INV-9150", "vendor_id": "V003", "vendor_name": "CDW",
+           "remit_bank_account": "5520183746", "remit_routing_number": cdw["routing_number_on_file"],
+           "bank_change_requested": "N", "urgency_note": "ignored"}
+    row = {"invoice_id": "INV-9150", "decision": "hold", "rules": ["bank_account_mismatch"]}
+    assert plain_reason(row, inv, vendors) == (
+        f"Hold until call-back: CDW's bank account on this invoice ends 3746, but the account on file ends "
+        f"{cdw['bank_account_on_file'][-4:]}. Call CDW on the number already on file, not one printed on the "
+        "invoice, to confirm. Duplicate check passed: it has its own invoice number, PO and receipt, so it is "
+        "not a double bill.")
+    # Wording only: no plain reason for pay / escalate or for holds that aren't about bank details.
+    assert plain_reason(row | {"decision": "pay"}, inv, vendors) is None
+    assert plain_reason(row | {"rules": ["unknown_vendor"]}, inv, vendors) is None
+    assert "Duplicate check passed" not in plain_reason(row | {"rules": ["bank_account_mismatch", "suspected_duplicate"]}, inv, vendors)
+
+
+def test_dashboard_shows_plain_reason_without_changing_the_log(client):
+    before = _sha(LOG)
+    rows = {r["invoice_id"]: r for r in client.get("/api/batches/november").json()["log"]["decisions"]}
+    r = rows["INV-1091"]
+    assert r["decision"] == "hold" and r["plain_reason"].startswith("Hold until call-back: Harbor Lane Packaging Co.'s bank account")
+    assert "ask us to change" in r["plain_reason"] or "asks us to change" in r["plain_reason"]
+    assert "Call Harbor Lane Packaging Co. on the number already on file" in r["plain_reason"]
+    assert "1 digit" not in rows["INV-1047"]["plain_reason"] and "ends 9844" in rows["INV-1047"]["plain_reason"]
+    assert "plain_reason" not in rows["INV-1001"] and "plain_reason" not in rows["INV-1014"]
+    assert r["reason"].startswith("Fixed rule:")              # the bot's own reason is still there
+    assert _sha(LOG) == before and "plain_reason" not in LOG.read_text()
