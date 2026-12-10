@@ -23,8 +23,10 @@ def main() -> None:
     ap.add_argument("--vendors", type=Path, default=DEFAULT_VENDORS)
     ap.add_argument("--rules", type=Path, default=DEFAULT_RULES)
     ap.add_argument("--out", type=Path, default=ROOT / "output")
+    ap.add_argument("--holds", type=Path, default=None,
+                    help="Invoices already on hold (a previous decision_log.json or a holds file). They stay on hold.")
     a = ap.parse_args()
-    state = asyncio.run(build_graph().ainvoke(initial_state(a.as_of, a.out, a.invoices, a.vendors, a.rules)))
+    state = asyncio.run(build_graph().ainvoke(initial_state(a.as_of, a.out, a.invoices, a.vendors, a.rules, a.holds)))
     m, s = state["mismatch_list"]["summary"], state["decision_log"]["summary"]
     print(f"matching: {m['invoices']} invoices, {m['with_mismatch']} with mismatches, {m['no_mismatch']} clean")
     print(f"deciding: {s['pay']} pay, {s['hold']} hold, {s['escalate']} escalate "
@@ -33,6 +35,8 @@ def main() -> None:
     print(f"  escalate   {', '.join(s['escalate_invoices'])}")
     if s["not_executed"]:
         print(f"  NOT EXECUTED: {', '.join(s['not_executed'])}")
+    if s.get("already_held"):
+        print(f"  already on hold, not re-decided: {', '.join(s['already_held'])}")
     if s["changed_by_server"]:
         print(f"  changed after server refusal: {', '.join(s['changed_by_server'])}")
     print(f"Wrote {a.out}/mismatch_list.*, decision_log.* and audit_log.jsonl")

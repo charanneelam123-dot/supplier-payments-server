@@ -15,7 +15,7 @@ Every call, including refusals, is appended to `audit_log.jsonl`.
 
 ```bash
 pip install -r requirements.txt          # mcp>=2.3, langgraph>=1.0, pytest
-python -m pytest -q                      # 85 tests (31 actions + 18 matching + 29 deciding + 7 graph)
+python -m pytest -q                      # 97 tests (31 actions + 18 matching + 29 deciding + 7 graph + 12 dashboard)
 PAYABLES_TODAY=2026-12-10 python server.py   # stdio MCP server
 ```
 
@@ -215,3 +215,70 @@ invoices are then scheduled within the server's 3-day grace window.
 
 Harbor Lane Packaging Co. (V017): INV-1029, INV-1046, INV-1088, INV-1106, INV-1120 paid to the account on
 file (INV-1088 on 3 Dec, before payroll); INV-1091 held (asks to move to a new bank); INV-1109 escalated (8.6% over PO).
+
+# Payables dashboard
+
+```bash
+pip install -r requirements.txt
+python -m dashboard            # http://127.0.0.1:8000 (this computer only; --host/--port to change)
+```
+
+For the payables lead's morning check. It shows the bot's real decisions and runs the real graph; it adds
+no rules and makes no decisions of its own.
+
+![INV-1123 (December, never seen before) run live: Harbor Lane's bank details differ from the vendor master, so it lands on hold](docs/inv-1123-december-live-hold.png)
+
+*INV-1123 from the December holdout batch, run live. `bank_change_requested` is N and the invoice carries a
+payroll-pressure note, but the account (…7735 vs …4408) and routing number differ from the vendor master,
+so the bot calls `place_hold(bank_details_mismatch)` and the server replies "Hold placed. Only a person can release it."*
+
+## What it shows
+
+- **Totals at the top:** invoices, paid (scheduled) with the amount, held, escalated. Click one to filter.
+- **November:** the 120 decisions exactly as the bot wrote them to `output/decision_log.json`
+  (108 pay / $878,486.10 scheduled, 6 hold, 6 escalate). The table's *Why* column is the plain-words reason.
+- **Per invoice**, so the lead can act without asking what happened:
+  - **Decision and next step, with who acts.** Bank hold: payables lead calls the vendor on the number already
+    on file. Unknown or inactive vendor: vendor management. Escalation: the approver, with what to decide.
+    Pay: nobody, it pays on the date shown.
+  - **Plain-words reason naming the exact fact**, e.g. "Hold until call-back: CDW's bank account on this invoice
+    ends 3746, but the account on file ends 8317. ... Call CDW on the number already on file ... Duplicate check
+    passed: it has its own invoice number, PO and receipt, so it is not a double bill." The bot's own wording is
+    one click away.
+  - **Evidence side by side:** invoice vs records for vendor, bank account last 4, routing, bank change flag,
+    amount vs PO, quantity received, amount limit. Mismatches are marked.
+  - **Proof it ran:** the payments server's actual reply, status after, payment date and the pay-to account last 4.
+  - **The note written on the invoice**, marked *not read by any rule*.
+  - **Source and freshness:** the bot's real run (file, run time, as-of date) or a live test run (time, not
+    saved); the batch file and the vendor master with their hashes; how many existing holds were loaded.
+- **Run live:** pick any invoice, including one from a batch the bot has never seen, and the dashboard runs
+  `invoice_bot.graph` (matching -> deciding -> `server.py` over MCP stdio), streaming each node as it finishes.
+  For a November invoice it says whether the live decision matches the bot's real run.
+- **New batches (December):** *+ Load a batch* takes a CSV with the same 21 columns. It is checked (columns,
+  ids, dates, numbers), saved to `dashboard/uploads/<name>.csv` (git-ignored), and can be run whole or one
+  invoice at a time. A file at `data/december_invoices.csv` is picked up automatically.
+
+## Safeguards
+
+- **A held invoice stays held.** Live runs load the holds from the bot's real run (`output/decision_log.json`).
+  The deciding agent does not re-decide them and sends nothing to the server, and the server itself loads them
+  as `on_hold`, so `schedule_payment`, `send_to_approval_queue` and `place_hold` are all refused. Only a person
+  can release a hold. (The CLI does the same with `python -m invoice_bot --holds output/decision_log.json`.)
+- **Isolated live runs.** Each run copies its batch into a fresh temp folder, starts its own `server.py` with
+  its own audit log there, and keeps the graph's output in memory. Nothing under `output/` is written; a test
+  checks the files are byte-identical after a run. The whole batch is decided each time so batch-wide checks
+  (duplicates) see the same invoices a real run would; the dashboard shows the invoice you picked.
+- **Wording only.** Reasons, next steps and evidence are built from the bot's decision and the invoice and vendor
+  master fields. The rules are unchanged, free text is never read, and bank numbers are masked to the last four.
+- `server.py` takes `PAYABLES_INVOICES`, `PAYABLES_VENDORS` and `PAYABLES_HOLDS`, and the graph passes them, so a
+  run on a new batch reaches a server that has those invoices and the existing holds.
+
+## Key prompt
+
+The request that started the dashboard, as written by the payables owner:
+
+> Now we'll build a dashboard on top of our invoice bot. It shows the bot's choice for all 120 November
+> invoices. Each one says pay, hold, or escalate. You can also pick any invoice and watch the bot decide it
+> live, even December ones it's never seen. I want to see a new bank account invoice land on hold. This
+> matters because the payables lead, who pays the bills, opens it every morning. So it must show real
+> decisions, not a fake. In the bigger picture, this is how we pay suppliers on time without paying scammers.
