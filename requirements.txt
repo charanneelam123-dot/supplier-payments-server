@@ -1,3 +1,6 @@
 mcp>=2.3
 langgraph>=1.0
+starlette
+uvicorn
+httpx
 pytest

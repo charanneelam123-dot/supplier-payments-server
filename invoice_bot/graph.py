@@ -39,14 +39,17 @@ class BotState(TypedDict, total=False):
 class _StdioActions:
     """Default: start server.py as an MCP stdio server with the run date pinned."""
 
-    def __init__(self, as_of: date, audit_path: Path) -> None:
+    def __init__(self, as_of: date, audit_path: Path, invoices_csv: Path = DEFAULT_INVOICES,
+                 vendors_csv: Path = DEFAULT_VENDORS) -> None:
         self.as_of, self.audit_path = as_of, audit_path
+        self.invoices_csv, self.vendors_csv = invoices_csv, vendors_csv
 
     async def __aenter__(self) -> McpActions:
         from mcp import Client
         self.audit_path.parent.mkdir(parents=True, exist_ok=True)
         self.audit_path.write_text("")   # one fresh audit trail per run
-        self._client = Client(stdio_server_params(self.as_of, self.audit_path.resolve()))
+        self._client = Client(stdio_server_params(self.as_of, self.audit_path.resolve(),
+                                                 self.invoices_csv, self.vendors_csv))
         return McpActions(await self._client.__aenter__())
 
     async def __aexit__(self, *exc: Any) -> None:
@@ -60,7 +63,7 @@ def build_graph(actions_factory: ActionsFactory | None = None, audit_path: Path 
         if actions_factory is not None:
             return actions_factory(as_of)
         audit = audit_path or Path(state.get("out_dir") or ".") / "audit_log.jsonl"
-        return _StdioActions(as_of, Path(audit))
+        return _StdioActions(as_of, Path(audit), Path(state["invoices_csv"]), Path(state["vendors_csv"]))
 
     def matching(state: BotState) -> BotState:
         as_of = date.fromisoformat(state["as_of"])
