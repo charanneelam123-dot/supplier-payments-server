@@ -5,6 +5,7 @@ Env:  PAYABLES_TODAY=YYYY-MM-DD   pin "today" for the payment-date window
       PAYABLES_AUDIT=path.jsonl   where to append the audit log (default audit_log.jsonl)
       PAYABLES_INVOICES=path.csv  invoice batch to load (default data/november_invoices.csv)
       PAYABLES_VENDORS=path.csv   vendor master to load (default data/vendor_master.csv)
+      PAYABLES_HOLDS=path.json    invoices already on hold (a decision log or holds file); they stay held
 """
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
-from payables.system import DEFAULT_INVOICES, DEFAULT_VENDORS, PayablesSystem
+from payables.system import DEFAULT_INVOICES, DEFAULT_VENDORS, PayablesSystem, load_holds
 
 HERE = Path(__file__).resolve().parent
 
@@ -64,6 +65,7 @@ def main() -> None:
         vendors_csv=Path(os.environ.get("PAYABLES_VENDORS") or DEFAULT_VENDORS),
         today=date.fromisoformat(today) if today else None,
         audit_path=Path(os.environ.get("PAYABLES_AUDIT", HERE / "audit_log.jsonl")),
+        existing_holds=load_holds(os.environ.get("PAYABLES_HOLDS")),
     )
     build_server(system).run("stdio")
 
