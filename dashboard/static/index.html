@@ -75,8 +75,12 @@
   table.ev tbody tr { cursor: default; } table.ev tbody tr:hover { background: none; }
   .proof { background: var(--bg); border-radius: 8px; padding: 8px 10px; }
   .proof .call { background: var(--panel); }
+  .banner { background: var(--esc-bg); color: var(--esc); border: 1px solid var(--esc); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+  .small-btn { padding: 3px 9px; font-size: 12px; }
   .flag { font-size: 11px; color: var(--esc); white-space: nowrap; }
-  #cbSheet td:last-child { min-width: 220px; }
+  #cbSheet td:nth-child(8) { min-width: 200px; } #cbSheet td:last-child { min-width: 170px; }
+  main.wide { grid-template-columns: 1fr; } main.wide aside { display: none; }
+  #cbSheet { overflow-x: auto; }
   tr.cbrow { cursor: default; } tr.cbrow:hover { background: none; }
   .muted { color: var(--muted); } .small { font-size: 12px; }
   .empty { padding: 30px; text-align: center; color: var(--muted); }
@@ -104,6 +108,7 @@
       </div>
       <ul class="errors" id="uploadErrors"></ul>
     </div>
+    <div class="banner" id="banner" hidden></div>
     <div class="kpis" id="kpis"></div>
     <div class="panel">
       <div class="toolbar">
@@ -174,6 +179,9 @@ function render() {
       k("hold", s.hold, "Held", "a person must release") + k("escalate", s.escalate, "Escalated", "waiting on an approver")
     : k("all", D.invoices.length, "Invoices", "not decided yet") + k("pay", "–", "Pay", "") + k("hold", "–", "Hold", "") + k("escalate", "–", "Escalate", "");
   document.querySelectorAll(".kpi").forEach((el) => el.onclick = () => { S.filter = S.filter === el.dataset.f ? "all" : el.dataset.f; render(); });
+  const mm = D.mass_mismatch;
+  $("#banner").hidden = !(mm && mm.triggered);
+  if (mm && mm.triggered) $("#banner").innerHTML = `<strong>Mass bank mismatch: ${mm.count} of ${mm.invoices} invoices (${Math.round(mm.share * 100)}%)</strong> have a bank account that differs from the vendor master (limit ${Math.round(mm.limit * 100)}%).<br>Confirm the vendor master is current before calling vendors one by one. The holds stay either way.`;
   $("#runBatchBtn").hidden = D.log_kind === "saved";
   $("#runBatchBtn").textContent = log ? "Run whole batch live again" : "Run whole batch live";
   $("#logNote").textContent = s && (s.not_executed.length || s.changed_by_server.length)
@@ -199,6 +207,7 @@ function render() {
   $("#cbBtn").textContent = S.showCb ? "Back to invoices" : `Morning call-back sheet (${cb.length} call${cb.length === 1 ? "" : "s"})`;
   document.querySelector(".tablewrap").hidden = S.showCb;
   $("#cbSheet").hidden = !S.showCb;
+  document.querySelector("main").classList.toggle("wide", S.showCb);
   if (S.showCb) $("#cbSheet").innerHTML = cbHtml(cb);
   document.querySelectorAll("#rows tr").forEach((tr) => tr.onclick = () => { S.selected = tr.dataset.id; render(); renderSide(); });
 }
@@ -340,18 +349,36 @@ $("#runBatchBtn").onclick = () => {
 function cbHtml(cb) {
   const n = cb.reduce((a, g) => a + g.invoices.length, 0);
   return `<div style="padding:12px 14px"><strong>Morning call-back sheet: ${cb.length} call${cb.length === 1 ? "" : "s"} covering ${n} bank hold${n === 1 ? "" : "s"}</strong>, earliest due first.
-    <div class="small muted">Contact is the vendor master's <code>contact_email</code>; the vendor master has no phone column, so no phone number is shown. Never use a number or address printed on the invoice. <a href="/api/batches/${encodeURIComponent(S.batch)}/callbacks.csv">Download CSV</a></div></div>
-    <table><thead><tr><th>Due</th><th>Vendor</th><th>Contact on file</th><th>Invoices</th><th class="num">Total</th><th>Invoice says</th><th>On file</th><th>Notes</th></tr></thead><tbody>${
+    <div class="small muted">Contact is the vendor master's <code>contact_email</code>; the vendor master has no phone column, so no phone number is shown. Never use a number or address printed on the invoice. <a href="/api/batches/${encodeURIComponent(S.batch)}/callbacks.csv">Download CSV</a></div>
+    <div class="runbar" style="margin-top:8px"><label class="small">Your name <input type="text" id="cbPerson" size="18" value="${esc(localStorage.getItem("cbPerson") || "")}"></label>
+    <span class="small muted">Confirm or Reject records who called, when and the answer in a separate call-back log. It does not release a hold or change the vendor master.</span></div>
+    <div class="errors small" id="cbErr"></div></div>
+    <table><thead><tr><th>Due</th><th>Vendor</th><th>Contact on file</th><th>Invoices</th><th class="num">Total</th><th>Invoice says</th><th>On file</th><th>Notes</th><th>Call-back answer</th></tr></thead><tbody>${
       cb.map((g) => `<tr class="cbrow"><td class="nowrap">${esc(g.earliest_due)}</td><td>${esc(g.vendor_name)} <span class="muted small">${esc(g.vendor_id)}</span></td>
         <td>${esc(g.contact_email || "none on file")}<div class="small muted">no phone on file</div></td>
         <td>${g.invoices.map((i) => `<a href="#" data-inv="${esc(i)}">${esc(i)}</a>`).join("<br>")}</td>
         <td class="num">${money(g.total)}</td>
         <td class="nowrap bad">…${esc(g.invoice_account_last4)}<br>${esc(g.invoice_routing)}</td>
         <td class="nowrap">…${esc(g.account_on_file_last4)}<br>${esc(g.routing_on_file)}</td>
-        <td class="small">${g.bank_change_requested ? `<span class="bad">Invoice asks to change bank details.</span> ` : ""}${g.invoices.length > 1 ? `Same new account on ${g.invoices.length} invoices: one call. ` : ""}${g.flags.map((f) => `<span class="bad">${esc(f)}</span>`).join(" ")}Bank last verified ${esc(g.bank_last_verified)}.</td></tr>`).join("")}</tbody></table>`;
+        <td class="small">${g.bank_change_requested ? `<span class="bad">Invoice asks to change bank details.</span> ` : ""}${g.invoices.length > 1 ? `Same new account on ${g.invoices.length} invoices: one call. ` : ""}${g.flags.map((f) => `<span class="bad">${esc(f)}</span>`).join(" ")}Bank last verified ${esc(g.bank_last_verified)}.</td>
+        <td class="small">${g.answer ? `<span class="badge ${g.answer.answer === "confirm" ? "pay" : "hold"}">${g.answer.answer === "confirm" ? "confirmed" : "rejected"}</span><div>by ${esc(g.answer.person)}<br>${esc(fmtTime(g.answer.at))}${g.answer.answers > 1 ? `<br>${g.answer.answers} answers recorded` : ""}</div><div class="muted">Hold still in place.</div>` : `<span class="muted">not called yet</span>`}
+          <div class="runbar" style="margin-top:4px"><button class="btn small-btn" data-cb="${esc(g.key)}" data-ans="confirm">Confirm</button><button class="btn ghost small-btn" data-cb="${esc(g.key)}" data-ans="reject">Reject</button></div></td></tr>`).join("")}</tbody></table>`;
 }
 
 $("#cbBtn").onclick = () => { S.showCb = !S.showCb; render(); };
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-cb]"); if (!btn) return;
+  const person = ($("#cbPerson")?.value || "").trim();
+  if (!person) { $("#cbErr").textContent = "Enter your name first."; return; }
+  localStorage.setItem("cbPerson", person);
+  btn.disabled = true;
+  const res = await fetch("/api/callbacks", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ batch: S.batch, key: btn.dataset.cb, answer: btn.dataset.ans, person }) });
+  const r = await res.json();
+  if (!res.ok) { $("#cbErr").textContent = r.error || "Could not record the answer."; btn.disabled = false; return; }
+  S.data = await fetch(`/api/batches/${encodeURIComponent(S.batch)}`).then((x) => x.json());
+  render();
+});
 document.addEventListener("click", (e) => { const a = e.target.closest("a[data-inv]"); if (a) { e.preventDefault(); S.showCb = false; S.selected = a.dataset.inv; render(); renderSide(); } });
 
 $("#search").oninput = (e) => { S.q = e.target.value; render(); };
