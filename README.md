@@ -15,7 +15,7 @@ Every call, including refusals, is appended to `audit_log.jsonl`.
 
 ```bash
 pip install -r requirements.txt          # mcp>=2.3, langgraph>=1.0, pytest
-python -m pytest -q                      # 101 tests (31 actions + 18 matching + 29 deciding + 7 graph + 16 dashboard)
+python -m pytest -q                      # 104 tests (31 actions + 18 matching + 29 deciding + 7 graph + 19 dashboard)
 PAYABLES_TODAY=2026-12-10 python server.py   # stdio MCP server
 ```
 
@@ -340,3 +340,16 @@ vendor has no record to call back, so it goes to vendor management.
 ![December: all 30 held, with the plain reason, next step and evidence for INV-1150](docs/december-all-30-held.png)
 
 ![Morning call-back sheet for December](docs/december-callback-sheet.png)
+
+**Mass-mismatch banner.** When at least 25% of a batch's invoices have a bank account that differs from the vendor
+master, the tab shows a banner above the totals with the count and a note to confirm the vendor master is current
+before calling vendors one by one. December triggers it (29 of 30, 97%); November does not (3 of 120, 2.5%).
+Change the limit with `DASHBOARD_MASS_MISMATCH_SHARE` (0-1). The holds stay either way.
+
+**Recording call-back answers.** Each call-back sheet row has *Confirm* and *Reject*. Pressing one (after typing
+your name) appends who, when, the answer and the invoices it covers to `dashboard/callback_log.jsonl`
+(append-only, git-ignored, separate from the bot's decision and audit logs) through `POST /api/callbacks`, and
+the row shows the latest answer. **It does not release a hold, change a decision or edit the vendor master**: a
+person still releases the hold in the payables system, and a live run still treats the invoice as held.
+
+![December: mass-mismatch banner and the call-back sheet with Confirm / Reject](docs/december-banner-and-callback-sheet.png)

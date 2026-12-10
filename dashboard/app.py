@@ -23,6 +23,7 @@ import asyncio
 import csv
 import io
 import json
+import os
 import re
 import shutil
 import tempfile
@@ -47,6 +48,12 @@ DECEMBER_LOG = ROOT / "output" / "december" / "decision_log.json"
 UPLOAD_DIR = HERE / "uploads"
 DECEMBER_CSV = ROOT / "data" / "december_invoices.csv"     # the December holdout batch
 RESERVED_BATCHES = ("november", "december")
+CALLBACK_LOG = HERE / "callback_log.jsonl"                  # call-back answers; separate from the bot's logs
+
+# Show a banner when at least this share of a batch's invoices has a bank account that differs from the
+# vendor master. A few per batch is normal fraud traffic; a large share usually means the vendor master is
+# out of date. Override with DASHBOARD_MASS_MISMATCH_SHARE (0-1).
+DEFAULT_MASS_MISMATCH_SHARE = 0.25
 
 MAX_UPLOAD_BYTES = 2_000_000
 MAX_ROWS = 5000
@@ -364,6 +371,56 @@ CALLBACK_COLUMNS = ["earliest_due", "vendor_id", "vendor_name", "contact_email",
                     "bank_last_verified", "bank_change_requested", "flags", "ask"]
 
 
+def mass_mismatch(log: dict[str, Any] | None, limit: float) -> dict[str, Any] | None:
+    """Share of the batch with bank_account_mismatch, and whether it passes the limit."""
+    if not log or not log.get("decisions"):
+        return None
+    rows = log["decisions"]
+    hits = [r["invoice_id"] for r in rows if "bank_account_mismatch" in (r.get("rules") or [])]
+    share = len(hits) / len(rows)
+    out = {"count": len(hits), "invoices": len(rows), "share": round(share, 4), "limit": limit,
+           "triggered": share >= limit}
+    if out["triggered"]:
+        out["message"] = (f"{len(hits)} of {len(rows)} invoices ({share:.0%}) have a bank account that differs from "
+                          f"the vendor master, above the {limit:.0%} limit. Before calling vendors one by one, "
+                          "confirm the vendor master is current: a stale master would explain a mass mismatch. "
+                          "The holds stay either way.")
+    return out
+
+
+def callback_key(row: dict[str, Any]) -> str:
+    return f"{row['vendor_id']}:{row['invoice_account_last4']}"
+
+
+class CallbackLog:
+    """Append-only record of call-back answers (who, when, confirm or reject). It is a separate file from the
+    bot's decision and audit logs. Recording an answer does not release a hold, change a decision, or edit the
+    vendor master: a person still does that in the payables system."""
+
+    def __init__(self, path: Path = CALLBACK_LOG) -> None:
+        self.path = path
+
+    def entries(self) -> list[dict[str, Any]]:
+        if not self.path.exists():
+            return []
+        return [json.loads(line) for line in self.path.read_text().splitlines() if line.strip()]
+
+    def append(self, entry: dict[str, Any]) -> dict[str, Any]:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with open(self.path, "a") as f:
+            f.write(json.dumps(entry) + "\n")
+        return entry
+
+    def status(self, batch: str) -> dict[str, dict[str, Any]]:
+        """Latest answer per call-back row, with how many answers were recorded."""
+        out: dict[str, dict[str, Any]] = {}
+        for e in self.entries():
+            if e.get("batch") == batch:
+                prev = out.get(e["key"])
+                out[e["key"]] = e | {"answers": (prev["answers"] if prev else 0) + 1}
+        return out
+
+
 def write_callback_csv(sheet: list[dict[str, Any]], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="") as f:
@@ -534,9 +591,48 @@ async def live_run(csv_path: Path, as_of: date, invoice_id: str | None = None,
 
 
 # --------------------------------------------------------------------------- web app
-def create_app(batches: Batches | None = None, actions_factory: Any = None) -> Starlette:
+def create_app(batches: Batches | None = None, actions_factory: Any = None,
+               callback_log: CallbackLog | None = None, mass_mismatch_share: float | None = None) -> Starlette:
     batches = batches or Batches()
+    callback_log = callback_log or CallbackLog()
+    if mass_mismatch_share is None:
+        mass_mismatch_share = float(os.environ.get("DASHBOARD_MASS_MISMATCH_SHARE") or DEFAULT_MASS_MISMATCH_SHARE)
     run_lock = asyncio.Lock()
+    write_lock = asyncio.Lock()
+
+    def sheet_with_status(name: str, log: dict[str, Any] | None, csv_path: Path) -> list[dict[str, Any]]:
+        sheet = callback_sheet(log, csv_path, batches) if log else []
+        status = callback_log.status(name)
+        return [g | {"key": callback_key(g), "answer": status.get(callback_key(g))} for g in sheet]
+
+    async def record_callback(req: Request) -> JSONResponse:
+        try:
+            body = await req.json()
+        except ValueError:
+            return JSONResponse({"error": "Send JSON."}, status_code=400)
+        name = str(body.get("batch") or "")
+        b = batches.get(name)
+        if b is None:
+            return JSONResponse({"error": "No such batch."}, status_code=404)
+        answer = body.get("answer")
+        if answer not in ("confirm", "reject"):
+            return JSONResponse({"error": "answer must be confirm or reject."}, status_code=400)
+        person = " ".join(str(body.get("person") or "").split())[:80]
+        if not person:
+            return JSONResponse({"error": "Say who made the call (person)."}, status_code=400)
+        note = "".join(ch for ch in str(body.get("note") or "") if ch.isprintable())[:500]
+        log = batches.saved_log(name) or batches.live_logs.get(name)
+        rows = {callback_key(g): g for g in callback_sheet(log, b["csv"], batches)} if log else {}
+        row = rows.get(str(body.get("key") or ""))
+        if row is None:
+            return JSONResponse({"error": "That call-back isn't on this batch's sheet."}, status_code=404)
+        entry = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "batch": name, "key": callback_key(row),
+                 "vendor_id": row["vendor_id"], "vendor_name": row["vendor_name"], "invoices": row["invoices"],
+                 "invoice_account_last4": row["invoice_account_last4"], "answer": answer, "person": person,
+                 "note": note, "effect": "recorded only: holds, decisions and the vendor master are unchanged"}
+        async with write_lock:
+            callback_log.append(entry)
+        return JSONResponse(entry)
 
     async def index(_: Request) -> FileResponse:
         return FileResponse(HERE / "static" / "index.html")
@@ -572,7 +668,8 @@ def create_app(batches: Batches | None = None, actions_factory: Any = None) -> S
                              "log": log, "log_kind": kind if log else None,
                              "log_file": str(lp.relative_to(ROOT)) if lp and lp.is_relative_to(ROOT) else (lp.name if lp else None),
                              "shared_accounts": shared_accounts(b["csv"], batches),
-                             "callbacks": callback_sheet(log, b["csv"], batches) if log else [],
+                             "callbacks": sheet_with_status(name, log, b["csv"]),
+                             "mass_mismatch": mass_mismatch(log, mass_mismatch_share),
                              "sources": sources})
 
     async def callbacks_csv(req: Request) -> Response:
@@ -665,5 +762,6 @@ def create_app(batches: Batches | None = None, actions_factory: Any = None) -> S
         Route("/api/batches/{name}", get_batch),
         Route("/api/batches/{name}/callbacks.csv", callbacks_csv),
         Route("/api/upload", upload, methods=["POST"]),
+        Route("/api/callbacks", record_callback, methods=["POST"]),
         Route("/api/run", run, methods=["POST"]),
     ])
