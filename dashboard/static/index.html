@@ -47,7 +47,7 @@
   td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   td.reason { color: var(--muted); max-width: 420px; }
   .tablewrap { max-height: calc(100vh - 300px); overflow: auto; }
-  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: .03em; }
+  .badge { white-space: nowrap; display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: .03em; }
   .badge.pay { color: var(--pay); background: var(--pay-bg); } .badge.hold { color: var(--hold); background: var(--hold-bg); }
   .badge.escalate { color: var(--esc); background: var(--esc-bg); } .badge.none { color: var(--none); background: var(--none-bg); }
   .side { position: sticky; top: 12px; padding: 16px; max-height: calc(100vh - 24px); overflow: auto; }
@@ -123,7 +123,7 @@ const money = (v) => v == null || v === "" ? "" : Number(v).toLocaleString("en-U
 const badge = (d) => `<span class="badge ${esc(d || "none")}">${esc(d || "not run")}</span>`;
 const short = (s, n = 140) => (s && s.length > n ? s.slice(0, n - 1) + "…" : s || "");
 
-const S = { batches: [], batch: null, data: null, filter: "all", q: "", selected: null, running: false };
+const S = { batches: [], batch: null, data: null, filter: "all", q: "", selected: null, running: false, liveRows: {} };
 
 async function loadBatches(pick) {
   const r = await fetch("/api/batches").then((r) => r.json());
@@ -138,7 +138,7 @@ async function loadBatches(pick) {
 }
 
 async function selectBatch(name) {
-  S.batch = name; S.selected = null; S.filter = "all";
+  S.batch = name; S.selected = null; S.filter = "all"; S.liveRows = {};
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.dataset.b === name));
   S.data = await fetch(`/api/batches/${encodeURIComponent(name)}`).then((r) => r.json());
   render(); renderSide();
@@ -147,7 +147,7 @@ async function selectBatch(name) {
 function rowsFor() {
   const log = S.data.log;
   const byId = Object.fromEntries((log?.decisions || []).map((d) => [d.invoice_id, d]));
-  return S.data.invoices.map((inv) => ({ inv, d: byId[inv.invoice_id] || null }));
+  return S.data.invoices.map((inv) => ({ inv, d: byId[inv.invoice_id] || S.liveRows[inv.invoice_id] || null }));
 }
 
 function render() {
@@ -171,7 +171,7 @@ function render() {
   const q = S.q.toLowerCase();
   const list = rowsFor().filter(({ inv, d }) =>
     (S.filter === "all" || d?.decision === S.filter) &&
-    (!q || [inv.invoice_id, inv.vendor_name, inv.vendor_id, d?.reason, d?.reason_code].join(" ").toLowerCase().includes(q)));
+    (!q || [inv.invoice_id, inv.vendor_name, inv.vendor_id, d?.reason, d?.plain_reason, d?.reason_code].join(" ").toLowerCase().includes(q)));
   $("#rows").innerHTML = list.map(({ inv, d }) => `
     <tr data-id="${esc(inv.invoice_id)}" class="${S.selected === inv.invoice_id ? "sel" : ""}">
       <td class="nowrap"><strong>${esc(inv.invoice_id)}</strong></td>
@@ -179,7 +179,7 @@ function render() {
       <td class="num">${money(inv.invoice_amount)}</td>
       <td class="nowrap">${esc(inv.due_date)}</td>
       <td>${badge(d?.decision)}</td>
-      <td class="reason">${esc(short(d?.reason))}</td>
+      <td class="reason">${esc(short(d?.plain_reason || d?.reason, 170))}</td>
       <td class="nowrap">${esc(d?.scheduled_payment_date || "")}</td>
     </tr>`).join("");
   $("#empty").hidden = list.length > 0;
@@ -215,7 +215,8 @@ function renderSide() {
     <h2>${esc(inv.invoice_id)} ${badge(d?.decision)}</h2>
     <div class="muted">${esc(inv.vendor_name)} · ${money(inv.invoice_amount)}</div>
     <h3>${S.data.log_kind === "saved" ? `In the bot's log (as of ${esc(S.data.log.as_of_date)})` : S.data.log ? "From the last live batch run" : "Decision"}</h3>
-    ${d ? `<div>${esc(d.reason)}</div>
+    ${d ? `<div>${esc(d.plain_reason || d.reason)}</div>
+      ${d.plain_reason ? `<div class="small muted" style="margin-top:4px">Bot's reason: ${esc(d.reason)}</div>` : ""}
       ${d.scheduled_payment_date ? `<div class="small muted" style="margin-top:4px">Pays ${money(inv.invoice_amount)} on ${esc(d.scheduled_payment_date)} to the vendor master account.</div>` : ""}
       ${callsHtml(d.server_calls)}` : `<div class="muted">The bot hasn't decided this invoice yet. Run it below.</div>`}
     <h3>Invoice</h3>${factsHtml(inv)}
@@ -265,9 +266,10 @@ function runLive(id) {
     }
     if (ev.type === "node" && ev.node === "deciding") {
       const r = ev.row;
-      st("deciding", "ok", r ? `${badge(r.decision)} ${esc(r.reason)}${r.decision !== r.planned_decision ? `<div class="small">Planned ${esc(r.planned_decision)}, changed after the server refused.</div>` : ""}` : "No decision row.", ev.ms);
+      st("deciding", "ok", r ? `${badge(r.decision)} ${esc(r.plain_reason || r.reason)}${r.decision !== r.planned_decision ? `<div class="small">Planned ${esc(r.planned_decision)}, changed after the server refused.</div>` : ""}` : "No decision row.", ev.ms);
       st("server", "run", r ? callsHtml(r.server_calls) : "");
       if (r) {
+        if (!S.data.log) { S.liveRows[r.invoice_id] = r; render(); }   // show the live result in the table
         const sl = ev.saved_log;
         $("#verdict").innerHTML = `<div class="verdict ${esc(r.decision)}">${esc(r.decision.toUpperCase())}: ${esc(r.action)}${r.reason_code ? ` (${esc(r.reason_code)})` : ""} → status ${esc(r.status_after)}${r.scheduled_payment_date ? `, pays on ${esc(r.scheduled_payment_date)}` : ""}</div>` +
           (sl ? `<div class="small" style="margin-top:6px">${sl.same_decision ? "✓ Same decision" : "⚠ Different from"} the bot's saved log (as of ${esc(sl.as_of)}: ${esc(sl.decision)}${sl.reason_code ? `, ${esc(sl.reason_code)}` : ""}${sl.scheduled_payment_date ? `, pays ${esc(sl.scheduled_payment_date)}` : ""}).</div>` : "");
