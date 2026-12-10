@@ -1,6 +1,6 @@
 # Supplier payments action server
 
-**Slide deck:** [docs/invoice-bot-deck.pdf](docs/invoice-bot-deck.pdf), 8 slides on the problem, what was built, the results and the tools.
+**Slide deck:** [docs/invoice-bot-deck.pdf](docs/invoice-bot-deck.pdf), 9 slides on the problem, what was built, the results and the tools.
 
 An MCP server that gives the invoice bot exactly three buttons on a fake payables
 system built from the November invoice batch (120 invoices) and the vendor master (45 vendors):
