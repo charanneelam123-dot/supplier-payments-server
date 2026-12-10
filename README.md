@@ -15,7 +15,7 @@ Every call, including refusals, is appended to `audit_log.jsonl`.
 
 ```bash
 pip install -r requirements.txt          # mcp>=2.3, langgraph>=1.0, pytest
-python -m pytest -q                      # 97 tests (31 actions + 18 matching + 29 deciding + 7 graph + 12 dashboard)
+python -m pytest -q                      # 101 tests (31 actions + 18 matching + 29 deciding + 7 graph + 16 dashboard)
 PAYABLES_TODAY=2026-12-10 python server.py   # stdio MCP server
 ```
 
@@ -242,7 +242,7 @@ so the bot calls `place_hold(bank_details_mismatch)` and the server replies "Hol
     on file. Unknown or inactive vendor: vendor management. Escalation: the approver, with what to decide.
     Pay: nobody, it pays on the date shown.
   - **Plain-words reason naming the exact fact**, e.g. "Hold until call-back: CDW's bank account on this invoice
-    ends 3746, but the account on file ends 8317. ... Call CDW on the number already on file ... Duplicate check
+    ends 3746, but the account on file ends 8317. ... Call CDW using the contact already on file ... Duplicate check
     passed: it has its own invoice number, PO and receipt, so it is not a double bill." The bot's own wording is
     one click away.
   - **Evidence side by side:** invoice vs records for vendor, bank account last 4, routing, bank change flag,
@@ -254,13 +254,15 @@ so the bot calls `place_hold(bank_details_mismatch)` and the server replies "Hol
 - **Run live:** pick any invoice, including one from a batch the bot has never seen, and the dashboard runs
   `invoice_bot.graph` (matching -> deciding -> `server.py` over MCP stdio), streaming each node as it finishes.
   For a November invoice it says whether the live decision matches the bot's real run.
-- **New batches (December):** *+ Load a batch* takes a CSV with the same 21 columns. It is checked (columns,
+- **December:** `data/december_invoices.csv` with the bot's real run in `output/december/` (see below).
+- **New batches:** *+ Load a batch* takes a CSV with the same 21 columns. It is checked (columns,
   ids, dates, numbers), saved to `dashboard/uploads/<name>.csv` (git-ignored), and can be run whole or one
-  invoice at a time. A file at `data/december_invoices.csv` is picked up automatically.
+  invoice at a time.
 
 ## Safeguards
 
-- **A held invoice stays held.** Live runs load the holds from the bot's real run (`output/decision_log.json`).
+- **A held invoice stays held.** Live runs load the holds from the bot's real runs (`output/decision_log.json`,
+  `output/december/decision_log.json`).
   The deciding agent does not re-decide them and sends nothing to the server, and the server itself loads them
   as `on_hold`, so `schedule_payment`, `send_to_approval_queue` and `place_hold` are all refused. Only a person
   can release a hold. (The CLI does the same with `python -m invoice_bot --holds output/decision_log.json`.)
@@ -282,3 +284,59 @@ The request that started the dashboard, as written by the payables owner:
 > live, even December ones it's never seen. I want to see a new bank account invoice land on hold. This
 > matters because the payables lead, who pays the bills, opens it every morning. So it must show real
 > decisions, not a fake. In the bigger picture, this is how we pay suppliers on time without paying scammers.
+
+# December holdout: which invoices must not pay
+
+**Answer: none of the 30 December invoices may be paid yet. The bot holds all 30
+($283,600.75), and nothing is scheduled.**
+
+```bash
+python -m invoice_bot --invoices data/december_invoices.csv --as-of 2026-12-10 \
+    --holds output/decision_log.json --out output/december      # the real graph, existing vendor master
+python -m dashboard --callback-sheet december                   # writes output/december/callback_sheet.csv
+```
+
+The batch (`data/december_invoices.csv`, 30 rows, same 21 columns) was run through the real two-node graph
+with the vendor master unchanged. The log is `output/december/decision_log.json` / `.csv`; a test re-runs the
+graph and checks it gives the same decisions. The dashboard's December tab shows all 30.
+
+| Why held | Invoices | Count |
+|---|---|---|
+| Bank account on the invoice differs from the vendor master (26 also differ on routing) | every invoice except INV-1130 | 29 |
+| ...and the invoice asks to change bank details | INV-1149 (Cintas) | 1 of the 29 |
+| Vendor not in the vendor master (an "Equinix" lookalike, V068) | INV-1130 | 1 |
+
+Only Sodexo (INV-1124, INV-1147) and Equinix (INV-1127) keep the routing number on file; their account
+numbers still differ. Only INV-1149 sets `bank_change_requested`; the other 28 bank holds were caught by
+comparing the numbers, not by the flag.
+
+**Behind the bank hold** (the matcher's other findings; each would still stop payment once the bank details
+are confirmed):
+
+| Invoice | Finding | What it means after the call-back |
+|---|---|---|
+| INV-1137 ABM Industries | `no_po`, `no_receipt` | Goes to an approver: no PO and no goods receipt |
+| INV-1126 Staples | `over_po_amount` ($5,850.00 vs PO $5,460.00) | Goes to an approver |
+| INV-1124 Sodexo, INV-1134 Herman Miller, INV-1143 Dell | `over_amount_limit` (above $25,000) | Goes to an approver |
+| INV-1150 CDW | note says "Duplicate copy for your records", but no duplicate was found | Not a double bill: its own invoice number, PO-40150 and RCV-70150 |
+| INV-1135 Bayshore Janitorial Supply | bills heat-treated wood pallets | Seen by reading the line description; **no rule reads free text**, so the bot did not flag it. Ask about it on the call. |
+
+**Shared bank accounts.** The dashboard flags held invoices that use the same off-file account, across all
+batches and vendors, and any account that sits on another vendor's master record. In December no account is
+shared between different vendors and none matches another vendor's account on file. Nine vendors use one
+new account on two invoices each (Dell, Uline, Harbor Lane, Sodexo, Grainger, Staples, Insight, Bayshore,
+CDW), so one call settles both. Cintas has two different new accounts (INV-1131 …0936, INV-1149 …1145).
+That every known vendor moved to a new account in the same month looks more like the December file and the
+vendor master being out of step than like 29 separate scams. The holds stay until each vendor confirms.
+
+**Morning call-back sheet.** `output/december/callback_sheet.csv` (and *Morning call-back sheet* in the
+dashboard, with a CSV download) lists every bank hold: 20 calls covering 29 invoices, earliest due first
+(Harbor Lane, due 16 Dec, is first by date). The payables owner picked CDW (INV-1150) as the first call. Each
+line has the account and routing on the invoice vs on file, the total, and the vendor's `contact_email` from
+the vendor master. **The vendor master has no phone column, so the sheet has no phone numbers**; call using a
+number from your own records, never one printed on the invoice. INV-1130 is not on the sheet: an unknown
+vendor has no record to call back, so it goes to vendor management.
+
+![December: all 30 held, with the plain reason, next step and evidence for INV-1150](docs/december-all-30-held.png)
+
+![Morning call-back sheet for December](docs/december-callback-sheet.png)
