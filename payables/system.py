@@ -53,7 +53,22 @@ class Invoice:
             "scheduled_payment_date": self.scheduled_payment_date,
             "hold_reason": self.hold_reason,
             "approval_reason": self.approval_reason,
+            "pay_to_account_last4": self.pay_to_account[-4:] if self.pay_to_account else None,
         }
+
+
+def load_holds(path: Path | str | None) -> dict[str, dict[str, Any]]:
+    """Invoices already on hold, from a decision log (rows with status_after == on_hold) or a holds
+    file ({"holds": [{"invoice_id", "reason", "since", "source"}]})."""
+    if not path:
+        return {}
+    data = json.loads(Path(path).read_text())
+    if "decisions" in data:
+        since = data.get("generated_at")
+        return {r["invoice_id"]: {"reason": r.get("reason_code") or "other", "since": since,
+                                  "source": f"{Path(path).name} (run {since}, as of {data.get('as_of_date')})"}
+                for r in data["decisions"] if r.get("status_after") == "on_hold"}
+    return {h["invoice_id"]: {k: h.get(k) for k in ("reason", "since", "source")} for h in data.get("holds", [])}
 
 
 @dataclass
@@ -78,12 +93,23 @@ class PayablesSystem:
         policy_path: Path = DEFAULT_POLICY,
         today: date | None = None,
         audit_path: Path | None = None,
+        existing_holds: dict[str, dict[str, Any]] | None = None,
     ) -> None:
+        self.policy = json.loads(Path(policy_path).read_text())
         with open(invoices_csv, newline="") as f:
             self.invoices = {r["invoice_id"]: Invoice(raw=r) for r in csv.DictReader(f)}
+        # Holds placed in an earlier run stay on hold: a fresh run must not reopen them.
+        # No action can move an invoice out of on_hold; only a person can release it.
+        self.existing_holds = {}
+        for iid, h in (existing_holds or {}).items():
+            inv = self.invoices.get(iid)
+            if inv is not None:
+                inv.status = "on_hold"
+                inv.hold_reason = h.get("reason") or "other"
+                inv.hold_note = self._clean_note(f"Existing hold from {h.get('source', 'an earlier run')}")
+                self.existing_holds[iid] = h
         with open(vendors_csv, newline="") as f:
             self.vendors = {r["vendor_id"]: r for r in csv.DictReader(f)}
-        self.policy = json.loads(Path(policy_path).read_text())
         self.today = today or date.today()
         self.audit_path = audit_path
         self.audit: list[dict[str, Any]] = []

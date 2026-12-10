@@ -74,6 +74,7 @@ RULES_TEXT = [
     "Pay only when no mismatch: full amount, to the vendor master bank account, on the due date.",
     "If the payments server refuses a payment, the bot does not retry: it holds or escalates as the refusal says.",
     "Invoice free text (urgency notes, descriptions) is never read by any rule.",
+    "An invoice already on hold from an earlier run is not re-decided: it stays on hold until a person releases it.",
 ]
 
 ACTION_FOR = {"pay": "schedule_payment", "hold": "place_hold", "escalate": "send_to_approval_queue"}
@@ -241,8 +242,41 @@ async def execute(d: Decision, entry: dict[str, Any] | None, as_of: date, action
         "executed": last["ok"] and last["tool"] == ACTION_FOR[final],
         "status_after": inv.get("status"),
         "scheduled_payment_date": inv.get("scheduled_payment_date"),
+        "pay_to_account_last4": inv.get("pay_to_account_last4"),
+        "already_held": False,
         "server_message": last["message"],
         "server_calls": calls,
+    }
+
+
+def already_held_row(d: Decision, entry: dict[str, Any] | None, hold: dict[str, Any]) -> dict[str, Any]:
+    """An invoice held in an earlier run is not re-decided and gets no server call: it stays on hold
+    until a person releases it. (The server also loads the hold and would refuse any action on it.)"""
+    since = (hold.get("since") or "an earlier run").replace("T", " ").replace("+00:00", " UTC")
+    return {
+        "invoice_id": d.invoice_id,
+        "vendor_id": (entry or {}).get("vendor_id"),
+        "vendor_name": (entry or {}).get("vendor_name_on_invoice"),
+        "invoice_amount": (entry or {}).get("invoice_amount"),
+        "currency": (entry or {}).get("currency"),
+        "due_date": (entry or {}).get("due_date"),
+        "highest_severity": (entry or {}).get("highest_severity", "unknown"),
+        "rules": d.rules,
+        "decision": "hold",
+        "planned_decision": "hold",
+        "action": "none",
+        "reason_code": hold.get("reason") or "other",
+        "reason": (f"Already on hold since {since} ({hold.get('reason') or 'other'}). The bot does not re-decide "
+                   f"a held invoice; only a person can release it. Today's checks: {d.reason}"),
+        "executed": True,
+        "status_after": "on_hold",
+        "scheduled_payment_date": None,
+        "pay_to_account_last4": None,
+        "already_held": True,
+        "held_since": hold.get("since"),
+        "hold_source": hold.get("source"),
+        "server_message": "Not sent to the payments server: the invoice is already on hold.",
+        "server_calls": [],
     }
 
 
@@ -265,6 +299,7 @@ async def run(
     vendors_csv: Path = DEFAULT_VENDORS,
     rules_path: Path = DEFAULT_RULES,
     mismatch_list: dict[str, Any] | None = None,
+    existing_holds: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     if mismatch_list is None:
         mismatch_list = Matcher(invoices_csv, vendors_csv, rules_path, as_of).run()
@@ -276,10 +311,14 @@ async def run(
     with open(vendors_csv, newline="") as f:
         vendors = {r["vendor_id"].strip(): r for r in csv.DictReader(f)}
 
+    existing_holds = existing_holds or {}
     rows = []
     for iid in sorted(set(invoices) | set(entries)):
         d = decide(iid, entries.get(iid), bank_guard(invoices.get(iid), vendors))
-        rows.append(await execute(d, entries.get(iid), as_of, actions))
+        if iid in existing_holds:
+            rows.append(already_held_row(d, entries.get(iid), existing_holds[iid]))
+        else:
+            rows.append(await execute(d, entries.get(iid), as_of, actions))
 
     counts = Counter(r["decision"] for r in rows)
     return {
@@ -294,6 +333,7 @@ async def run(
             "pay": counts["pay"], "hold": counts["hold"], "escalate": counts["escalate"],
             "not_executed": [r["invoice_id"] for r in rows if not r["executed"]],
             "changed_by_server": [r["invoice_id"] for r in rows if r["decision"] != r["planned_decision"]],
+            "already_held": [r["invoice_id"] for r in rows if r.get("already_held")],
             "amount_scheduled": f"{sum(float(r['invoice_amount']) for r in rows if r['decision'] == 'pay' and r['executed']):.2f}",
             "hold_invoices": [r["invoice_id"] for r in rows if r["decision"] == "hold"],
             "escalate_invoices": [r["invoice_id"] for r in rows if r["decision"] == "escalate"],
@@ -318,12 +358,17 @@ def write_log(log: dict[str, Any], out_dir: Path) -> tuple[Path, Path]:
     return j, c
 
 
-def stdio_server_params(as_of: date, audit_path: Path) -> Any:
+def stdio_server_params(as_of: date, audit_path: Path, invoices_csv: Path = DEFAULT_INVOICES,
+                        vendors_csv: Path = DEFAULT_VENDORS, holds_path: Path | None = None) -> Any:
+    """server.py over stdio, loading the same invoice batch and vendor master the matcher read."""
     from mcp import StdioServerParameters
     return StdioServerParameters(
         command=sys.executable,
         args=[str(ROOT / "server.py")],
-        env=dict(os.environ) | {"PAYABLES_TODAY": as_of.isoformat(), "PAYABLES_AUDIT": str(audit_path)},
+        env=dict(os.environ) | {"PAYABLES_TODAY": as_of.isoformat(), "PAYABLES_AUDIT": str(audit_path),
+                                "PAYABLES_INVOICES": str(Path(invoices_csv).resolve()),
+                                "PAYABLES_VENDORS": str(Path(vendors_csv).resolve()),
+                                "PAYABLES_HOLDS": str(Path(holds_path).resolve()) if holds_path else ""},
         cwd=str(ROOT),
     )
 
