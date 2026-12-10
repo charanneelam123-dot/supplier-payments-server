@@ -23,7 +23,8 @@ def _sha(p):
 
 @pytest.fixture
 def client(tmp_path):
-    return TestClient(create_app(Batches(upload_dir=tmp_path / "uploads")))
+    from dashboard.app import CallbackLog
+    return TestClient(create_app(Batches(upload_dir=tmp_path / "uploads"), callback_log=CallbackLog(tmp_path / "callbacks.jsonl")))
 
 
 def _copy_batch(ids, prefix="INV-9"):
@@ -241,3 +242,50 @@ def test_callback_sheet_lists_every_bank_hold_with_contact_from_vendor_master(cl
     r = client.get("/api/batches/december/callbacks.csv")
     assert r.status_code == 200 and r.text.splitlines()[0].startswith("earliest_due,vendor_id")
     assert r.text == (ROOT / "output" / "december" / "callback_sheet.csv").read_text()
+
+
+def test_mass_mismatch_banner_fires_for_december_not_november(client, tmp_path):
+    from dashboard.app import DEFAULT_MASS_MISMATCH_SHARE
+    assert DEFAULT_MASS_MISMATCH_SHARE == 0.25
+    dec = client.get("/api/batches/december").json()["mass_mismatch"]
+    assert (dec["count"], dec["invoices"], dec["triggered"]) == (29, 30, True)
+    assert "confirm the vendor master is current" in dec["message"]
+    nov = client.get("/api/batches/november").json()["mass_mismatch"]
+    assert (nov["count"], nov["invoices"], nov["triggered"]) == (3, 120, False) and "message" not in nov
+    # The limit is configurable.
+    strict = TestClient(create_app(Batches(upload_dir=tmp_path / "u2"), mass_mismatch_share=0.02))
+    assert strict.get("/api/batches/november").json()["mass_mismatch"]["triggered"] is True
+
+
+def test_callback_answers_are_logged_separately_and_change_no_hold(client, tmp_path):
+    before = {p: _sha(p) for p in (ROOT / "output").rglob("*") if p.is_file()}
+    vendors_before = _sha(ROOT / "data" / "vendor_master.csv")
+    cb = client.get("/api/batches/december").json()["callbacks"]
+    cdw = next(g for g in cb if g["vendor_id"] == "V003")
+    assert cdw["key"] == "V003:3746" and cdw["answer"] is None
+    r = client.post("/api/callbacks", json={"batch": "december", "key": "V003:3746", "answer": "confirm", "person": "Pat Lead"})
+    assert r.status_code == 200 and r.json()["invoices"] == ["INV-1136", "INV-1150"]
+    client.post("/api/callbacks", json={"batch": "december", "key": "V003:3746", "answer": "reject", "person": "Pat Lead",
+                                        "note": "vendor says they never changed banks"})
+    d = client.get("/api/batches/december").json()
+    a = next(g for g in d["callbacks"] if g["key"] == "V003:3746")["answer"]
+    assert (a["answer"], a["person"], a["answers"]) == ("reject", "Pat Lead", 2) and a["at"]
+    lines = [json.loads(x) for x in (tmp_path / "callbacks.jsonl").read_text().splitlines()]
+    assert [x["answer"] for x in lines] == ["confirm", "reject"] and lines[0]["effect"].startswith("recorded only")
+    # Nothing the bot wrote, and no hold, changed.
+    rows = {r["invoice_id"]: r for r in d["log"]["decisions"]}
+    assert rows["INV-1150"]["decision"] == "hold" and rows["INV-1150"]["status_after"] == "on_hold"
+    assert {p: _sha(p) for p in (ROOT / "output").rglob("*") if p.is_file()} == before
+    assert _sha(ROOT / "data" / "vendor_master.csv") == vendors_before
+    # A live run still treats it as held.
+    ev = _events(client.post("/api/run", json={"batch": "december", "invoice_id": "INV-1150"}))
+    assert next(e for e in ev if e.get("node") == "deciding" and e["type"] == "node")["row"]["already_held"] is True
+
+
+def test_callback_answers_are_validated(client):
+    ok = {"batch": "december", "key": "V003:3746", "answer": "confirm", "person": "Pat"}
+    assert client.post("/api/callbacks", json=ok | {"answer": "release"}).status_code == 400
+    assert client.post("/api/callbacks", json=ok | {"person": "  "}).status_code == 400
+    assert client.post("/api/callbacks", json=ok | {"key": "V999:0000"}).status_code == 404
+    assert client.post("/api/callbacks", json=ok | {"key": "V068:4417"}).status_code == 404   # unknown vendor: not on the sheet
+    assert client.post("/api/callbacks", json=ok | {"batch": "nope"}).status_code == 404
