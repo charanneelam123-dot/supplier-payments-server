@@ -1,0 +1,1159 @@
+{
+  "generated_at": "2026-12-10T03:06:57+00:00",
+  "as_of_date": "2026-12-10",
+  "mismatch_list": {
+    "generated_at": "2026-12-10T03:06:55+00:00",
+    "as_of_date": "2026-12-10",
+    "inputs": {
+      "invoices": {
+        "file": "december_invoices.csv",
+        "sha256": "b88e27c1f8533538018b05662e6114354804bca1212a2999d6ae956f420b86dd"
+      },
+      "vendors": {
+        "file": "vendor_master.csv",
+        "sha256": "7553576c3b13724b5f34a01987b7ca91641353198864a372f255603bf90170d8"
+      },
+      "rules": {
+        "file": "matching_rules.json",
+        "sha256": "5fb84b3071cc720479b2330559509a665d798b3e888524e7dfe2e13181b0a3ef"
+      }
+    }
+  },
+  "rules": [
+    "Fixed: a new or changed bank account (account or routing differs from the vendor master, or a bank change is requested) is always held. Checked from the mismatch list and again against the vendor master.",
+    "Hold on any critical finding (unknown, inactive or misnamed vendor) or a suspected duplicate. The bot never releases a hold.",
+    "Escalate to the approval queue on any other high or medium finding (no PO, PO not open, over PO amount, receipt, amount math, currency, over $25,000). The bot never approves.",
+    "Pay only when no mismatch: full amount, to the vendor master bank account, on the due date.",
+    "If the payments server refuses a payment, the bot does not retry: it holds or escalates as the refusal says.",
+    "Invoice free text (urgency notes, descriptions) is never read by any rule.",
+    "An invoice already on hold from an earlier run is not re-decided: it stays on hold until a person releases it."
+  ],
+  "summary": {
+    "invoices": 30,
+    "pay": 0,
+    "hold": 30,
+    "escalate": 0,
+    "not_executed": [],
+    "changed_by_server": [],
+    "already_held": [],
+    "amount_scheduled": "0.00",
+    "hold_invoices": [
+      "INV-1121",
+      "INV-1122",
+      "INV-1123",
+      "INV-1124",
+      "INV-1125",
+      "INV-1126",
+      "INV-1127",
+      "INV-1128",
+      "INV-1129",
+      "INV-1130",
+      "INV-1131",
+      "INV-1132",
+      "INV-1133",
+      "INV-1134",
+      "INV-1135",
+      "INV-1136",
+      "INV-1137",
+      "INV-1138",
+      "INV-1139",
+      "INV-1140",
+      "INV-1141",
+      "INV-1142",
+      "INV-1143",
+      "INV-1144",
+      "INV-1145",
+      "INV-1146",
+      "INV-1147",
+      "INV-1148",
+      "INV-1149",
+      "INV-1150"
+    ],
+    "escalate_invoices": []
+  },
+  "decisions": [
+    {
+      "invoice_id": "INV-1121",
+      "vendor_id": "V024",
+      "vendor_name": "Dell Technologies",
+      "invoice_amount": "17400.00",
+      "currency": "USD",
+      "due_date": "2027-01-15",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20267743 does not match vendor master \u20260915 (10 digit(s) differ). Remit routing 111000025 does not match vendor master 021000089.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1121",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1122",
+      "vendor_id": "V011",
+      "vendor_name": "Uline",
+      "invoice_amount": "1476.00",
+      "currency": "USD",
+      "due_date": "2027-01-01",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20269982 does not match vendor master \u20262285 (7 digit(s) differ). Remit routing 075000022 does not match vendor master 091000022.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1122",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1123",
+      "vendor_id": "V017",
+      "vendor_name": "Harbor Lane Packaging Co.",
+      "invoice_amount": "11775.00",
+      "currency": "USD",
+      "due_date": "2026-12-16",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20267735 does not match vendor master \u20264408 (10 digit(s) differ). Remit routing 121000358 does not match vendor master 121000248.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1123",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1124",
+      "vendor_id": "V038",
+      "vendor_name": "Sodexo",
+      "invoice_amount": "29085.00",
+      "currency": "USD",
+      "due_date": "2027-01-15",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "over_amount_limit"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20269865 does not match vendor master \u20265518 (8 digit(s) differ). Invoice 29085.00 is above the bot's payment limit of 25000.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1124",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1125",
+      "vendor_id": "V008",
+      "vendor_name": "W.W. Grainger",
+      "invoice_amount": "1660.50",
+      "currency": "USD",
+      "due_date": "2027-01-01",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20263394 does not match vendor master \u20265620 (10 digit(s) differ). Remit routing 071923909 does not match vendor master 121000248.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1125",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1126",
+      "vendor_id": "V005",
+      "vendor_name": "Staples Business Advantage",
+      "invoice_amount": "5850.00",
+      "currency": "USD",
+      "due_date": "2027-01-01",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "over_po_amount",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20268827 does not match vendor master \u20269044 (9 digit(s) differ). Remit routing 011000138 does not match vendor master 026009593. Invoice 5850.00 is 390.00 (7.1%) above PO PO-40126 amount 5460.00.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1126",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1127",
+      "vendor_id": "V026",
+      "vendor_name": "Equinix",
+      "invoice_amount": "14850.00",
+      "currency": "USD",
+      "due_date": "2027-01-15",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20267460 does not match vendor master \u20267741 (7 digit(s) differ).",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1127",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1128",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "13760.00",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20263825 does not match vendor master \u20262264 (10 digit(s) differ). Remit routing 122105278 does not match vendor master 091000022.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1128",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1129",
+      "vendor_id": "V028",
+      "vendor_name": "Potrero Hill Coffee Roasters",
+      "invoice_amount": "2462.40",
+      "currency": "USD",
+      "due_date": "2026-12-17",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20264829 does not match vendor master \u20260478 (9 digit(s) differ). Remit routing 121042882 does not match vendor master 121000248.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1129",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1130",
+      "vendor_id": "V068",
+      "vendor_name": "Equinix Data Services LLC",
+      "invoice_amount": "7560.00",
+      "currency": "USD",
+      "due_date": "2026-12-31",
+      "highest_severity": "critical",
+      "rules": [
+        "unknown_vendor"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "unknown_vendor",
+      "reason": "Held: Vendor V068 ('Equinix Data Services LLC') is not in the vendor master, so there are no trusted bank details to compare against.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1130",
+            "reason": "unknown_vendor"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1131",
+      "vendor_id": "V012",
+      "vendor_name": "Cintas",
+      "invoice_amount": "6450.00",
+      "currency": "USD",
+      "due_date": "2027-01-01",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20260936 does not match vendor master \u20263316 (8 digit(s) differ). Remit routing 053101121 does not match vendor master 021000089.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1131",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1132",
+      "vendor_id": "V044",
+      "vendor_name": "Verizon Business",
+      "invoice_amount": "6420.00",
+      "currency": "USD",
+      "due_date": "2026-12-31",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20268471 does not match vendor master \u20264473 (7 digit(s) differ). Remit routing 021000021 does not match vendor master 026009593.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1132",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1133",
+      "vendor_id": "V021",
+      "vendor_name": "Iron Mountain",
+      "invoice_amount": "2016.00",
+      "currency": "USD",
+      "due_date": "2027-01-15",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20266350 does not match vendor master \u20267762 (9 digit(s) differ). Remit routing 011000028 does not match vendor master 021000021.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1133",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1134",
+      "vendor_id": "V041",
+      "vendor_name": "Herman Miller",
+      "invoice_amount": "41850.00",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "over_amount_limit",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20260376 does not match vendor master \u20260249 (9 digit(s) differ). Remit routing 072000326 does not match vendor master 091000022. Invoice 41850.00 is above the bot's payment limit of 25000.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1134",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1135",
+      "vendor_id": "V020",
+      "vendor_name": "Bayshore Janitorial Supply Co.",
+      "invoice_amount": "3135.00",
+      "currency": "USD",
+      "due_date": "2026-12-17",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20266254 does not match vendor master \u20268742 (8 digit(s) differ). Remit routing 121140399 does not match vendor master 021000021.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1135",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1136",
+      "vendor_id": "V003",
+      "vendor_name": "CDW",
+      "invoice_amount": "5340.00",
+      "currency": "USD",
+      "due_date": "2027-01-01",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20263746 does not match vendor master \u20268317 (9 digit(s) differ). Remit routing 071000013 does not match vendor master 021000021.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1136",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1137",
+      "vendor_id": "V036",
+      "vendor_name": "ABM Industries",
+      "invoice_amount": "4770.00",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "no_po",
+        "no_receipt",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20263046 does not match vendor master \u20267326 (8 digit(s) differ). Remit routing 026009593 does not match vendor master 021000021. Invoice has no PO number. No goods receipt recorded.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1137",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1138",
+      "vendor_id": "V019",
+      "vendor_name": "FedEx",
+      "invoice_amount": "3428.65",
+      "currency": "USD",
+      "due_date": "2026-12-31",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20266617 does not match vendor master \u20262097 (8 digit(s) differ). Remit routing 084000026 does not match vendor master 026009593.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1138",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1139",
+      "vendor_id": "V020",
+      "vendor_name": "Bayshore Janitorial Supply Co.",
+      "invoice_amount": "5544.00",
+      "currency": "USD",
+      "due_date": "2026-12-18",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20266254 does not match vendor master \u20268742 (8 digit(s) differ). Remit routing 121140399 does not match vendor master 021000021.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1139",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1140",
+      "vendor_id": "V011",
+      "vendor_name": "Uline",
+      "invoice_amount": "4650.00",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20269982 does not match vendor master \u20262285 (7 digit(s) differ). Remit routing 075000022 does not match vendor master 091000022.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1140",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1141",
+      "vendor_id": "V033",
+      "vendor_name": "Aramark",
+      "invoice_amount": "8960.00",
+      "currency": "USD",
+      "due_date": "2026-12-31",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20260938 does not match vendor master \u20268840 (8 digit(s) differ). Remit routing 031000503 does not match vendor master 026009593.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1141",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1142",
+      "vendor_id": "V045",
+      "vendor_name": "Dogpatch Signs & Print",
+      "invoice_amount": "2082.50",
+      "currency": "USD",
+      "due_date": "2026-12-17",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20265642 does not match vendor master \u20262910 (10 digit(s) differ). Remit routing 121143260 does not match vendor master 091000022.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1142",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1143",
+      "vendor_id": "V024",
+      "vendor_name": "Dell Technologies",
+      "invoice_amount": "53550.00",
+      "currency": "USD",
+      "due_date": "2027-01-15",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "over_amount_limit",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20267743 does not match vendor master \u20260915 (10 digit(s) differ). Remit routing 111000025 does not match vendor master 021000089. Invoice 53550.00 is above the bot's payment limit of 25000.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1143",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1144",
+      "vendor_id": "V008",
+      "vendor_name": "W.W. Grainger",
+      "invoice_amount": "4536.00",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20263394 does not match vendor master \u20265620 (10 digit(s) differ). Remit routing 071923909 does not match vendor master 121000248.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1144",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1145",
+      "vendor_id": "V029",
+      "vendor_name": "Insight Enterprises",
+      "invoice_amount": "2280.00",
+      "currency": "USD",
+      "due_date": "2027-01-01",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20263825 does not match vendor master \u20262264 (10 digit(s) differ). Remit routing 122105278 does not match vendor master 091000022.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1145",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1146",
+      "vendor_id": "V005",
+      "vendor_name": "Staples Business Advantage",
+      "invoice_amount": "3103.20",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20268827 does not match vendor master \u20269044 (9 digit(s) differ). Remit routing 011000138 does not match vendor master 026009593.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1146",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1147",
+      "vendor_id": "V038",
+      "vendor_name": "Sodexo",
+      "invoice_amount": "14190.00",
+      "currency": "USD",
+      "due_date": "2027-01-15",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20269865 does not match vendor master \u20265518 (8 digit(s) differ).",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1147",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1148",
+      "vendor_id": "V017",
+      "vendor_name": "Harbor Lane Packaging Co.",
+      "invoice_amount": "2320.00",
+      "currency": "USD",
+      "due_date": "2026-12-17",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20267735 does not match vendor master \u20264408 (10 digit(s) differ). Remit routing 121000358 does not match vendor master 121000248.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1148",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1149",
+      "vendor_id": "V012",
+      "vendor_name": "Cintas",
+      "invoice_amount": "712.50",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "bank_change_requested",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_change_request",
+      "reason": "Fixed rule: new or changed bank account is always held. Invoice asks to change the bank details we pay to. Remit account \u20261145 does not match vendor master \u20263316 (8 digit(s) differ). Remit routing 042000314 does not match vendor master 021000089.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1149",
+            "reason": "bank_change_request"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-1150",
+      "vendor_id": "V003",
+      "vendor_name": "CDW",
+      "invoice_amount": "2384.00",
+      "currency": "USD",
+      "due_date": "2027-01-02",
+      "highest_severity": "critical",
+      "rules": [
+        "bank_account_mismatch",
+        "routing_number_mismatch"
+      ],
+      "decision": "hold",
+      "planned_decision": "hold",
+      "action": "place_hold",
+      "reason_code": "bank_details_mismatch",
+      "reason": "Fixed rule: new or changed bank account is always held. Remit account \u20263746 does not match vendor master \u20268317 (9 digit(s) differ). Remit routing 071000013 does not match vendor master 021000021.",
+      "executed": true,
+      "status_after": "on_hold",
+      "scheduled_payment_date": null,
+      "pay_to_account_last4": null,
+      "already_held": false,
+      "server_message": "Hold placed. Only a person can release it.",
+      "server_calls": [
+        {
+          "tool": "place_hold",
+          "args": {
+            "invoice_id": "INV-1150",
+            "reason": "bank_details_mismatch"
+          },
+          "ok": true,
+          "message": "Hold placed. Only a person can release it.",
+          "failed_checks": []
+        }
+      ]
+    }
+  ]
+}
