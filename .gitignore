@@ -3,3 +3,4 @@ __pycache__/
 audit_log.jsonl
 *.zip
 dashboard/uploads/
+dashboard/callback_log.jsonl
