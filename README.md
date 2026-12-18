@@ -355,3 +355,8 @@ the row shows the latest answer. **It does not release a hold, change a decision
 person still releases the hold in the payables system, and a live run still treats the invoice as held.
 
 ![December: mass-mismatch banner and the call-back sheet with Confirm / Reject](docs/december-banner-and-callback-sheet.png)
+
+
+## License
+
+Original project code is available under the [MIT License](LICENSE). The license covers the project code. Input datasets, generated reports, screenshots and the slide deck are outside its scope.
